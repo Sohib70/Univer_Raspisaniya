@@ -1,0 +1,20 @@
+/* Lesson requirements and teaching-load report. Colours come from the theme variables in app.css. */
+.wl-summary { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding: .8rem 1.1rem; border-bottom: 1px solid var(--us-border); background: var(--us-surface-2); font-size: .85rem; }
+.wl-summary b { font-size: 1.05rem; margin-right: .2rem; }
+.wl-summary span { color: var(--us-muted); }
+.wl-summary .wl-warn, .wl-summary .wl-warn span { color: var(--us-danger); }
+.wl-chips { display: flex; flex-wrap: wrap; gap: .25rem; max-width: 22rem; }
+.wl-chip { display: inline-block; padding: .1rem .5rem; border-radius: 6px; background: var(--us-primary-soft); color: var(--us-primary); font-size: .76rem; font-weight: 600; }
+.wl-chip.more { background: var(--us-surface-2); color: var(--us-muted); border: 1px solid var(--us-border); }
+.wl-req { padding: .7rem .9rem; border: 1px solid var(--us-border); border-radius: 12px; background: var(--us-surface-2); }
+.wl-candidates { display: flex; flex-direction: column; gap: .5rem; }
+.wl-candidate { display: flex; align-items: center; gap: .8rem; padding: .65rem .85rem; border: 1px solid var(--us-border); border-radius: 12px; cursor: pointer; }
+.wl-candidate:hover { border-color: var(--us-primary); }
+.wl-candidate:has(input:checked) { border-color: var(--us-primary); background: var(--us-primary-soft); }
+.wl-cand-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.wl-cand-num { flex: none; min-width: 9rem; }
+.wl-bar { display: flex; height: .45rem; border-radius: 999px; background: var(--us-surface-2); border: 1px solid var(--us-border); overflow: hidden; width: 100%; }
+.wl-bar.grow { flex: 1; }
+.wl-bar i { display: block; height: 100%; }
+.wl-bar i.locked { background: #16a34a; }
+.wl-bar i.proposed { background: #f59e0b; }

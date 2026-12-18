@@ -1,0 +1,13 @@
+{% load ui i18n %}
+{# one lesson card inside a day column; context: c (card dict), mode, editable #}
+<article class="tl-card kind-{{ c.kind }}{% if c.conflict %} is-conflict{% endif %}{% if c.focus %} is-focus{% endif %}"
+         style="--h:{{ c.subject_id|hue }};--s:{{ c.start }};--n:{{ c.span }};--lane:{{ c.lane }};--lanes:{{ c.lanes }}"
+         data-session="{{ c.id }}" data-day="{{ c.day }}" data-start="{{ c.start }}" data-span="{{ c.span }}"
+         title="{{ c.subject_name }} ({{ c.kind_label }}), {{ c.day_name }} {{ c.time }}&#10;{{ c.teacher_name }}&#10;{{ c.room_label }}, {{ c.building }}, {{ c.campus }}&#10;{{ c.group_names|join:', ' }}{% if c.conflict %}&#10;{% trans 'Breaks a timetable rule' %}{% endif %}"
+         {% if editable %}draggable="true" tabindex="0" role="button" aria-label="{% blocktrans with subject=c.subject_name day=c.day_name time=c.time trimmed %}Edit {{ subject }}, {{ day }} {{ time }}{% endblocktrans %}"{% endif %}>
+  <div class="tl-card-top"><span class="tl-kind">{{ c.kind_short }}</span><span class="tl-time">{{ c.time }}</span>{% if c.conflict %}<i class="bi bi-exclamation-triangle-fill tl-warn" aria-label="{% trans 'Breaks a rule' %}"></i>{% endif %}</div>
+  <b class="tl-title">{{ c.subject_name }}</b>
+  {% if mode != "teacher" %}<span class="tl-line"><i class="bi bi-person"></i>{{ c.teacher_name }}</span>{% endif %}
+  {% if mode != "room" %}<span class="tl-line"><i class="bi bi-geo-alt"></i>{{ c.room_label }} <em>{{ c.building }}</em></span>{% endif %}
+  {% if mode != "group" %}<span class="tl-line"><i class="bi bi-people"></i>{{ c.group_names|join:", " }}</span>{% endif %}
+</article>

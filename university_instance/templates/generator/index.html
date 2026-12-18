@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{% trans 'Generator' %}{% endblock %}
+{% block head %}<link href="{% static 'css/generator.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="gen">
+  <div class="page-head">
+    <div><h1>{% trans 'Timetable generator' %}</h1>
+      <div class="sub">{% trans 'Builds timetable variants with the OR-Tools solver. Every result is saved as a draft version; nothing is published until you approve and publish it.' %}</div></div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if semesters|length > 1 %}
+        <form method="get"><label class="visually-hidden" for="g-sem">{% trans 'Semester' %}</label>
+          <select class="form-select" id="g-sem" name="semester" onchange="this.form.submit()">
+            {% for s in semesters %}<option value="{{ s.pk }}"{% if s.pk == semester.pk %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select><noscript><button class="btn btn-primary">{% trans 'Show' %}</button></noscript></form>
+      {% endif %}
+      <a class="btn btn-outline-secondary" href="{% url 'run_list' %}?semester={{ semester.pk }}"><i class="bi bi-clock-history"></i> {% trans 'All runs' %}</a>
+    </div>
+  </div>
+
+  {% if not semester %}
+    <div class="card-soft"><div class="empty-state"><i class="bi bi-calendar-x"></i><h3>{% trans 'No semester yet' %}</h3><p class="mb-0">{% trans 'Create an academic year and a semester first.' %}</p></div></div>
+  {% elif not summary.requirements %}
+    <div class="card-soft"><div class="empty-state"><i class="bi bi-list-check"></i><h3>{% blocktrans trimmed %}No lesson requirements for {{ semester }}{% endblocktrans %}</h3>
+      <p class="mb-3">{% trans 'The generator places lessons that come from the curriculum. Generate the lesson requirements first.' %}</p>
+      <a class="btn btn-primary" href="{% url 'requirement_list' %}?semester={{ semester.pk }}"><i class="bi bi-list-check"></i> {% trans 'Open lesson requirements' %}</a></div></div>
+  {% else %}
+    {% if active %}
+      <div class="gen-active" role="status"><span class="badge-soft cyan"><i class="bi bi-arrow-repeat gen-spin"></i>{% blocktrans with pk=active.run.pk get_status_display=active.run.get_status_display|lower trimmed %}Run #{{ pk }} {{ get_status_display }}{% endblocktrans %}</span>
+        <span class="text-muted">{{ active.run.stage|default:"Waiting for a worker" }}</span>
+        <a class="btn btn-sm btn-primary ms-auto" href="{{ active.url }}">{% trans 'Watch progress' %}</a></div>
+    {% endif %}
+    <div class="row g-3">
+      <div class="col-xl-8">
+        <form class="card-soft gen-form" data-gen-form data-preflight-url="{% url 'generator_preflight' %}" data-start-url="{% url 'generator_start' %}" data-no-busy novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="semester" value="{{ semester.pk }}">
+          <div class="card-head"><h2>{% trans 'Start a new run' %}</h2><span class="tl-meta">{{ semester }}</span></div>
+          <div class="card-body-pad gen-sections">
+            <fieldset class="gen-sec">
+              <legend>{% trans '1 · What to schedule' %}</legend>
+              <div class="gen-choice">
+                <label class="gen-opt"><input type="radio" name="scope" value="all" checked><span><b>{% trans 'All groups' %}</b><small>{% blocktrans with lessons=summary.lessons count counter=summary.groups trimmed %}{{ counter }} group, {{ lessons }} lessons a week. Builds a complete new timetable.{% plural %}{{ counter }} groups, {{ lessons }} lessons a week. Builds a complete new timetable.{% endblocktrans %}</small></span></label>
+                <label class="gen-opt"><input type="radio" name="scope" value="selected"><span><b>{% trans 'Selected groups' %}</b><small>{% trans 'Only the chosen groups are (re)scheduled.' %}
+                  {% if published %}{% url 'version_detail' published.pk as pub_url %}{% blocktrans with title=published.title trimmed %}The other groups keep their lessons from <a href="{{ pub_url }}">{{ title }}</a>.{% endblocktrans %}{% else %}{% trans 'There is no published timetable, so the other groups stay empty.' %}{% endif %}</small></span></label>
+              </div>
+              <div class="gen-picker" data-gen-picker hidden>
+                <div class="gen-picker-tools">
+                  <div class="search-box"><i class="bi bi-search"></i><input type="search" class="form-control" placeholder="{% trans 'Search groups' %}" aria-label="{% trans 'Search groups' %}" data-gen-search></div>
+                  <select class="form-select" aria-label="{% trans 'Faculty' %}" data-gen-faculty><option value="">{% trans 'All faculties' %}</option>{% for fid, fname in faculties %}<option value="{{ fid }}">{{ fname }}</option>{% endfor %}</select>
+                  <button type="button" class="btn btn-sm btn-soft" data-gen-all>{% trans 'Select shown' %}</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" data-gen-none>{% trans 'Clear' %}</button>
+                </div>
+                <div class="gen-groups" role="group" aria-label="{% trans 'Groups' %}">
+                  {% for g in groups %}
+                    <label class="gen-group" data-name="{{ g.name|lower }}" data-faculty="{{ g.faculty_id }}"><input type="checkbox" name="groups" value="{{ g.id }}">
+                      <span><b>{{ g.name }}</b><small>{% blocktrans with faculty=g.faculty course=g.course count counter=g.students trimmed %}{{ faculty }} · course {{ course }} · {{ counter }} student{% plural %}{{ faculty }} · course {{ course }} · {{ counter }} students{% endblocktrans %}</small></span></label>
+                  {% endfor %}
+                  <p class="gen-none text-muted" data-gen-nomatch hidden>{% trans 'No group matches.' %}</p>
+                </div>
+                <div class="tl-meta mt-2"><span data-gen-count>0</span> {% trans 'selected' %}</div>
+              </div>
+            </fieldset>
+
+            <fieldset class="gen-sec">
+              <legend>{% trans '2 · How hard to try' %}</legend>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="g-time">{% trans 'Total calculation time (seconds)' %}</label>
+                  <input class="form-control" type="number" id="g-time" name="time_limit" value="60" min="5" max="{{ max_time }}" step="5" inputmode="numeric" data-gen-time>
+                  <div class="gen-presets">{% for sec, label in presets %}<button type="button" class="gen-chip" data-gen-preset="{{ sec }}">{{ label }}</button>{% endfor %}</div>
+                  <div class="form-text">{% trans 'The solver stops earlier when it proves the result cannot be improved.' %}</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="g-var">{% trans 'Variants' %}</label>
+                  <select class="form-select" id="g-var" name="variants" data-gen-variants>
+                    {% for n in "12345" %}<option value="{{ n }}">{% blocktrans count counter=n|add:0 trimmed %}{{ counter }} variant{% plural %}{{ counter }} variants{% endblocktrans %}</option>{% endfor %}
+                  </select>
+                  <div class="form-text" data-gen-variant-hint>{% trans 'One timetable, balanced between students and teachers.' %}</div>
+                </div>
+              </div>
+              <details class="gen-adv mt-3"><summary>{% trans 'Advanced' %}</summary>
+                <label class="form-label mt-2" for="g-seed">{% trans 'Random seed' %}</label>
+                <input class="form-control gen-seed" type="number" id="g-seed" name="seed" value="1" min="0" inputmode="numeric">
+                <div class="form-text">{% trans 'The same data and the same seed give the same timetable. Change it to explore a different solution.' %}</div>
+              </details>
+            </fieldset>
+
+            <div class="gen-actions">
+              <button type="button" class="btn btn-outline-secondary" data-gen-check><i class="bi bi-shield-check"></i> {% trans 'Check before generating' %}</button>
+              <button type="submit" class="btn btn-primary" data-gen-go{% if active %} disabled title="{% trans 'A run is already in progress' %}"{% endif %}><i class="bi bi-cpu"></i> {% trans 'Generate timetable' %}</button>
+            </div>
+            <div class="gen-pre-box" data-gen-preflight aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="card-soft mb-3">
+          <div class="card-head"><h2>{% trans 'What the generator gets' %}</h2></div>
+          <div class="gen-stats">
+            <div><b>{{ summary.requirements }}</b><span>{% trans 'lesson requirements' %}</span></div>
+            <div><b>{{ summary.lessons }}</b><span>{% trans 'lessons a week' %}</span></div>
+            <div><b>{{ summary.groups }}</b><span>{% trans 'groups' %}</span></div>
+            <div><b>{{ summary.with_teacher }}</b><span>{% trans 'with a teacher assigned' %}</span></div>
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="card-head"><h2>{% trans 'Recent runs' %}</h2><a href="{% url 'run_list' %}?semester={{ semester.pk }}" class="small">{% trans 'See all' %}</a></div>
+          {% if recent %}
+            <ul class="gen-recent">{% for r in recent %}
+              <li><a href="{{ r.url }}"><span><b>{% blocktrans with pk=r.run.pk trimmed %}Run #{{ pk }}{% endblocktrans %}</b> <small class="text-muted">{{ r.run.created_at|date:"j M, H:i" }}</small></span>
+                {% include "generator/_run_badge.html" with run=r.run %}</a></li>{% endfor %}</ul>
+          {% else %}<p class="text-muted p-3 mb-0">{% trans 'Nothing has been generated for this semester yet.' %}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/generator.js' %}"></script>{% endblock %}

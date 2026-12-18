@@ -1,0 +1,13 @@
+# Platform backup + copy to the other machine. The universities' own nightly backups run inside the platform (Celery beat, 02:00).
+[Unit]
+Description=UniSchedule central backup and offsite copy
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+ExecStart=@ROOT@/deploy/scripts/backup-central.sh
+# the copy is optional: it only runs when OFFSITE_TARGET is set in .env
+ExecStart=/bin/sh -c 'grep -q "^OFFSITE_TARGET=." .env && exec @ROOT@/deploy/scripts/offsite-sync.sh || echo "OFFSITE_TARGET not set - no offsite copy"'
+Nice=10

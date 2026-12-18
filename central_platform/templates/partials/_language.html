@@ -1,0 +1,14 @@
+{% load i18n %}{# The language switcher: one POST per language; next = the page the person is on. #}
+<form method="post" action="{% url 'set_language' %}" class="lang-switch">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="dropdown">
+    <button class="btn btn-sm btn-outline-light w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{% trans 'Language' %}" aria-label="{% trans 'Language' %}">
+      <i class="bi bi-translate"></i> {{ LANGUAGE_CODE|slice:":2"|upper }}
+    </button>
+    <ul class="dropdown-menu">
+      {% for code, name in LANGUAGES %}
+        <li><button type="submit" name="language" value="{{ code }}" lang="{{ code }}" class="dropdown-item{% if code == LANGUAGE_CODE %} active{% endif %}">{{ name }}</button></li>
+      {% endfor %}
+    </ul>
+  </div>
+</form>

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% blocktrans with first_name=user.first_name|default:user.display_name trimmed %}Hello, {{ first_name }}{% endblocktrans %}</h1>
+    <div class="sub">{{ university.name }} · {% if status.semester %}{{ status.semester }}{% else %}{% trans 'no current semester selected yet' %}{% endif %}</div></div>
+  <div class="d-flex gap-2 flex-wrap">
+    {% if 'schedule.generate' in user_perms and links.generator %}<a class="btn btn-primary" href="{{ links.generator }}"><i class="bi bi-cpu"></i> {% trans 'Generate timetable' %}</a>{% endif %}
+    {% if links.timetable and 'schedule.view_all' in user_perms or links.timetable and 'schedule.view_own' in user_perms %}<a class="btn btn-light border" href="{{ links.timetable }}"><i class="bi bi-calendar-week"></i> {% trans 'Timetable' %}</a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon"><i class="bi bi-bank"></i></span><div><div class="num">{{ stats.faculties }}</div><div class="lbl">{% trans 'Faculties' %}</div></div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon cyan"><i class="bi bi-person-workspace"></i></span><div><div class="num">{{ stats.teachers }}</div><div class="lbl">{% trans 'Teachers' %}</div></div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon green"><i class="bi bi-people"></i></span><div><div class="num">{{ stats.students }}</div><div class="lbl">{% trans 'Students' %}</div></div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon amber"><i class="bi bi-collection"></i></span><div><div class="num">{{ stats.groups }}</div><div class="lbl">{% trans 'Groups' %}</div></div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon rose"><i class="bi bi-door-open"></i></span><div><div class="num">{{ stats.classrooms }}</div><div class="lbl">{% trans 'Classrooms' %}</div></div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="card-soft stat-card"><span class="stat-icon"><i class="bi bi-journal-bookmark"></i></span><div><div class="num">{{ stats.subjects }}</div><div class="lbl">{% trans 'Subjects' %}</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-5">
+    <div class="card-soft h-100"><div class="card-head"><h2>{% trans 'Timetable status' %}</h2></div><div class="card-body-pad">
+      {% if status.semester %}
+        {% if status.version %}
+          <div class="d-flex align-items-center gap-2 mb-2"><span class="fs-4 fw-bold">{{ status.version.title }}</span>
+            <span class="badge-soft {% if status.version.status == 'PUBLISHED' %}green{% elif status.version.status == 'DRAFT' %}amber{% elif status.version.status == 'ARCHIVED' %}gray{% else %}cyan{% endif %}">{{ status.version.get_status_display }}</span></div>
+          <div class="text-muted small">{% blocktrans with created_at=status.version.created_at|date:"Y-m-d H:i" trimmed %}Created {{ created_at }}{% endblocktrans %}{% if status.version.objective_score is not None %} {% blocktrans with objective_score=status.version.objective_score|floatformat:0 trimmed %}· score {{ objective_score }}{% endblocktrans %}{% endif %}</div>
+          {% if status.published and status.published != status.version %}<div class="small mt-2"><i class="bi bi-broadcast text-success"></i> {% blocktrans with title=status.published.title trimmed %}Published: {{ title }}{% endblocktrans %}</div>{% endif %}
+        {% else %}
+          <div class="empty-state py-4"><i class="bi bi-calendar-x"></i><h3>{% trans 'No timetable yet' %}</h3><p>{% trans 'Add the curriculum, then run the generator.' %}</p></div>
+        {% endif %}
+        {% if status.run %}<hr><div class="small text-muted">{% blocktrans with pk=status.run.pk trimmed %}Last generator run #{{ pk }}:{% endblocktrans %} <b>{{ status.run.get_status_display }}</b>{% if status.run.solver_status %} · {{ status.run.solver_status }}{% endif %}</div>{% endif %}
+      {% else %}
+        <div class="empty-state py-4"><i class="bi bi-calendar3"></i><h3>{% trans 'Choose the current semester' %}</h3><p>{% trans 'Create an academic year and semester under Administration, then mark one as current.' %}</p></div>
+      {% endif %}
+    </div></div>
+  </div>
+  {% if charts %}
+  <div class="col-lg-7"><div class="card-soft h-100"><div class="card-head"><h2>{% trans 'Students by faculty' %}</h2></div><div class="card-body-pad">
+    {% if charts.students %}<div style="height:240px"><canvas id="chStudents" aria-label="{% trans 'Students by faculty' %}"></canvas></div>{% else %}<div class="empty-state py-4"><i class="bi bi-bar-chart"></i><p class="mb-0">{% trans 'No students yet.' %}</p></div>{% endif %}
+  </div></div></div>
+  <div class="col-lg-5"><div class="card-soft h-100"><div class="card-head"><h2>{% trans 'Seats by room type' %}</h2></div><div class="card-body-pad">
+    {% if charts.rooms %}<div style="height:240px"><canvas id="chRooms" aria-label="{% trans 'Seats by room type' %}"></canvas></div>{% else %}<div class="empty-state py-4"><i class="bi bi-pie-chart"></i><p class="mb-0">{% trans 'No classrooms yet.' %}</p></div>{% endif %}
+  </div></div></div>
+  <div class="col-lg-7"><div class="card-soft h-100"><div class="card-head"><h2>{% trans 'Teaching load (locked assignments)' %}</h2></div><div class="card-body-pad">
+    {% if charts.load %}<div style="height:240px"><canvas id="chLoad" aria-label="{% trans 'Teaching load' %}"></canvas></div>{% else %}<div class="empty-state py-4"><i class="bi bi-bar-chart-steps"></i><p class="mb-0">{% trans 'No teachers have assigned lessons yet.' %}</p></div>{% endif %}
+  </div></div></div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if charts %}
+{{ charts|json_script:"chart-data" }}
+{% trans 'Assigned lessons / week' as lbl_assigned %}{% trans 'Weekly limit' as lbl_limit %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('chart-data').textContent);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const palette = ['#6366f1', '#06b6d4', '#16a34a', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#ef4444'];
+  const charts = [];
+  function draw() {
+    charts.splice(0).forEach((c) => c.destroy());
+    Chart.defaults.color = css('--us-muted'); Chart.defaults.borderColor = css('--us-border'); Chart.defaults.font.family = css('--us-font');
+    const base = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
+    const s = document.getElementById('chStudents');
+    if (s) charts.push(new Chart(s, { type: 'bar', data: { labels: data.students.map((d) => d.label), datasets: [{ data: data.students.map((d) => d.value), backgroundColor: css('--us-primary'), borderRadius: 8, maxBarThickness: 44 }] },
+      options: { ...base, plugins: { legend: { display: false }, tooltip: { callbacks: { title: (i) => data.students[i[0].dataIndex].full } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+    const r = document.getElementById('chRooms');
+    if (r) charts.push(new Chart(r, { type: 'doughnut', data: { labels: data.rooms.map((d) => `${d.label} (${d.rooms})`), datasets: [{ data: data.rooms.map((d) => d.seats), backgroundColor: palette, borderWidth: 0 }] },
+      options: { ...base, cutout: '62%', plugins: { legend: { display: true, position: 'right' } } } }));
+    const l = document.getElementById('chLoad');
+    if (l) charts.push(new Chart(l, { type: 'bar', data: { labels: data.load.map((d) => d.label), datasets: [
+      { label: '{{ lbl_assigned|escapejs }}', data: data.load.map((d) => d.load), backgroundColor: css('--us-primary'), borderRadius: 6 },
+      { label: '{{ lbl_limit|escapejs }}', data: data.load.map((d) => d.limit), backgroundColor: css('--us-border'), borderRadius: 6 }] },
+      options: { ...base, indexAxis: 'y', plugins: { legend: { display: true, position: 'bottom' } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+  }
+  draw(); document.addEventListener('themechange', draw);
+})();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+{% load i18n %}
+<div class="wl-summary">
+  <div><b>{{ summary.total }}</b> <span>{% trans 'requirements' %}</span></div>
+  <div><b>{{ summary.lessons }}</b> <span>{% trans 'lessons per week' %}</span></div>
+  <div><b>{{ summary.locked }}</b> <span>{% trans 'locked teachers' %}</span></div>
+  <div><b>{{ summary.proposed }}</b> <span>{% trans 'proposed teachers' %}</span></div>
+  <div><b>{{ summary.without_teacher }}</b> <span>{% trans 'without a teacher' %}</span></div>
+  {% if summary.unstaffable %}<div class="wl-warn"><i class="bi bi-exclamation-triangle"></i> <b>{{ summary.unstaffable }}</b> <span>{% trans 'with no qualified teacher' %}</span></div>{% endif %}
+</div>
+{% if rows %}
+<div class="table-responsive">
+  <table class="table table-modern align-middle">
+    <thead><tr><th>{% trans 'Subject' %}</th><th>{% trans 'Kind' %}</th><th>{% trans 'Groups' %}</th><th class="text-end">{% trans 'Per week' %}</th><th>{% trans 'Teacher' %}</th><th></th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td><div class="fw-semibold">{{ row.obj.subject.name }}</div>
+          <div class="small text-muted">{{ row.obj.subject.code }}{% if row.editable %} · <span class="badge-soft gray">{{ row.obj.get_source_display }}</span>{% endif %}</div></td>
+        <td><span class="badge-soft">{{ row.obj.get_kind_display }}</span></td>
+        <td><div class="wl-chips" title="{{ row.all_groups }}">
+          {% for name in row.group_names %}<span class="wl-chip">{{ name }}</span>{% endfor %}
+          {% if row.more_groups %}<span class="wl-chip more">{% blocktrans with n=row.more_groups trimmed %}+{{ n }} more{% endblocktrans %}</span>{% endif %}
+        </div></td>
+        <td class="text-end text-nowrap">{% if row.obj.block_size > 1 %}{% blocktrans with sessions=row.obj.sessions_per_week block=row.obj.block_size lessons=row.obj.lessons_per_week trimmed %}{{ sessions }} × {{ block }} = {{ lessons }}{% endblocktrans %}{% else %}{{ row.obj.sessions_per_week }}{% endif %}</td>
+        <td>
+          {% if row.workload %}
+            <div class="fw-semibold">{{ row.workload.teacher.full_name }}</div>
+            {% if row.state == "locked" %}<span class="badge-soft green"><i class="bi bi-lock-fill"></i> {% trans 'Locked' %}</span>
+            {% else %}<span class="badge-soft amber"><i class="bi bi-lightbulb"></i> {% trans 'Proposed' %}</span>{% endif %}
+          {% elif row.no_candidates %}
+            <span class="badge-soft red" title="{% trans 'No active teacher is qualified for this subject and kind. Add the qualification on the teacher’s page.' %}"><i class="bi bi-exclamation-triangle"></i> {% trans 'No qualified teacher' %}</span>
+          {% else %}<span class="text-muted">—</span>{% endif %}
+        </td>
+        <td class="table-actions">
+          {% if can_manage %}
+            <button class="btn btn-sm btn-light border" data-crud-edit="{% url 'requirement_assign' row.obj.pk %}" title="{% trans 'Choose teacher' %}" aria-label="{% trans 'Choose teacher' %}"><i class="bi bi-person-plus"></i></button>
+            {% if row.workload %}<button class="btn btn-sm btn-light border" data-post="{% url 'requirement_clear' row.obj.pk %}" data-confirm="{% trans 'Remove the teacher from this requirement?' %}" data-confirm-text="{{ row.obj.subject.name }} · {{ row.workload.teacher.full_name }}" data-confirm-button="{% trans 'Remove' %}" data-danger="1" title="{% trans 'Remove teacher' %}" aria-label="{% trans 'Remove teacher' %}"><i class="bi bi-person-dash"></i></button>{% endif %}
+            {% if row.editable %}
+              <button class="btn btn-sm btn-light border" data-crud-edit="{% url 'requirement_edit' row.obj.pk %}" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-light border text-danger" data-crud-delete="{% url 'requirement_delete' row.obj.pk %}" data-name="{{ row.obj.subject.name }} · {{ row.obj.get_kind_display }}" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
+            {% endif %}
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="pager">
+  <span>{% blocktrans with start_index=page.start_index end_index=page.end_index count=page.paginator.count trimmed %}Showing {{ start_index }}–{{ end_index }} of {{ count }}{% endblocktrans %}</span>
+  {% if page.paginator.num_pages > 1 %}
+    <ul class="pagination pagination-sm">
+      <li class="page-item{% if not page.has_previous %} disabled{% endif %}"><a class="page-link" href="#" data-page="{% if page.has_previous %}{{ page.previous_page_number }}{% else %}1{% endif %}" aria-label="{% trans 'Previous' %}"><i class="bi bi-chevron-left"></i></a></li>
+      {% for n in pages %}
+        {% if n == "…" %}<li class="page-item disabled"><span class="page-link">…</span></li>
+        {% else %}<li class="page-item{% if n == page.number %} active{% endif %}"><a class="page-link" href="#" data-page="{{ n }}">{{ n }}</a></li>{% endif %}
+      {% endfor %}
+      <li class="page-item{% if not page.has_next %} disabled{% endif %}"><a class="page-link" href="#" data-page="{% if page.has_next %}{{ page.next_page_number }}{% else %}{{ page.number }}{% endif %}" aria-label="{% trans 'Next' %}"><i class="bi bi-chevron-right"></i></a></li>
+    </ul>
+  {% endif %}
+</div>
+{% else %}
+<div class="empty-state">
+  <i class="bi bi-list-check"></i>
+  <h3>{% trans 'No lesson requirements found' %}</h3>
+  <p>{% if q or filtered %}{% trans 'Nothing matches your search or filters. Try different words or reset them.' %}{% elif can_manage %}{% trans 'Nothing here yet. Generate the requirements from the curriculum, or add one by hand.' %}{% else %}{% trans 'Nothing to show yet.' %}{% endif %}</p>
+  {% if can_manage and not q and not filtered %}<button class="btn btn-primary" data-wl-generate><i class="bi bi-magic"></i> {% trans 'Generate from curriculum' %}</button>{% endif %}
+</div>
+{% endif %}

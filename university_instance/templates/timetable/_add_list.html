@@ -1,0 +1,34 @@
+{% load i18n %}
+{# Modal body: requirements that still miss lessons in this version. Contract with timetable.js: [data-tt-place] opens .tl-unplaced-form of its <li>. #}
+<div class="modal-header">
+  <h5 class="modal-title" id="ttAddTitle">{% trans 'Place missing lessons' %}</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+</div>
+<div class="modal-body">
+  {% if rows %}
+    <p class="text-muted small">{% blocktrans with title=version.title trimmed %}These lessons from the semester's requirements are not placed in {{ title }}. Pick one, choose where it goes, and every rule is checked before it is saved.{% endblocktrans %}</p>
+    <ul class="tl-unplaced">
+      {% for row in rows %}
+        <li>
+          <div class="grow">
+            <b>{{ row.req.subject.code }} · {{ row.req.subject.name }}</b>
+            <div class="small text-muted">
+              <span class="badge-soft">{{ row.kind_label }}</span>
+              {{ row.groups }}{% if row.teacher %} · {{ row.teacher.full_name }}{% endif %}
+            </div>
+          </div>
+          <span class="badge-soft amber">{% blocktrans with missing=row.missing trimmed %}{{ missing }} missing{% endblocktrans %}</span>
+          <button type="button" class="btn btn-soft btn-sm" data-tt-place="{{ row.form_url }}"><i class="bi bi-plus-lg"></i> {% trans 'Place' %}</button>
+          <div class="tl-unplaced-form"></div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state py-4">
+      <i class="bi bi-check2-circle"></i>
+      <h3>{% trans 'Everything is placed' %}</h3>
+      <p class="mb-0">{% trans "Every lesson required by this version's scope already has its place." %}</p>
+    </div>
+  {% endif %}
+</div>
+<div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans 'Close' %}</button></div>

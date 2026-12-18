@@ -1,0 +1,6 @@
+{# status buttons; context: actions (list of dicts), compact (bool) #}
+{% for a in actions %}
+  <button type="button" class="btn btn-sm {% if a.tone == 'primary' %}btn-primary{% elif a.tone == 'success' %}btn-success{% else %}btn-outline-secondary{% endif %}"
+          data-post="{{ a.url }}" data-confirm="{{ a.confirm }}" data-confirm-text="{{ a.text }}" data-confirm-button="{{ a.button }}"{% if a.danger %} data-danger="1"{% endif %}
+          title="{{ a.label }}"><i class="bi {{ a.icon }}"></i>{% if not compact %} {{ a.label }}{% endif %}</button>
+{% endfor %}

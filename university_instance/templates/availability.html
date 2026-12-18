@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ title }}</h1><div class="sub">{{ cfg.hint }}</div></div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-light border" href="{% url cfg.back_url_name %}"><i class="bi bi-arrow-left"></i> {% trans 'Back' %}</a>
+    <button id="saveBtn" class="btn btn-primary"><i class="bi bi-check2-circle"></i> {% trans 'Save' %}</button>
+  </div>
+</div>
+<div class="card-soft"><div class="card-body-pad">
+  <div class="d-flex flex-wrap gap-3 mb-3 small text-muted">
+    <span><span class="legend-dot"></span>{% trans 'Free' %}</span>
+    {% for value, label, css in kinds %}<span><span class="legend-dot {{ value }}"></span>{{ label }}</span>{% endfor %}
+    <span class="ms-auto">{% trans 'Click a cell to change it. Click a day or a lesson heading to set the whole column or row.' %}</span>
+  </div>
+  <div class="tt-wrap">
+    <table class="tt-grid avail-grid" id="availGrid">
+      <thead><tr><th class="tt-slot">{% trans 'Lesson' %}</th>{% for d, name in days %}<th data-col="{{ d }}">{{ name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <th class="tt-slot" data-row="{{ row.slot }}"><b>{{ row.slot }}</b>{{ row.start|time:"H:i" }}–{{ row.end|time:"H:i" }}</th>
+          {% for c in row.cells %}
+            <td><button type="button" class="avail-cell" data-weekday="{{ c.weekday }}" data-slot="{{ row.slot }}" data-state="{{ c.kind }}" aria-label="{% blocktrans with slot=row.slot trimmed %}Lesson {{ slot }}{% endblocktrans %}">
+              {% for value, label, css in kinds %}{% if c.kind == value %}{{ label }}{% endif %}{% endfor %}</button></td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div></div>
+{% endblock %}
+{% block scripts %}
+{% trans 'Could not save.' as msg_failed %}
+<script>
+(() => {
+  const { $, $$, http, toast, busy } = window.UniSchedule;
+  const states = {{ states_json|safe }};            // allowed non-free states, in cycling order
+  const order = [''].concat(states);
+  const labels = { {% for value, label, css in kinds %}'{{ value }}': '{{ label|escapejs }}',{% endfor %} };
+  const grid = $('#availGrid');
+  const set = (cell, state) => { cell.dataset.state = state; cell.textContent = labels[state] || ''; };
+  const next = (s) => order[(order.indexOf(s) + 1) % order.length];
+  grid.addEventListener('click', (e) => {
+    const cell = e.target.closest('.avail-cell');
+    if (cell) { set(cell, next(cell.dataset.state)); return; }
+    const h = e.target.closest('th[data-col],th[data-row]');
+    if (!h) return;
+    const cells = h.dataset.col !== undefined ? $$(`.avail-cell[data-weekday="${h.dataset.col}"]`, grid) : $$(`.avail-cell[data-slot="${h.dataset.row}"]`, grid);
+    const target = cells.every((c) => c.dataset.state === cells[0].dataset.state) ? next(cells[0].dataset.state) : states[0];
+    cells.forEach((c) => set(c, target));
+  });
+  $('#saveBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const cells = $$('.avail-cell', grid).filter((c) => c.dataset.state).map((c) => ({ weekday: +c.dataset.weekday, slot: +c.dataset.slot, kind: c.dataset.state }));
+    busy(btn, true);
+    try {
+      const r = await http(location.pathname, { method: 'POST', json: { cells } });
+      if (r.ok && r.data.ok) toast('success', r.data.message); else toast('error', (r.data && r.data.message) || '{{ msg_failed|escapejs }}');
+    } finally { busy(btn, false); }
+  });
+})();
+</script>
+{% endblock %}

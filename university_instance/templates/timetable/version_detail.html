@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{{ version.title }}{% endblock %}
+{% block head %}<link href="{% static 'css/timetable.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+{% url 'timetable_export' fmt='pdf' as pdf_url %}
+{% url 'timetable_export' fmt='xlsx' as xlsx_url %}
+<div class="tl tl-detail" data-version-detail data-compare-url="{% url 'version_compare' version.pk %}">
+  <nav class="small mb-2" aria-label="{% trans 'Breadcrumb' %}"><a href="{{ list_url }}"><i class="bi bi-arrow-left"></i> {% blocktrans trimmed %}All versions of {{ semester }}{% endblocktrans %}</a></nav>
+  <div class="page-head">
+    <div>
+      <h1 class="d-flex flex-wrap align-items-center gap-2">{{ version.title }} {% include "timetable/_status_badge.html" with status=version.status %}
+        {% if version.is_recommended %}<span class="badge-soft cyan"><i class="bi bi-star-fill"></i>{% trans 'Recommended' %}</span>{% endif %}</h1>
+      <div class="sub">{% blocktrans count counter=session_count trimmed %}{{ semester }} &middot; {{ counter }} session &middot; {{ scope_label }}{% plural %}{{ semester }} &middot; {{ counter }} sessions &middot; {{ scope_label }}{% endblocktrans %}</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-soft" href="{{ timetable_url }}"><i class="bi bi-calendar-week"></i> {% trans 'Open timetable' %}</a>
+      {% if pdf_url %}<a class="btn btn-outline-secondary" href="{{ pdf_url }}?version={{ version.pk }}"><i class="bi bi-file-earmark-pdf"></i> {% trans 'PDF' %}</a>{% endif %}
+      {% if xlsx_url %}<a class="btn btn-outline-secondary" href="{{ xlsx_url }}?version={{ version.pk }}"><i class="bi bi-file-earmark-excel"></i> {% trans 'Excel' %}</a>{% endif %}
+      {% include "timetable/_actions.html" with actions=actions compact=False %}
+    </div>
+  </div>
+
+  <div class="tl-banner st-{{ version.status|lower }} mb-3">
+    <div class="tl-banner-main"><div class="min-w-0"><b>{% trans 'What this status means' %}</b>
+      <p class="tl-banner-text mb-0">{% if version.status == "DRAFT" %}{% trans 'It still breaks timetable rules, so it cannot be approved. Fix the violations below by editing lessons, or generate again.' %}
+        {% elif version.status == "VALIDATED" %}{% trans 'It passes every rule. Approve it to lock it; then it can be published.' %}
+        {% elif version.status == "APPROVED" %}{% trans 'It is locked and ready. Publishing archives the currently published version (kept, never deleted).' %}
+        {% elif version.status == "PUBLISHED" %}{% trans 'Teachers and students see this version. To change it, clone it as a draft; publishing the clone archives this one.' %}
+        {% else %}{% trans 'Kept for the history. Clone it to bring it back as a draft.' %}{% endif %}</p></div></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8">
+      <div class="card-soft h-100"><dl class="tl-facts">
+        <div><dt>{% trans 'Solver' %}</dt><dd>{{ version.solver_status|default:"&ndash;" }}</dd></div>
+        <div><dt>{% trans 'Objective score' %}</dt><dd>{% if version.objective_score is not None %}{{ version.objective_score|floatformat:0 }}{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+        <div><dt>{% trans 'Variant' %}</dt><dd>{{ version.variant|default:"&ndash;" }}</dd></div>
+        <div><dt>{% trans 'Created' %}</dt><dd>{{ version.created_at|date:"j M Y, H:i" }}{% if version.created_by %}<small>{{ version.created_by.display_name }}</small>{% endif %}</dd></div>
+        <div><dt>{% trans 'Last checked' %}</dt><dd>{% if version.validated_at %}{{ version.validated_at|date:"j M Y, H:i" }}{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+        <div><dt>{% trans 'Approved by' %}</dt><dd>{% if version.approved_by %}{{ version.approved_by.display_name }}{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+        <div><dt>{% trans 'Published' %}</dt><dd>{% if version.published_at %}{{ version.published_at|date:"j M Y, H:i" }}{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+        <div><dt>{% trans 'Based on' %}</dt><dd>{% if version.based_on %}<a href="{% url 'version_detail' version.based_on_id %}">{{ version.based_on.title }}</a>{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+        <div><dt>{% trans 'Generator run' %}</dt><dd>{% if run %}{% if run_url %}<a href="{{ run_url }}">{% blocktrans with pk=run.pk trimmed %}Run #{{ pk }}{% endblocktrans %}</a>{% else %}{% blocktrans with pk=run.pk trimmed %}Run #{{ pk }}{% endblocktrans %}{% endif %}<small>{{ run.get_status_display }}, {{ run.created_at|date:"j M Y H:i" }}</small>{% else %}{% trans '&ndash;' %}{% endif %}</dd></div>
+      </dl></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-soft h-100"><div class="tl-metrics">
+        {% for m in metrics %}<div class="tl-metric" title="{{ m.hint }}"><i class="bi {{ m.icon }}"></i><b>{{ m.value }}</b><span>{{ m.label }}</span></div>
+        {% empty %}<p class="text-muted p-3 mb-0">{% trans 'No quality figures yet. Re-validate the version to compute them.' %}</p>{% endfor %}
+      </div></div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-7">
+      <div class="card-soft h-100">
+        <div class="card-head"><h2>{% trans 'Validation report' %}</h2>
+          <span>{% if report.error_count %}<span class="badge-soft red">{% blocktrans count counter=report.error_count trimmed %}{{ counter }} error{% plural %}{{ counter }} errors{% endblocktrans %}</span>{% else %}<span class="badge-soft green"><i class="bi bi-shield-check"></i>{% trans 'No violations' %}</span>{% endif %}
+            {% if report.warning_count %}<span class="badge-soft amber">{% blocktrans count counter=report.warning_count trimmed %}{{ counter }} warning{% plural %}{{ counter }} warnings{% endblocktrans %}</span>{% endif %}</span></div>
+        <div class="card-body-pad tl-report">
+          {% for g in report.errors %}
+            <details class="tl-issue error" {% if forloop.first %}open{% endif %}><summary><i class="bi bi-x-octagon-fill"></i><b>{{ g.title }}</b><span class="badge-soft red">{{ g.count }}</span></summary>
+              <ul>{% for i in g.items %}<li>{{ i.message }}
+                {% if i.sessions %}<div class="tl-chips">{% for s in i.sessions %}<a class="tl-chip" href="{{ s.link }}" title="{% trans 'Show in the timetable' %}">{% blocktrans with when=s.when label=s.label trimmed %}{{ when }} &middot; {{ label }}{% endblocktrans %}</a>{% endfor %}</div>{% endif %}</li>{% endfor %}</ul></details>
+          {% endfor %}
+          {% for g in report.warnings %}
+            <details class="tl-issue warning"><summary><i class="bi bi-exclamation-triangle-fill"></i><b>{{ g.title }}</b><span class="badge-soft amber">{{ g.count }}</span></summary>
+              <ul>{% for i in g.items %}<li>{{ i.message }}
+                {% if i.sessions %}<div class="tl-chips">{% for s in i.sessions %}<a class="tl-chip" href="{{ s.link }}">{% blocktrans with when=s.when label=s.label trimmed %}{{ when }} &middot; {{ label }}{% endblocktrans %}</a>{% endfor %}</div>{% endif %}</li>{% endfor %}</ul></details>
+          {% endfor %}
+          {% if not report.errors and not report.warnings %}<div class="empty-state py-4"><i class="bi bi-shield-check"></i><h3>{% trans 'Everything passes' %}</h3><p class="mb-0">{% trans 'No rule is broken and there is nothing to warn about.' %}</p></div>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card-soft h-100">
+        <div class="card-head"><h2>{% trans 'Daily load' %}</h2><span class="tl-meta">{% blocktrans with total=stats.total trimmed %}{{ total }} lessons a week{% endblocktrans %}</span></div>
+        <div class="card-body-pad">
+          <div class="tl-chart"><canvas id="chartDays" aria-label="{% trans 'Lessons per weekday' %}" role="img"></canvas></div>
+          <h3 class="tl-chart-title">{% trans 'Lessons by lesson number' %}</h3>
+          <div class="tl-chart sm"><canvas id="chartSlots" aria-label="{% trans 'Lessons per lesson number' %}" role="img"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ stats|json_script:"tt-stats" }}
+
+  <div class="card-soft mb-3" id="compare">
+    <div class="card-head"><h2>{% trans 'Compare with another version' %}</h2></div>
+    <div class="card-body-pad">
+      {% if others %}
+        <form method="get" action="#compare" class="d-flex flex-wrap gap-2 align-items-end mb-3" data-compare-form>
+          <div><label class="form-label" for="cmp">{% blocktrans with title=version.title trimmed %}Compare {{ title }} with{% endblocktrans %}</label>
+            <select class="form-select" id="cmp" name="compare">{% for o in others %}<option value="{{ o.pk }}"{% if compare_with and o.pk == compare_with.pk %} selected{% endif %}>{% blocktrans with title=o.title get_status_display=o.get_status_display trimmed %}{{ title }} &middot; {{ get_status_display }}{% endblocktrans %}</option>{% endfor %}</select></div>
+          <button class="btn btn-primary" type="submit"><i class="bi bi-intersect"></i> {% trans 'Compare' %}</button>
+        </form>
+        <div data-compare-result>{% if compare %}{% include "timetable/_compare.html" %}{% else %}<p class="text-muted mb-0">{% trans 'Pick a version to see which lessons were added, removed, moved or changed.' %}</p>{% endif %}</div>
+      {% else %}<p class="text-muted mb-0">{% trans 'This is the only version of the semester. Clone it or generate again to compare.' %}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="card-soft" id="history">
+    <div class="card-head"><h2>{% trans 'Change history' %}</h2><span class="tl-meta">{% blocktrans count counter=history.total trimmed %}{{ counter }} event{% plural %}{{ counter }} events{% endblocktrans %}</span></div>
+    <div class="card-body-pad">
+      <ol class="tl-timeline">
+        {% for h in history.items %}
+          <li class="tone-{{ h.tone }}"><span class="tl-dot"><i class="bi {{ h.icon }}"></i></span>
+            <div><div class="tl-tl-head"><b>{{ h.title }}</b><span class="tl-meta">{% blocktrans with at=h.at|date:"j M Y, H:i" user=h.user trimmed %}{{ at }} &middot; {{ user }}{% endblocktrans %}</span></div>
+              {% for d in h.details %}<div class="small">{{ d }}</div>{% endfor %}{% if h.note %}<div class="small text-muted">{{ h.note }}</div>{% endif %}</div></li>
+        {% empty %}<li class="text-muted">{% trans 'Nothing recorded yet.' %}</li>{% endfor %}
+      </ol>
+      {% if history.truncated %}<a class="btn btn-sm btn-soft" href="?history=all#history">{% trans 'Show the whole history' %}</a>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script src="{% static 'js/versions.js' %}"></script>
+{% endblock %}

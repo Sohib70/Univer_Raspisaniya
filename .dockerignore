@@ -1,0 +1,24 @@
+# Build context = repository root (see deploy/Dockerfile.central and deploy/Dockerfile.instance).
+# Keep secrets, runtime data and test code out of every image.
+.git
+.gitignore
+.env
+**/.env
+**/.env.*
+deploy/env.*
+instances_data
+releases
+pgdata
+backups
+**/backups
+**/media
+**/staticfiles
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/tests
+**/*.sqlite3
+**/*.log
+docs
+*.md
+!deploy/**

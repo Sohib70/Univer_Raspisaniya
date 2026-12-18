@@ -1,0 +1,38 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% blocktrans trimmed %}Sign in · {{ university_label }}{% endblocktrans %}</title>
+  <script>try{var t=localStorage.getItem('unischedule-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}</script>
+  <link href="{% static 'vendor/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}" rel="stylesheet">
+  <link href="{% static 'css/lang.css' %}" rel="stylesheet">
+</head>
+<body>
+<div class="auth-lang">{% include "partials/_language.html" %}</div>
+<div class="auth-wrap">
+  <div class="card-soft auth-card">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <span class="brand-mark"><i class="bi bi-calendar2-check"></i></span>
+      <div><div class="fw-bold fs-5 lh-1">{{ university.name|default:"UniSchedule" }}</div><small class="text-muted">{% trans 'Timetable platform' %}</small></div>
+    </div>
+    <h1 class="fs-4 mb-1">{% trans 'Welcome back' %}</h1>
+    <p class="text-muted mb-4">{% trans 'Sign in with your university account.' %}</p>
+    {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} py-2">{{ m }}</div>{% endfor %}
+    <form method="post" novalidate>{% csrf_token %}
+      {% if form.errors %}<div class="alert alert-danger py-2"><i class="bi bi-exclamation-circle"></i>
+        {% for e in form.non_field_errors %}{{ e }}{% empty %}{% trans 'Check your username and password.' %}{% endfor %}</div>{% endif %}
+      <label class="form-label" for="id_username">{% trans 'Username' %}</label>
+      <input id="id_username" name="username" type="text" class="form-control mb-3" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}">
+      <label class="form-label" for="id_password">{% trans 'Password' %}</label>
+      <input id="id_password" name="password" type="password" class="form-control mb-4" autocomplete="current-password" required>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary w-100 py-2" type="submit">{% trans 'Sign in' %}</button>
+    </form>
+  </div>
+</div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% url 'jsi18n' %}?v={{ LANGUAGE_CODE }}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body></html>

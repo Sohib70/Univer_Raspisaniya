@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+**/.env
+!deploy/env.*.example
+
+# Virtual environments
+.venv/
+**/.venv/
+venv/
+**/venv/
+env/
+
+# Python cache & tests
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local databases
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+**/db.sqlite3
+
+# Project data & generated files
+instances_data/
+releases/
+**/media/
+**/staticfiles/
+**/backups/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

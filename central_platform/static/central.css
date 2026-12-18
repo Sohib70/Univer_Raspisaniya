@@ -1,0 +1,14 @@
+body{background:var(--bs-tertiary-bg)}
+.sidebar{width:230px;min-height:100vh;background:#1e293b;flex-shrink:0}
+.sidebar .brand{color:#fff;font-size:1.25rem;font-weight:700;text-decoration:none}
+.sidebar .nav-link{color:#cbd5e1;border-radius:8px;padding:.55rem .75rem}
+.sidebar .nav-link:hover{background:#334155;color:#fff}
+.stat{border:0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{border:0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:12px}
+pre{white-space:pre-wrap}
+@media(max-width:768px){.sidebar{display:none}}
+
+/* Language switcher (templates/partials/_language.html) */
+.lang-switch { display: block; }
+.auth-lang { position: fixed; top: 1rem; right: 1rem; z-index: 10; }
+.auth-lang .btn { width: auto; color: var(--bs-body-color); border-color: var(--bs-border-color); }

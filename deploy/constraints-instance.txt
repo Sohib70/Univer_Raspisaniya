@@ -1,0 +1,38 @@
+# Exact versions the instance test-suite passes against (generated from the verified environment).
+# Used by deploy/Dockerfile.instance so every image is built from the same code AND the same dependencies.
+# Refresh deliberately: pip install -r requirements.txt, run the tests, then regenerate this file (see docs/OPERATIONS.md).
+absl-py==2.5.1
+amqp==5.4.2
+asgiref==3.13.0
+billiard==4.3.2
+celery==5.7.0
+charset-normalizer==3.5.1
+click-didyoumean==0.3.1
+click-plugins==1.1.1.2
+click-repl==0.4.1
+click==8.5.0
+django==5.2.20
+djangorestframework==3.18.3
+et-xmlfile==2.0.0
+gunicorn==27.0.1
+immutabledict==4.3.1
+kombu==5.7.0
+numpy==2.5.3
+openpyxl==3.1.5
+ortools==9.15.6755
+pandas==3.0.5
+pillow==13.0.0
+prompt-toolkit==3.0.53
+protobuf==6.33.6
+psycopg2-binary==2.9.13
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.3
+redis==8.2.0
+reportlab==5.0.1
+six==1.17.0
+sqlparse==0.6.1
+typing-extensions==4.16.0
+tzlocal==5.4.5
+vine==5.1.0
+wcwidth==0.9.6
+whitenoise==6.12.0

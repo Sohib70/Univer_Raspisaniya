@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% trans 'Import' %}{% endblock %}
+{% block head %}<link href="{% static 'css/imports.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="imp">
+  <div class="page-head">
+    <div><h1>{% trans 'Import from Excel' %}</h1>
+      <div class="sub">{% trans 'Upload a spreadsheet, see exactly which rows are valid, and confirm. Nothing is saved until you confirm, and a failed import is rolled back completely.' %}</div></div>
+    <a class="btn btn-outline-secondary" href="{% url 'import_history' %}"><i class="bi bi-clock-history"></i> {% trans 'Import history' %}</a>
+  </div>
+
+  <div class="tl-note"><i class="bi bi-info-circle"></i><div>{% blocktrans trimmed %}Import in this order: later files refer to earlier ones (a department needs its faculty code, a group needs its programme code). Records that already exist (same code, e-mail or name) are <b>updated</b>, new ones are created.{% endblocktrans %}</div></div>
+
+  <div class="imp-cards">
+    {% for c in cards %}
+      <div class="card-soft imp-card{% if not c.allowed %} is-locked{% endif %}" data-entity="{{ c.key }}">
+        <div class="imp-card-top"><span class="imp-step">{{ c.order }}</span><i class="bi {{ c.icon }} imp-icon"></i></div>
+        <h2>{{ c.label }}</h2>
+        <p class="text-muted">{{ c.description }}</p>
+        <div class="imp-cols">{% for col in c.columns %}{% if col.required %}<span class="imp-col req" title="{% trans 'Required' %}">{{ col.header|cut:" *" }}</span>{% endif %}{% endfor %}
+          <span class="imp-col">{% blocktrans with columns=c.columns|length trimmed %}{{ columns }} columns{% endblocktrans %}</span></div>
+        <div class="imp-card-actions">
+          {% if c.allowed %}
+            <a class="btn btn-primary btn-sm" href="{% url 'import_entity' c.key %}"><i class="bi bi-upload"></i> {% trans 'Upload file' %}</a>
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'import_template' c.key %}"><i class="bi bi-download"></i> {% trans 'Template' %}</a>
+          {% else %}<span class="imp-lock"><i class="bi bi-lock"></i> {% blocktrans with needs=c.needs trimmed %}Needs “{{ needs }}”{% endblocktrans %}</span>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card-soft mt-4">
+    <div class="card-head"><h2>{% trans 'Recent imports' %}</h2>{% if has_more %}<a class="small" href="{% url 'import_history' %}">{% trans 'See all' %}</a>{% endif %}</div>
+    {% if recent %}{% include "imports/_jobs.html" with rows=recent %}
+    {% else %}<div class="empty-state py-4"><i class="bi bi-file-earmark-arrow-up"></i><h3>{% trans 'No imports yet' %}</h3><p class="mb-0">{% trans 'Pick a data type above, download its template and upload the filled file.' %}</p></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

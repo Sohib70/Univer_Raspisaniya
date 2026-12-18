@@ -1,0 +1,19 @@
+{% load i18n %}
+<form method="post" action="" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <div class="modal-header">
+    <h5 class="modal-title"><i class="bi {{ crud.icon }} me-2 text-muted"></i>{% if obj %}{% trans 'Edit' %}{% else %}{% trans 'New' %}{% endif %} {{ crud.singular }}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+  </div>
+  <div class="modal-body" style="max-height:68vh;overflow:auto">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+    {% for h in form.hidden_fields %}{{ h }}{% endfor %}
+    <div class="row g-3">
+      {% for field in form.visible_fields %}{% include "partials/_field.html" %}{% endfor %}
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> {% trans 'Save' %}</button>
+  </div>
+</form>

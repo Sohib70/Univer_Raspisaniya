@@ -1,0 +1,31 @@
+{% load i18n %}
+<section class="tl-banner st-{{ version.status|lower }}" aria-label="{% trans 'Timetable version' %}">
+  <div class="tl-banner-main">
+    {% include "timetable/_status_badge.html" with status=version.status %}
+    <div class="min-w-0">
+      <div class="tl-banner-title"><b>{{ version.title }}</b> <span class="text-muted">{% blocktrans trimmed %}&middot; {{ semester }}{% endblocktrans %}</span>
+        {% if version.is_recommended and is_planner %}<span class="badge-soft cyan ms-1"><i class="bi bi-star-fill"></i>{% trans 'Recommended' %}</span>{% endif %}</div>
+      <p class="tl-banner-text">{{ status_text }}</p>
+    </div>
+  </div>
+  <div class="tl-banner-side">
+    {% if is_planner %}
+      {% if counts.errors %}<span class="badge-soft red" title="{% trans 'Rule violations found by the validator' %}"><i class="bi bi-x-octagon"></i>{% blocktrans count counter=counts.errors trimmed %}{{ counter }} violation{% plural %}{{ counter }} violations{% endblocktrans %}</span>
+      {% else %}<span class="badge-soft green" title="{% trans 'Every hard rule passes' %}"><i class="bi bi-shield-check"></i>{% trans 'Valid' %}</span>{% endif %}
+      {% if counts.warnings %}<span class="badge-soft amber"><i class="bi bi-exclamation-triangle"></i>{% blocktrans count counter=counts.warnings trimmed %}{{ counter }} warning{% plural %}{{ counter }} warnings{% endblocktrans %}</span>{% endif %}
+    {% endif %}
+    {% if version.status == "PUBLISHED" and version.published_at %}<span class="tl-meta"><i class="bi bi-clock-history"></i> {% blocktrans with published_at=version.published_at|date:"j M Y, H:i" trimmed %}Published {{ published_at }}{% endblocktrans %}</span>
+    {% elif is_planner and version.validated_at %}<span class="tl-meta"><i class="bi bi-clock-history"></i> {% blocktrans with validated_at=version.validated_at|date:"j M Y, H:i" trimmed %}Checked {{ validated_at }}{% endblocktrans %}</span>{% endif %}
+    {% if detail_url %}<a class="btn btn-sm btn-soft no-print" href="{{ detail_url }}"><i class="bi bi-clipboard-check"></i> {% trans 'Version details' %}</a>{% endif %}
+    {% if locked_planner and can_clone %}
+      <button type="button" class="btn btn-sm btn-primary no-print" data-post="{% url 'version_clone' version.pk %}"
+              data-confirm="{% trans 'Create an editable copy?' %}" data-confirm-text="{% blocktrans with number=version.number trimmed %}v{{ number }} stays untouched. The copy becomes a new draft you can edit and validate.{% endblocktrans %}" data-confirm-button="{% trans 'Clone as draft' %}">
+        <i class="bi bi-copy"></i> {% trans 'Clone as draft' %}</button>
+    {% endif %}
+    {% if editable %}
+      <button type="button" class="btn btn-sm btn-primary no-print" data-add-session>
+        <i class="bi bi-plus-lg"></i> {% trans 'Add lesson' %}{% if unplaced_count %} <span class="badge text-bg-light ms-1" title="{% trans 'Requirements that still miss lessons' %}">{{ unplaced_count }}</span>{% endif %}</button>
+    {% endif %}
+  </div>
+  {% if editable %}<p class="tl-hint no-print"><i class="bi bi-hand-index"></i> {% trans 'Drag a lesson onto another time, or click it to change day, time, room or teacher. Every change is checked against all rules and refused if it breaks one.' %}</p>{% endif %}
+</section>

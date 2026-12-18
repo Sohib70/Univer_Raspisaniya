@@ -1,0 +1,7 @@
+# TLS_MODE=none: the central platform over plain http. For a laptop / a private test network ONLY (cookies are sent unencrypted).
+server {
+    listen 80;
+    server_name ${PLATFORM_BASE_DOMAIN};
+    client_max_body_size 6m;
+    include conf.d/central-locations.inc;
+}

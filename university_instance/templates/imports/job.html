@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% blocktrans with pk=job.pk trimmed %}Import #{{ pk }}{% endblocktrans %}{% endblock %}
+{% block head %}<link href="{% static 'css/imports.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="imp" data-imp-job data-rows-url="{{ rows_url }}" data-job="{{ job.pk }}" data-errors="{{ job.error_rows }}" data-valid="{{ job.valid_rows }}">
+  <nav class="small mb-2" aria-label="{% trans 'Breadcrumb' %}"><a href="{% url 'import_home' %}"><i class="bi bi-arrow-left"></i> {% trans 'Import' %}</a></nav>
+  <div class="page-head">
+    <div><h1 class="d-flex flex-wrap align-items-center gap-2"><i class="bi {{ info.spec.icon }}"></i> {{ info.entity_label }} {% include "imports/_status.html" %}</h1>
+      <div class="sub"><span class="imp-file">{{ job.filename }}</span> {% blocktrans with display_name=job.created_by.display_name|default:"–" created_at=job.created_at|date:"j M Y, H:i" trimmed %}· uploaded by {{ display_name }}, {{ created_at }}{% endblocktrans %}</div></div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if job.error_rows %}<a class="btn btn-outline-secondary" href="{{ errors_url }}"><i class="bi bi-file-earmark-excel"></i> {% trans 'Download rows with errors' %}</a>{% endif %}
+      <a class="btn btn-outline-secondary" href="{% url 'import_entity' job.entity %}"><i class="bi bi-upload"></i> {% trans 'Upload another file' %}</a>
+    </div>
+  </div>
+
+  <div class="imp-tiles">
+    <div class="card-soft"><span>{% trans 'Rows in the file' %}</span><b>{{ job.total_rows }}</b></div>
+    <div class="card-soft"><span>{% trans 'Valid' %}</span><b class="text-success">{{ job.valid_rows }}</b></div>
+    <div class="card-soft"><span>{% trans 'With errors' %}</span><b class="{% if job.error_rows %}text-danger{% endif %}">{{ job.error_rows }}</b></div>
+    {% if job.status == "imported" %}<div class="card-soft"><span>{% trans 'Created / updated' %}</span><b>{{ job.created_count }} / {{ job.updated_count }}</b></div>{% endif %}
+  </div>
+
+  {% if job.status == "failed" %}
+    <div class="imp-alert error"><i class="bi bi-x-octagon-fill"></i><div><b>{% trans 'The import failed and was rolled back.' %}</b><p class="mb-0">{{ info.failure|default:"Nothing was imported." }}</p></div></div>
+  {% elif job.status == "imported" %}
+    <div class="imp-alert ok"><i class="bi bi-check-circle-fill"></i><div><b>{% trans 'Import finished.' %}</b>
+      <p class="mb-0">{% blocktrans with updated_count=job.updated_count count counter=job.created_count trimmed %}{{ counter }} record created and {{ updated_count }} updated{% plural %}{{ counter }} records created and {{ updated_count }} updated{% endblocktrans %}{% if job.error_rows %}{% blocktrans count counter=job.error_rows trimmed %}; {{ counter }} row with errors was skipped{% plural %}; {{ counter }} rows with errors were skipped{% endblocktrans %}{% endif %}.</p></div></div>
+  {% elif job.error_rows and job.valid_rows %}
+    <div class="imp-alert warn"><i class="bi bi-exclamation-triangle-fill"></i><div><b>{% blocktrans count counter=job.error_rows trimmed %}{{ counter }} row needs fixing.{% plural %}{{ counter }} rows need fixing.{% endblocktrans %}</b>
+      <p class="mb-0">{% blocktrans count counter=job.valid_rows trimmed %}Correct the file and upload it again, or import only the {{ counter }} valid row now and skip the rest.{% plural %}Correct the file and upload it again, or import only the {{ counter }} valid rows now and skip the rest.{% endblocktrans %}</p></div></div>
+  {% elif job.error_rows %}
+    <div class="imp-alert error"><i class="bi bi-x-octagon-fill"></i><div><b>{% trans 'No row can be imported.' %}</b><p class="mb-0">{% trans 'Every row has a problem. Download the rows with errors, fix them and upload the file again.' %}</p></div></div>
+  {% else %}
+    <div class="imp-alert ok"><i class="bi bi-shield-check"></i><div><b>{% trans 'Every row is valid.' %}</b><p class="mb-0">{% blocktrans count counter=job.valid_rows trimmed %}Nothing has been saved yet. Confirm to import {{ counter }} row.{% plural %}Nothing has been saved yet. Confirm to import {{ counter }} rows.{% endblocktrans %}</p></div></div>
+  {% endif %}
+
+  {% if info.unfinished %}
+    <div class="card-soft imp-actions">
+      {% if info.can_commit %}
+        <button type="button" class="btn btn-primary" data-imp-commit data-valid-only="{% if job.error_rows %}1{% endif %}" data-errors="{{ job.error_rows }}" data-valid="{{ job.valid_rows }}" data-url="{% url 'import_commit' job.pk %}">
+          <i class="bi bi-check2-circle"></i> {% if job.error_rows %}{% blocktrans count counter=job.valid_rows trimmed %}Import the {{ counter }} valid row{% plural %}Import the {{ counter }} valid rows{% endblocktrans %}{% else %}{% blocktrans count counter=job.valid_rows trimmed %}Confirm and import {{ counter }} row{% plural %}Confirm and import {{ counter }} rows{% endblocktrans %}{% endif %}</button>
+      {% endif %}
+      <button type="button" class="btn btn-outline-danger" data-post="{% url 'import_delete' job.pk %}" data-confirm="{% trans 'Discard this upload?' %}" data-confirm-text="{% trans 'Nothing has been imported; the file is deleted.' %}" data-confirm-button="{% trans 'Discard' %}" data-danger="1">
+        <i class="bi bi-trash"></i> {% trans 'Discard' %}</button>
+    </div>
+  {% else %}
+    <div class="card-soft imp-actions">
+      <button type="button" class="btn btn-outline-danger" data-post="{% url 'import_delete' job.pk %}" data-confirm="{% trans 'Remove this entry from the history?' %}" data-confirm-text="{% trans 'The imported data is not touched.' %}" data-confirm-button="{% trans 'Remove' %}" data-danger="1">
+        <i class="bi bi-trash"></i> {% trans 'Remove from history' %}</button>
+    </div>
+  {% endif %}
+
+  <div class="card-soft mt-3">
+    <div class="card-head"><h2>{% trans 'Rows' %}</h2><span class="tl-meta">{% trans 'as read from the file' %}</span></div>
+    <div class="card-body-pad imp-preview" data-imp-rows>
+      {% if rows_error %}{% include "imports/_rows.html" with rows_error=rows_error %}{% else %}{% include "imports/_rows.html" %}{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/imports.js' %}"></script>{% endblock %}

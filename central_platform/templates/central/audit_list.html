@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Audit log' %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="mb-0">{% trans 'Audit log' %}</h2>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'audit_csv' %}{% if querystring %}?{{ querystring }}{% endif %}"><i class="bi bi-filetype-csv"></i> {% trans 'Download CSV' %}</a></div>
+<form method="get" class="card card-body mb-3"><div class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label small mb-1" for="a-q">{% trans 'Search' %}</label><input id="a-q" class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'action, university, person, IP' %}"></div>
+  <div class="col-md-3"><label class="form-label small mb-1" for="a-action">{% trans 'Action' %}</label><select id="a-action" class="form-select" name="action"><option value="">{% trans 'All actions' %}</option>{% for a in actions %}<option value="{{ a }}" {% if a == action %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label small mb-1" for="a-from">{% trans 'From' %}</label><input id="a-from" class="form-control" type="date" name="from" value="{{ date_from }}"></div>
+  <div class="col-md-2"><label class="form-label small mb-1" for="a-to">{% trans 'To' %}</label><input id="a-to" class="form-control" type="date" name="to" value="{{ date_to }}"></div>
+  <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary flex-grow-1">{% trans 'Filter' %}</button><a class="btn btn-outline-secondary" href="{% url 'audit_list' %}" title="{% trans 'Clear filters' %}" aria-label="{% trans 'Clear filters' %}"><i class="bi bi-x-lg"></i></a></div>
+</div></form>
+{% for e in errors %}<div class="alert alert-warning py-2">{{ e }}</div>{% endfor %}
+<div class="card"><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+  <thead><tr><th>{% trans 'When' %}</th><th>{% trans 'Who' %}</th><th>{% trans 'Action' %}</th><th>{% trans 'Target' %}</th><th>{% trans 'IP' %}</th><th>{% trans 'Details' %}</th></tr></thead><tbody>
+  {% for e in page %}<tr><td class="text-nowrap">{{ e.created_at|date:"d M Y H:i:s" }}</td><td>{% if e.actor %}{{ e.actor.username }}{% else %}{% trans 'system' %}{% endif %}</td>
+    <td><span class="badge text-bg-secondary">{{ e.action }}</span></td><td>{{ e.target }}</td><td>{{ e.ip_address|default:"" }}</td>
+    <td class="small text-break">{% if e.meta %}<code>{{ e.meta|truncatechars:160 }}</code>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">{% trans 'Nothing matches.' %}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% if page.paginator.num_pages > 1 %}<nav class="mt-3 d-flex gap-2 align-items-center">
+  {% if page.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page.previous_page_number }}">{% trans 'Previous' %}</a>{% endif %}
+  <span class="small text-muted">{% blocktrans with number=page.number num_pages=page.paginator.num_pages count=page.paginator.count trimmed %}Page {{ number }} of {{ num_pages }} · {{ count }} entries{% endblocktrans %}</span>
+  {% if page.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page.next_page_number }}">{% trans 'Next' %}</a>{% endif %}</nav>{% endif %}
+{% endblock %}

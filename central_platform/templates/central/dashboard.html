@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">{% trans 'Dashboard' %}</h2>
+  <form method="post" action="{% url 'check_all' %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm"><i class="bi bi-heart-pulse"></i> {% trans 'Run health checks' %}</button></form>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Universities' %}</div><div class="display-6">{{ stats.total }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Active' %}</div><div class="display-6 text-success">{{ stats.active }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Not active' %}</div><div class="display-6 text-warning">{{ stats.inactive }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Instances (running)' %}</div><div class="display-6">{{ instance_total }} <small class="fs-6 text-muted">({{ running_total }})</small></div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Users (all universities)' %}</div><div class="display-6">{{ usage.users_total }}</div><small class="text-muted">{% blocktrans with users_signed_in_30d=usage.users_signed_in_30d trimmed %}{{ users_signed_in_30d }} signed in during the last 30 days{% endblocktrans %}</small></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Teachers' %}</div><div class="display-6">{{ usage.teachers }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Students' %}</div><div class="display-6">{{ usage.students }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat"><div class="card-body"><div class="text-muted">{% trans 'Groups' %}</div><div class="display-6">{{ usage.groups }}</div><small class="text-muted">{% blocktrans with reporting=usage.reporting count counter=instance_total trimmed %}from {{ reporting }} of {{ counter }} instance{% plural %}from {{ reporting }} of {{ counter }} instances{% endblocktrans %}</small></div></div></div>
+</div>
+{% if attention %}<div class="card border-warning mb-4"><div class="card-header"><i class="bi bi-exclamation-triangle"></i> {% blocktrans with attention=attention|length trimmed %}Needs attention ({{ attention }}){% endblocktrans %}</div><ul class="list-group list-group-flush">
+  {% for a in attention %}<li class="list-group-item"><span class="badge text-bg-{{ a.tone }} me-2">{% if a.tone == 'danger' %}{% trans 'urgent' %}{% else %}{% trans 'check' %}{% endif %}</span><a href="{{ a.url }}">{{ a.text }}</a></li>{% endfor %}</ul></div>{% endif %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="d-flex justify-content-between"><span>{% trans 'CPU' %}</span><b>{{ metrics.cpu_percent }}%</b></div>
+    <div class="progress my-2"><div class="progress-bar" style="width:{{ metrics.cpu_percent }}%"></div></div><small class="text-muted">{% blocktrans with cpu_count=metrics.cpu_count load_1m=metrics.load_1m trimmed %}{{ cpu_count }} cores · load {{ load_1m }}{% endblocktrans %}</small></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="d-flex justify-content-between"><span>{% trans 'RAM' %}</span><b>{{ metrics.ram_percent }}%</b></div>
+    <div class="progress my-2"><div class="progress-bar bg-info" style="width:{{ metrics.ram_percent }}%"></div></div><small class="text-muted">{% blocktrans with ram_used_gb=metrics.ram_used_gb ram_total_gb=metrics.ram_total_gb trimmed %}{{ ram_used_gb }} / {{ ram_total_gb }} GB{% endblocktrans %}</small></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><div class="d-flex justify-content-between"><span>{% trans 'Disk' %}</span><b>{{ metrics.disk_percent }}%</b></div>
+    <div class="progress my-2"><div class="progress-bar bg-warning" style="width:{{ metrics.disk_percent }}%"></div></div><small class="text-muted">{% blocktrans with disk_free_gb=metrics.disk_free_gb disk_total_gb=metrics.disk_total_gb trimmed %}{{ disk_free_gb }} GB free of {{ disk_total_gb }}{% endblocktrans %}</small></div></div></div>
+</div>
+<div class="card mb-4"><div class="card-header">{% trans 'Instance health' %}</div>
+<div class="table-responsive"><table class="table mb-0 align-middle">
+<thead><tr><th>{% trans 'University' %}</th><th>{% trans 'Subdomain' %}</th><th>{% trans 'State' %}</th><th>{% trans 'HTTP' %}</th><th>{% trans 'DB' %}</th><th>{% trans 'Worker' %}</th><th>{% trans 'Response' %}</th><th>{% trans 'DB size' %}</th><th>{% trans 'Users' %}</th><th>{% trans 'Checked' %}</th></tr></thead>
+{% for i in instances %}<tr>
+  <td><a href="{% url 'university_detail' i.university.slug %}">{{ i.university.short_name }}</a></td><td>{{ i.subdomain }}</td><td>{{ i.get_state_display }}</td>
+  <td>{% if i.h_at %}{% if i.h_http %}<span class="badge text-bg-success">{% trans 'ok' %}</span>{% else %}<span class="badge text-bg-danger">{% trans 'down' %}</span>{% endif %}{% else %}–{% endif %}</td>
+  <td>{% if i.h_at %}{% if i.h_db %}<span class="badge text-bg-success">{% trans 'ok' %}</span>{% else %}<span class="badge text-bg-danger">{% trans 'down' %}</span>{% endif %}{% else %}–{% endif %}</td>
+  <td>{% if i.h_at %}{% if i.h_worker %}<span class="badge text-bg-success">{% trans 'ok' %}</span>{% else %}<span class="badge text-bg-danger">{% trans 'down' %}</span>{% endif %}{% else %}–{% endif %}</td>
+  <td>{% if i.h_ms is not None %}{% blocktrans with h_ms=i.h_ms trimmed %}{{ h_ms }} ms{% endblocktrans %}{% else %}–{% endif %}</td><td>{% if i.h_size %}{{ i.h_size|filesizeformat }}{% else %}–{% endif %}</td>
+  <td>{% if i.h_users_total is not None %}{{ i.h_users_total }}{% else %}–{% endif %}</td>
+  <td>{% if i.h_at %}{% blocktrans with age=i.h_at|timesince trimmed %}{{ age }} ago{% endblocktrans %}{% else %}{% trans 'never' %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="10" class="text-center text-muted p-4">{% trans 'No instances yet.' %} <a href="{% url 'university_create' %}">{% trans 'Register a university' %}</a>.</td></tr>{% endfor %}
+</table></div></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card"><div class="card-header">{% trans 'Recently registered' %}</div><ul class="list-group list-group-flush">
+    {% for u in recent %}<li class="list-group-item d-flex justify-content-between"><a href="{% url 'university_detail' u.slug %}">{{ u.full_name }}</a><span class="badge text-bg-secondary">{{ u.get_status_display }}</span></li>
+    {% empty %}<li class="list-group-item text-muted">{% trans 'Nothing yet.' %}</li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">{% trans 'Errors and recent activity' %}</div><ul class="list-group list-group-flush">
+    {% for j in failed_jobs %}<li class="list-group-item text-danger"><i class="bi bi-exclamation-triangle"></i> {% blocktrans with short_name=j.university.short_name current_step=j.current_step trimmed %}{{ short_name }}: failed at {{ current_step }}{% endblocktrans %}</li>{% endfor %}
+    {% for a in audit %}<li class="list-group-item small">{{ a.created_at|date:"d.m H:i" }} · {{ a.action }} · {{ a.target }}</li>{% empty %}<li class="list-group-item text-muted">{% trans 'No activity.' %}</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

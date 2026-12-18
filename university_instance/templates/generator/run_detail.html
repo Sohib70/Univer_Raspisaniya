@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{% blocktrans with pk=run.pk trimmed %}Run #{{ pk }}{% endblocktrans %}{% endblock %}
+{% block head %}<link href="{% static 'css/generator.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="gen" data-gen-run data-status-url="{{ status_url }}" data-state="{{ run.status }}" data-elapsed="{{ elapsed }}">
+  <nav class="small mb-2" aria-label="{% trans 'Breadcrumb' %}"><a href="{% url 'run_list' %}?semester={{ run.semester_id }}"><i class="bi bi-arrow-left"></i> {% blocktrans with semester=run.semester trimmed %}All runs of {{ semester }}{% endblocktrans %}</a></nav>
+  <div class="page-head">
+    <div><h1 class="d-flex flex-wrap align-items-center gap-2">{% blocktrans with pk=run.pk trimmed %}Run #{{ pk }}{% endblocktrans %} <span data-gen-badge>{% include "generator/_run_badge.html" %}</span></h1>
+      <div class="sub">{% blocktrans with semester=run.semester scope=row.scope time_limit_seconds=run.time_limit_seconds display_name=run.created_by.display_name|default:"the system" created_at=run.created_at|date:"j M Y, H:i" count counter=run.variants trimmed %}{{ semester }} · {{ scope }} · {{ counter }} variant · {{ time_limit_seconds }} s · started by {{ display_name }}, {{ created_at }}{% plural %}{{ semester }} · {{ scope }} · {{ counter }} variants · {{ time_limit_seconds }} s · started by {{ display_name }}, {{ created_at }}{% endblocktrans %}</div></div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-secondary" href="{{ versions_url }}"><i class="bi bi-layers"></i> {% trans 'Versions' %}</a>
+      <a class="btn btn-outline-secondary" href="{% url 'generator' %}?semester={{ run.semester_id }}"><i class="bi bi-cpu"></i> {% trans 'New run' %}</a>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------ live progress (also the summary line once finished) #}
+  <div class="card-soft gen-progress" data-gen-live{% if not row.active %} hidden{% endif %}>
+    <div class="gen-progress-top"><div><b data-gen-stage>{{ run.stage|default:"Waiting for a worker" }}</b>
+      <div class="tl-meta"><span data-gen-elapsed>{{ elapsed }}</span> {% blocktrans with time_limit_seconds=run.time_limit_seconds trimmed %}s of up to {{ time_limit_seconds }} s{% endblocktrans %}<span data-gen-solutions></span></div></div>
+      <button class="btn btn-outline-danger btn-sm" data-post="{{ cancel_url }}" data-reload="no" data-confirm="{% trans 'Stop this run?' %}" data-confirm-text="{% trans 'The best result found so far is kept.' %}" data-confirm-button="{% trans 'Stop the run' %}" data-danger="1" data-gen-cancel>
+        <i class="bi bi-stop-circle"></i> {% trans 'Stop' %}</button></div>
+    <div class="progress gen-bar" role="progressbar" aria-label="{% trans 'Progress' %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ run.progress }}"><div class="progress-bar" data-gen-bar style="width: {{ run.progress }}%"></div></div>
+    <div class="tl-meta mt-1"><span data-gen-pct>{{ run.progress }}</span>%<span class="gen-stop-note" data-gen-stopping hidden> {% trans '· stopping, waiting for the solver to react' %}</span></div>
+    <div class="gen-conn text-danger small mt-2" data-gen-conn hidden><i class="bi bi-wifi-off"></i> {% trans 'Lost contact with the server. Trying again…' %}</div>
+  </div>
+
+  {% if run.status == "failed" %}
+    <div class="gen-alert error"><i class="bi bi-x-octagon-fill"></i><div><b>{% trans 'The run failed.' %}</b>
+      <p class="mb-0">{% for l in log_lines|slice:"-1:" %}{{ l }}{% endfor %} {% trans 'The full log is below. Fix the cause and start a new run.' %}</p></div></div>
+  {% elif run.status == "cancelled" %}
+    <div class="gen-alert warn"><i class="bi bi-slash-circle"></i><div><b>{% trans 'The run was cancelled before any timetable was found.' %}</b><p class="mb-0">{% trans 'Nothing was saved.' %}</p></div></div>
+  {% endif %}
+
+  {% if run.status == "succeeded" %}
+    {% if run.solver_status == "INFEASIBLE" or unplaced %}
+      <div class="gen-alert warn"><i class="bi bi-exclamation-triangle-fill"></i><div><b>{% if run.solver_status == "INFEASIBLE" %}{% trans 'No complete timetable was found.' %}{% else %}{% trans 'Some lessons could not be placed.' %}{% endif %}</b>
+        <p class="mb-0">{% blocktrans count counter=unplaced|length trimmed %}{{ counter }} lesson below is missing from the best result. A draft with the placed lessons was saved so you can see it, but it cannot be approved until every lesson is placed.{% plural %}{{ counter }} lessons below are missing from the best result. A draft with the placed lessons was saved so you can see it, but it cannot be approved until every lesson is placed.{% endblocktrans %}</p></div></div>
+    {% endif %}
+    <div class="gen-tiles">
+      <div class="card-soft"><span>{% trans 'Solver' %}</span><b>{{ run.solver_status|default:"–" }}</b></div>
+      <div class="card-soft"><span>{% trans 'Lessons placed' %}</span><b>{{ run.sessions_count }}</b></div>
+      <div class="card-soft"><span>{% trans 'Not placed' %}</span><b class="{% if unplaced %}text-danger{% endif %}">{{ unplaced|length }}</b></div>
+      <div class="card-soft"><span>{% trans 'Duration' %}</span><b>{% if run.duration_seconds %}{{ run.duration_seconds|floatformat:0 }} s{% else %}–{% endif %}</b></div>
+    </div>
+  {% endif %}
+
+  {% if variants %}
+    <h2 class="gen-h">{% trans 'Variants' %}</h2>
+    <div class="gen-variants">
+      {% for v in variants %}
+        <div class="card-soft gen-variant{% if v.recommended %} is-best{% endif %}" data-variant="{{ v.variant }}">
+          <div class="gen-variant-head"><b>{% if v.partial %}{% trans 'Partial result' %}{% else %}{% blocktrans with variant=v.variant trimmed %}Variant {{ variant }}{% endblocktrans %}{% endif %}</b><span class="tl-meta">{{ v.profile_label }}</span>
+            {% if v.recommended %}<span class="badge-soft cyan ms-auto"><i class="bi bi-star-fill"></i>{% trans 'Recommended' %}</span>{% endif %}</div>
+          <div class="gen-variant-badges">
+            {% if v.partial %}<span class="badge-soft amber"><i class="bi bi-exclamation-triangle"></i>{% trans 'Lessons missing' %}</span>
+            {% elif v.valid %}<span class="badge-soft green"><i class="bi bi-shield-check"></i>{% trans 'Valid' %}</span>
+            {% elif v.violations is not None %}<span class="badge-soft red"><i class="bi bi-x-octagon"></i>{% blocktrans count counter=v.violations trimmed %}{{ counter }} violation{% plural %}{{ counter }} violations{% endblocktrans %}</span>
+            {% else %}<span class="badge-soft gray">{% trans 'No solution' %}</span>{% endif %}
+            <span class="badge-soft gray">{{ v.status }}</span>
+          </div>
+          <dl class="gen-kv">
+            <div><dt>{% trans 'Placed' %}</dt><dd>{{ v.placed }}</dd></div><div><dt>{% trans 'Not placed' %}</dt><dd{% if v.unplaced %} class="text-danger"{% endif %}>{{ v.unplaced }}</dd></div>
+            <div><dt>{% trans 'Quality score' %}</dt><dd>{% if v.score is not None %}{{ v.score|floatformat:0 }}{% else %}–{% endif %}</dd></div><div><dt>{% trans 'Solver time' %}</dt><dd>{{ v.seconds }} s</dd></div>
+          </dl>
+          {% if v.terms %}<details class="gen-terms"><summary>{% trans 'What the score is made of' %}</summary>
+            <ul>{% for name, val in v.terms %}<li><span>{{ name }}</span><b>{{ val }}</b></li>{% endfor %}</ul>
+            <p class="small text-muted mb-0">{% trans 'Lower is better. Every term is a cost the solver tried to reduce.' %}</p></details>{% endif %}
+          <div class="gen-variant-actions">
+            {% if v.timetable_url %}<a class="btn btn-sm btn-primary" href="{{ v.timetable_url }}"><i class="bi bi-calendar-week"></i> {% trans 'Open timetable' %}</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ v.detail_url }}"><i class="bi bi-clipboard-check"></i> {% blocktrans with version_number=v.version_number trimmed %}Version v{{ version_number }}{% endblocktrans %}</a>
+            {% else %}<span class="text-muted small">{% trans 'No timetable was saved for this variant.' %}</span>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if unplaced %}
+    <div class="card-soft mt-3"><div class="card-head"><h2>{% trans 'Lessons that could not be placed' %}</h2><span class="badge-soft red">{{ unplaced|length }}</span></div>
+      <div class="table-responsive"><table class="table table-modern"><thead><tr><th>{% trans 'Lesson' %}</th><th>{% trans 'Session' %}</th><th>{% trans 'Why' %}</th></tr></thead>
+        <tbody>{% for u in unplaced %}<tr><td class="fw-semibold">{{ u.label }}</td><td>{{ u.session }}</td><td>{{ u.reason }}</td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+
+  {% if conflict_groups %}
+    <div class="card-soft mt-3"><div class="card-head"><h2>{% trans 'What blocked the solver' %}</h2></div>
+      <div class="card-body-pad gen-conflicts">
+        {% for g in conflict_groups %}
+          <details class="tl-issue error" {% if forloop.first %}open{% endif %}><summary><i class="bi bi-x-octagon-fill"></i><b>{{ g.label }}</b><span class="badge-soft red">{{ g.items|length }}</span></summary>
+            <ul>{% for c in g.items %}<li>{% if c.code %}<span class="gen-code">{{ c.code }}</span>{% endif %}{{ c.message }}</li>{% endfor %}</ul></details>
+        {% endfor %}
+      </div></div>
+  {% endif %}
+
+  <div class="card-soft mt-3"><div class="card-head"><h2>{% trans 'Log' %}</h2><span class="tl-meta" data-gen-loglines>{% blocktrans count counter=log_lines|length trimmed %}{{ counter }} line{% plural %}{{ counter }} lines{% endblocktrans %}</span></div>
+    <pre class="gen-log" data-gen-log tabindex="0">{% for l in log_lines %}{{ l }}
+{% empty %}{% trans 'Nothing logged yet.' %}{% endfor %}</pre></div>
+
+  {% if base_version %}<p class="small text-muted mt-2">{% url 'version_detail' base_version as base_url %}{% blocktrans trimmed %}This run built on version <a href="{{ base_url }}">#{{ base_version }}</a>: groups outside the selection keep their lessons from it.{% endblocktrans %}</p>{% endif %}
+  {% if group_names %}<p class="small text-muted">{% blocktrans with group_names=group_names|join:", " trimmed %}Groups: {{ group_names }}{% endblocktrans %}</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/generator.js' %}"></script>{% endblock %}

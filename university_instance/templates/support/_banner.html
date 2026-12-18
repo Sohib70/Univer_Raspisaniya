@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 py-2" role="status" data-support-banner>
+  <i class="bi bi-life-preserver fs-5"></i>
+  <div class="flex-grow-1"><strong>{% trans 'Platform support session' %}</strong> {% blocktrans with expires_at=support_grant.expires_at|date:"d M H:i" trimmed %}- read-only. Everything you open is recorded in this university's audit log. Ends {{ expires_at }}.{% endblocktrans %}</div>
+  <form method="post" action="{% url 'support_end' %}" data-no-busy>{% csrf_token %}<button class="btn btn-sm btn-light">{% trans 'End session' %}</button></form>
+</div>

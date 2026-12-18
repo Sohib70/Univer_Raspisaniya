@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ title }}</h1>{% if crud.subtitle %}<div class="sub">{{ crud.subtitle }}</div>{% endif %}</div>
+  <div class="d-flex gap-2 flex-wrap">
+    {% for label, url, icon in header_links %}<a class="btn btn-light border" href="{{ url }}"><i class="bi {{ icon }}"></i> {{ label }}</a>{% endfor %}
+    {% for label, url, icon, confirm in header_actions %}<button class="btn btn-light border" data-post="{{ url }}" data-confirm="{{ confirm }}"><i class="bi {{ icon }}"></i> {{ label }}</button>{% endfor %}
+    {% if can_manage %}<button class="btn btn-primary" data-crud-new="{{ new_url }}"><i class="bi bi-plus-lg"></i> {% blocktrans with singular=crud.singular trimmed %}New {{ singular }}{% endblocktrans %}</button>{% endif %}
+  </div>
+</div>
+
+<div class="card-soft" data-crud data-table-url="{{ table_url }}">
+  <div class="toolbar">
+    {% if crud.search_fields %}
+      <div class="search-box"><i class="bi bi-search"></i>
+        <input type="search" class="form-control" placeholder="{% blocktrans with title=crud.title|lower trimmed %}Search {{ title }}…{% endblocktrans %}" data-crud-search value="{{ q }}" aria-label="{% trans 'Search' %}"></div>
+    {% endif %}
+    {% for f in filters %}
+      <select class="form-select w-auto" name="{{ f.param }}" data-crud-filter aria-label="{{ f.label }}">
+        <option value="">{% blocktrans with label=f.label trimmed %}{{ label }}: all{% endblocktrans %}</option>
+        {% for value, label in f.choices %}<option value="{{ value }}"{% if f.value == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    {% endfor %}
+    {% if crud.search_fields or filters %}<button type="button" class="btn btn-link text-muted ms-auto" data-crud-reset><i class="bi bi-x-circle"></i> {% trans 'Reset' %}</button>{% endif %}
+  </div>
+  <div data-crud-table>{% include "crud/_table.html" %}</div>
+</div>
+{% endblock %}

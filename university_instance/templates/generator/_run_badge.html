@@ -1,0 +1,7 @@
+{% load i18n %}
+{# status pill of a generator run: pass `run` #}
+{% if run.status == "succeeded" %}<span class="badge-soft green"><i class="bi bi-check-circle"></i>{% trans 'Finished' %}</span>
+{% elif run.status == "running" %}<span class="badge-soft cyan"><i class="bi bi-arrow-repeat gen-spin"></i>{% trans 'Running' %}</span>
+{% elif run.status == "queued" %}<span class="badge-soft gray"><i class="bi bi-hourglass-split"></i>{% trans 'Queued' %}</span>
+{% elif run.status == "failed" %}<span class="badge-soft red"><i class="bi bi-x-octagon"></i>{% trans 'Failed' %}</span>
+{% else %}<span class="badge-soft amber"><i class="bi bi-slash-circle"></i>{% trans 'Cancelled' %}</span>{% endif %}

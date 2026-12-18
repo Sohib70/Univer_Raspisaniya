@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h2>{% trans 'Universities' %}</h2><a class="btn btn-primary" href="{% url 'university_create' %}"><i class="bi bi-plus-lg"></i> {% trans 'Register university' %}</a></div>
+<form class="mb-3"><div class="input-group"><input name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Search by name or code' %}"><button class="btn btn-outline-secondary">{% trans 'Search' %}</button></div></form>
+<div class="card"><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>{% trans 'Name' %}</th><th>{% trans 'Code' %}</th><th>{% trans 'Region' %}</th><th>{% trans 'Subdomain' %}</th><th>{% trans 'Status' %}</th></tr></thead>
+{% for u in universities %}<tr><td><a href="{% url 'university_detail' u.slug %}">{{ u.full_name }}</a></td><td>{{ u.code }}</td><td>{{ u.region }}</td>
+<td>{% if u.instance %}{{ u.instance.subdomain }}{% else %}–{% endif %}</td><td><span class="badge text-bg-{% if u.status == 'active' %}success{% elif u.status == 'failed' %}danger{% elif u.status == 'suspended' %}warning{% else %}secondary{% endif %}">{{ u.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="5" class="text-center text-muted p-4">{% trans 'No universities found.' %}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

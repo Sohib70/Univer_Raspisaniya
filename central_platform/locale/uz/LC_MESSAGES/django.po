@@ -1,0 +1,1669 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 17:54+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/models.py
+msgid "platform admin"
+msgstr "platforma administratori"
+
+#: apps/accounts/views.py
+msgid "Too many failed attempts. Try again in a few minutes."
+msgstr "Juda koʻp muvaffaqiyatsiz urinish. Bir necha daqiqadan soʻng qayta urinib koʻring."
+
+#: apps/backups/models.py
+msgid "Manual"
+msgstr "Qoʻlda"
+
+#: apps/backups/models.py
+msgid "Scheduled"
+msgstr "Rejalashtirilgan"
+
+#: apps/backups/models.py
+msgid "Safety (before a restore)"
+msgstr "Xavfsizlik nusxasi (tiklashdan oldin)"
+
+#: apps/backups/models.py
+msgid "Before an upgrade"
+msgstr "Yangilashdan oldin"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Running"
+msgstr "Bajarilmoqda"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Succeeded"
+msgstr "Muvaffaqiyatli"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Failed"
+msgstr "Muvaffaqiyatsiz"
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(item)s is not installed on the server (install the PostgreSQL client tools)."
+msgstr "%(item)s serverda oʻrnatilmagan (PostgreSQL mijoz vositalarini oʻrnating)."
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(name)s timed out after %(timeout)s seconds"
+msgstr "%(name)s %(timeout)s soniyadan keyin vaqt chegarasiga yetdi"
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(name)s failed: %(err)s"
+msgstr "%(name)s bajarilmadi: %(err)s"
+
+#: apps/backups/services.py apps/support/services.py templates/central/support.html
+msgid "This university has no instance yet."
+msgstr "Bu universitetning hali nusxasi (instansi) yoʻq."
+
+#: apps/backups/services.py apps/backups/views.py
+#, python-format
+msgid "Backup failed: %(error)s"
+msgstr "Zaxira nusxa yaratilmadi: %(error)s"
+
+#: apps/backups/services.py
+msgid "Only a successful backup can be used."
+msgstr "Faqat muvaffaqiyatli zaxira nusxadan foydalanish mumkin."
+
+#: apps/backups/services.py
+#, python-format
+msgid "The %(label)s of this backup is missing."
+msgstr "Bu zaxira nusxaning %(label)s yoʻq."
+
+#: apps/backups/services.py
+#, python-format
+msgid "The %(label)s of this backup is corrupted (checksum mismatch)."
+msgstr "Bu zaxira nusxaning %(label)s buzilgan (nazorat yigʻindisi mos kelmadi)."
+
+#: apps/backups/services.py
+msgid "Nothing to download."
+msgstr "Yuklab olish uchun hech narsa yoʻq."
+
+#: apps/backups/services.py
+msgid "The file is missing."
+msgstr "Fayl topilmadi."
+
+#: apps/backups/services.py
+#, python-format
+msgid "Could not switch to the restored database: %(exc)s"
+msgstr "Tiklangan maʼlumotlar bazasiga oʻtib boʻlmadi: %(exc)s"
+
+#: apps/backups/services.py apps/backups/views.py
+msgid "Only active or suspended universities can be restored."
+msgstr "Faqat faol yoki toʻxtatilgan universitetlarni tiklash mumkin."
+
+#: apps/backups/services.py
+#, python-format
+msgid "Restore failed (nothing was changed in the database): %(exc)s"
+msgstr "Tiklash amalga oshmadi (maʼlumotlar bazasida hech narsa oʻzgarmadi): %(exc)s"
+
+#: apps/backups/views.py
+msgid "Backup finished."
+msgstr "Zaxira nusxa tayyor."
+
+#: apps/backups/views.py
+msgid "Backup started in the background."
+msgstr "Zaxira nusxa orqa fonda boshlandi."
+
+#: apps/backups/views.py
+#, python-format
+msgid "To restore, type the university slug (%(slug)s) in the confirmation box. Nothing was changed."
+msgstr "Tiklash uchun tasdiqlash maydoniga universitet slug qiymatini (%(slug)s) kiriting. Hech narsa oʻzgarmadi."
+
+#: apps/backups/views.py
+msgid "Only a successful backup can be restored."
+msgstr "Faqat muvaffaqiyatli zaxira nusxani tiklash mumkin."
+
+#: apps/backups/views.py apps/instance_manager/releases.py
+#, python-format
+msgid "%(busy)s is already running for %(short_name)s."
+msgstr "%(short_name)s uchun %(busy)s allaqachon bajarilmoqda."
+
+#: apps/backups/views.py
+#, python-format
+msgid "Backup #%(pk)s restored. A safety backup of the previous state was made first."
+msgstr "#%(pk)s zaxira nusxa tiklandi. Avval oldingi holatning xavfsizlik nusxasi yaratildi."
+
+#: apps/backups/views.py
+msgid "Restore started in the background. This page shows the result; the university is unavailable for a short time."
+msgstr "Tiklash orqa fonda boshlandi. Natija shu sahifada koʻrinadi; universitet qisqa vaqt mavjud boʻlmaydi."
+
+#: apps/backups/views.py
+msgid "A running backup cannot be deleted."
+msgstr "Bajarilayotgan zaxira nusxani oʻchirib boʻlmaydi."
+
+#: apps/backups/views.py
+msgid "Backup deleted."
+msgstr "Zaxira nusxa oʻchirildi."
+
+#: apps/instance_manager/models.py
+msgid "Directory with manage.py (process runner)"
+msgstr "manage.py joylashgan papka (jarayon ishga tushiruvchisi)"
+
+#: apps/instance_manager/models.py
+msgid "Full image reference (docker runner); empty = <repo>:<version>"
+msgstr "Tasvirning toʻliq manzili (docker ishga tushiruvchisi); boʻsh = <repo>:<versiya>"
+
+#: apps/instance_manager/models.py
+msgid "Given to newly registered universities"
+msgstr "Yangi roʻyxatdan oʻtgan universitetlarga beriladi"
+
+#: apps/instance_manager/models.py
+msgid "Stopped"
+msgstr "Toʻxtatilgan"
+
+#: apps/instance_manager/models.py
+msgid "Failed - rolled back automatically"
+msgstr "Muvaffaqiyatsiz — avtomatik ortga qaytarildi"
+
+#: apps/instance_manager/releases.py
+msgid "The code directory must be an absolute path."
+msgstr "Kod papkasi mutlaq yoʻl boʻlishi kerak."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "The code directory must be inside the releases folder (%(folder)s)."
+msgstr "Kod papkasi relizlar papkasi (%(folder)s) ichida boʻlishi kerak."
+
+#: apps/instance_manager/releases.py
+msgid "The code directory has no manage.py."
+msgstr "Kod papkasida manage.py yoʻq."
+
+#: apps/instance_manager/releases.py
+msgid "The version may contain letters, digits and . _ + - only (max 30 characters), e.g. 1.4.0."
+msgstr "Versiya faqat harflar, raqamlar va . _ + - belgilaridan iborat boʻlishi mumkin (eng koʻpi bilan 30 belgi), masalan 1.4.0."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(version)s already exists."
+msgstr "%(version)s versiyasi allaqachon mavjud."
+
+#: apps/instance_manager/releases.py
+msgid "That is not a valid image reference."
+msgstr "Bu tasvir manzili notoʻgʻri."
+
+#: apps/instance_manager/releases.py
+msgid "Give the directory the release lives in."
+msgstr "Reliz joylashgan papkani kiriting."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "migrate failed: %(output)s"
+msgstr "migrate bajarilmadi: %(output)s"
+
+#: apps/instance_manager/releases.py templates/central/versions.html
+msgid "Only active or suspended universities can be upgraded."
+msgstr "Faqat faol yoki toʻxtatilgan universitetlarni yangilash mumkin."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "%(short_name)s already runs version %(target)s."
+msgstr "%(short_name)s allaqachon %(target)s versiyasida ishlayapti."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(version)s did not become healthy within %(seconds)s seconds."
+msgstr "%(version)s versiyasi %(seconds)s soniya ichida sogʻlom holatga kelmadi."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(previous_version)s did not become healthy after the rollback."
+msgstr "Ortga qaytarishdan keyin %(previous_version)s versiyasi sogʻlom holatga kelmadi."
+
+#: apps/instance_manager/releases.py
+msgid "Only the latest successful upgrade, with its safety backup still intact, can be rolled back."
+msgstr "Faqat oxirgi muvaffaqiyatli yangilashni, uning xavfsizlik nusxasi butun boʻlsagina, ortga qaytarish mumkin."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(from_version)s did not become healthy."
+msgstr "%(from_version)s versiyasi sogʻlom holatga kelmadi."
+
+#: apps/instance_manager/services.py
+msgid "Only active universities can be suspended."
+msgstr "Faqat faol universitetlarni toʻxtatib qoʻyish mumkin."
+
+#: apps/instance_manager/services.py
+msgid "Only suspended universities can be activated."
+msgstr "Faqat toʻxtatilgan universitetlarni faollashtirish mumkin."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(short_name)s suspended."
+msgstr "%(short_name)s toʻxtatildi."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(short_name)s activated."
+msgstr "%(short_name)s faollashtirildi."
+
+#: apps/instance_manager/views.py
+msgid "Unknown action; expected 'suspend' or 'activate'."
+msgstr "Nomaʼlum amal; 'suspend' yoki 'activate' kutilgan."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Release %(version)s registered."
+msgstr "%(version)s relizi roʻyxatga olindi."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(version)s is now given to newly registered universities."
+msgstr "Endi %(version)s yangi roʻyxatdan oʻtgan universitetlarga beriladi."
+
+#: apps/instance_manager/views.py
+msgid "Choose a version."
+msgstr "Versiyani tanlang."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Upgrade to %(version)s started in the background. This page refreshes by itself."
+msgstr "%(version)s versiyasiga yangilash orqa fonda boshlandi. Sahifa oʻzi yangilanadi."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Upgraded to %(version)s."
+msgstr "%(version)s versiyasiga yangilandi."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "To roll back, type the university slug (%(slug)s) in the confirmation box. Nothing was changed."
+msgstr "Ortga qaytarish uchun tasdiqlash maydoniga universitet slug qiymatini (%(slug)s) kiriting. Hech narsa oʻzgarmadi."
+
+#: apps/instance_manager/views.py
+msgid "Rollback started in the background. This page refreshes by itself."
+msgstr "Ortga qaytarish orqa fonda boshlandi. Sahifa oʻzi yangilanadi."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Rolled back to %(from_version)s."
+msgstr "%(from_version)s versiyasiga qaytarildi."
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: provisioning failed at %(step)s"
+msgstr "%(university)s: joriy etish %(step)s bosqichida muvaffaqiyatsiz tugadi"
+
+#: apps/monitoring/selectors.py
+msgid "web"
+msgstr "veb"
+
+#: apps/monitoring/selectors.py
+msgid "database"
+msgstr "maʼlumotlar bazasi"
+
+#: apps/monitoring/selectors.py
+msgid "worker"
+msgstr "ishchi jarayon"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s is unhealthy: %(parts)s down"
+msgstr "%(university)s nosoz: %(parts)s ishlamayapti"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: rollback to %(version)s failed"
+msgstr "%(university)s: %(version)s versiyasiga ortga qaytarish muvaffaqiyatsiz tugadi"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: rollback to %(version)s was rolled back"
+msgstr "%(university)s: %(version)s versiyasiga ortga qaytarish bekor qilindi"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: upgrade to %(version)s failed"
+msgstr "%(university)s: %(version)s versiyasiga yangilash muvaffaqiyatsiz tugadi"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: upgrade to %(version)s was rolled back"
+msgstr "%(university)s: %(version)s versiyasiga yangilash ortga qaytarildi"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: a %(kind)s backup failed"
+msgstr "%(university)s: zaxira nusxa (%(kind)s) yaratilmadi"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: no successful backup in the last %(days)s days"
+msgstr "%(university)s: oxirgi %(days)s kunda muvaffaqiyatli zaxira nusxa yoʻq"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: subscription - %(state)s"
+msgstr "%(university)s: obuna — %(state)s"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "(%(days)s days left)"
+msgstr "(%(days)s kun qoldi)"
+
+#: apps/monitoring/views.py
+msgid "Healthy."
+msgstr "Sogʻlom."
+
+#: apps/monitoring/views.py
+#, python-format
+msgid "Unhealthy: %(detail)s"
+msgstr "Nosoz: %(detail)s"
+
+#: apps/monitoring/views.py
+msgid "check failed"
+msgstr "tekshiruv muvaffaqiyatsiz"
+
+#: apps/monitoring/views.py
+msgid "Health checks completed."
+msgstr "Sogʻliq tekshiruvlari yakunlandi."
+
+#: apps/provisioning/models.py apps/universities/models.py
+msgid "Pending"
+msgstr "Kutilmoqda"
+
+#: apps/provisioning/services.py
+#, python-format
+msgid "UniSchedule: %(short_name)s is ready"
+msgstr "UniSchedule: %(short_name)s tayyor"
+
+#: apps/provisioning/services.py
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Your UniSchedule environment is ready: %(url)s/\n"
+"Login: %(login)s\n"
+"\n"
+"Retrieve your one-time password here (valid %(hours)sh, can be opened once):\n"
+"%(link)s\n"
+msgstr ""
+"Assalomu alaykum, %(name)s!\n"
+"\n"
+"UniSchedule muhitingiz tayyor: %(url)s/\n"
+"Login: %(login)s\n"
+"\n"
+"Bir martalik parolingizni shu yerdan oling (%(hours)s soat amal qiladi, faqat bir marta ochiladi):\n"
+"%(link)s\n"
+
+#: apps/provisioning/views.py
+msgid "Provisioning retry queued."
+msgstr "Joriy etishni qayta urinish navbatga qoʻyildi."
+
+#: apps/subscriptions/forms.py
+msgid "Leave empty for no end date."
+msgstr "Tugash sanasi boʻlmasa, boʻsh qoldiring."
+
+#: apps/subscriptions/models.py
+msgid "Trial"
+msgstr "Sinov"
+
+#: apps/subscriptions/models.py
+msgid "Standard"
+msgstr "Standart"
+
+#: apps/subscriptions/models.py
+msgid "Premium"
+msgstr "Premium"
+
+#: apps/subscriptions/services.py apps/universities/models.py templates/central/dashboard.html
+msgid "Active"
+msgstr "Faol"
+
+#: apps/subscriptions/services.py
+msgid "Expiring soon"
+msgstr "Tez orada tugaydi"
+
+#: apps/subscriptions/services.py
+msgid "Expired - grace period"
+msgstr "Muddati tugagan — imtiyozli davr"
+
+#: apps/subscriptions/services.py
+msgid "Expired"
+msgstr "Muddati oʻtgan"
+
+#: apps/subscriptions/services.py
+msgid "No subscription"
+msgstr "Obuna yoʻq"
+
+#: apps/subscriptions/services.py
+msgid "Unknown plan."
+msgstr "Nomaʼlum tarif."
+
+#: apps/subscriptions/services.py
+msgid "A trial needs an end date."
+msgstr "Sinov muddati uchun tugash sanasi kerak."
+
+#: apps/subscriptions/services.py
+msgid "The end date is too far in the past."
+msgstr "Tugash sanasi juda uzoq oʻtmishda."
+
+#: apps/subscriptions/services.py apps/subscriptions/views.py
+msgid "Choose between 1 and 3660 days."
+msgstr "1 dan 3660 kungacha tanlang."
+
+#: apps/subscriptions/views.py
+#, python-format
+msgid "Subscription of %(short_name)s updated."
+msgstr "%(short_name)s obunasi yangilandi."
+
+#: apps/subscriptions/views.py
+#, python-format
+msgid "%(short_name)s renewed until %(date)s."
+msgstr "%(short_name)s obunasi %(date)s gacha uzaytirildi."
+
+#: apps/support/services.py
+msgid "That is not an access code. It has 16 letters and digits, like ABCD-EFGH-JKLM-NPQR."
+msgstr "Bu kirish kodi emas. U 16 ta harf va raqamdan iborat, masalan ABCD-EFGH-JKLM-NPQR."
+
+#: apps/support/services.py
+msgid "Support access is not set up for this university (it has no signing key)."
+msgstr "Bu universitet uchun texnik yordamga kirish sozlanmagan (imzo kaliti yoʻq)."
+
+#: apps/support/services.py
+msgid "Write why you are entering (5 to 200 characters). It is kept in the platform audit log."
+msgstr "Nima uchun kirayotganingizni yozing (5 dan 200 gacha belgi). U platforma audit jurnalida saqlanadi."
+
+#: apps/support/services.py
+msgid "Only active or suspended universities can be entered."
+msgstr "Faqat faol yoki toʻxtatilgan universitetlarga kirish mumkin."
+
+#: apps/support/services.py
+msgid "The university is stopped, so there is nothing to look at. Activate it first, or ask the administrator."
+msgstr "Universitet toʻxtatilgan, shuning uchun koʻradigan narsa yoʻq. Avval uni faollashtiring yoki administratordan soʻrang."
+
+#: apps/universities/forms.py
+msgid "A university with this code already exists."
+msgstr "Bunday kodli universitet allaqachon mavjud."
+
+#: apps/universities/forms.py
+msgid "Logo must be at most 2 MB."
+msgstr "Logotip 2 MB dan oshmasligi kerak."
+
+#: apps/universities/models.py config/field_labels.py templates/central/dashboard.html templates/central/subscription_list.html
+msgid "State"
+msgstr "Holati"
+
+#: apps/universities/models.py
+msgid "Non-state (private)"
+msgstr "Nodavlat (xususiy)"
+
+#: apps/universities/models.py
+msgid "Foreign"
+msgstr "Xorijiy"
+
+#: apps/universities/models.py
+msgid "Provisioning"
+msgstr "Joriy etilmoqda"
+
+#: apps/universities/models.py
+msgid "Suspended"
+msgstr "Toʻxtatilgan"
+
+#: apps/universities/models.py
+msgid "Provisioning failed"
+msgstr "Joriy etish muvaffaqiyatsiz"
+
+#: apps/universities/models.py
+msgid "The language the university's users see by default. Every person can still switch it for themselves."
+msgstr "Universitet foydalanuvchilari sukut boʻyicha koʻradigan til. Har bir kishi uni oʻzi uchun baribir almashtira oladi."
+
+#: apps/universities/models.py
+msgid "university registry"
+msgstr "universitetlar reyestri"
+
+#: apps/universities/validators.py
+msgid "Use 2-30 letters, digits, '-' or '_'."
+msgstr "2–30 ta harf, raqam, '-' yoki '_' ishlating."
+
+#: apps/universities/validators.py
+msgid "Enter a valid phone number, e.g. +998 71 123 45 67."
+msgstr "Toʻgʻri telefon raqamini kiriting, masalan +998 71 123 45 67."
+
+#: apps/universities/views.py
+#, python-format
+msgid "%(short_name)s registered. Provisioning started in the background."
+msgstr "%(short_name)s roʻyxatga olindi. Joriy etish orqa fonda boshlandi."
+
+#: config/field_labels.py templates/central/audit_list.html
+msgid "Action"
+msgstr "Amal"
+
+#: config/field_labels.py
+msgid "Actor"
+msgstr "Bajaruvchi"
+
+#: config/field_labels.py
+msgid "Address"
+msgstr "Manzil"
+
+#: config/field_labels.py
+msgid "Admin"
+msgstr "Administrator"
+
+#: config/field_labels.py
+msgid "Admin email"
+msgstr "Administrator e-pochtasi"
+
+#: config/field_labels.py
+msgid "Admin full name"
+msgstr "Administratorning toʻliq ismi"
+
+#: config/field_labels.py
+msgid "Admin phone"
+msgstr "Administrator telefoni"
+
+#: config/field_labels.py
+msgid "Admin username"
+msgstr "Administrator login nomi"
+
+#: config/field_labels.py
+msgid "Attempts"
+msgstr "Urinishlar"
+
+#: config/field_labels.py templates/central/versions.html
+msgid "Backup"
+msgstr "Zaxira nusxa"
+
+#: config/field_labels.py
+msgid "Checked at"
+msgstr "Tekshirilgan vaqt"
+
+#: config/field_labels.py
+msgid "City"
+msgstr "Shahar"
+
+#: config/field_labels.py templates/central/university_list.html
+msgid "Code"
+msgstr "Kod"
+
+#: config/field_labels.py
+msgid "Code dir"
+msgstr "Kod papkasi"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Code version"
+msgstr "Kod versiyasi"
+
+#: config/field_labels.py
+msgid "Completed steps"
+msgstr "Bajarilgan bosqichlar"
+
+#: config/field_labels.py
+msgid "Created at"
+msgstr "Yaratilgan vaqt"
+
+#: config/field_labels.py
+msgid "Created by"
+msgstr "Yaratgan"
+
+#: config/field_labels.py
+msgid "Credential token"
+msgstr "Kirish maʼlumotlari tokeni"
+
+#: config/field_labels.py
+msgid "Credential token expires"
+msgstr "Token amal qilish muddati"
+
+#: config/field_labels.py
+msgid "Current step"
+msgstr "Joriy bosqich"
+
+#: config/field_labels.py
+msgid "Db file"
+msgstr "Maʼlumotlar bazasi fayli"
+
+#: config/field_labels.py
+msgid "Db name"
+msgstr "Maʼlumotlar bazasi nomi"
+
+#: config/field_labels.py
+msgid "Db ok"
+msgstr "Maʼlumotlar bazasi soz"
+
+#: config/field_labels.py
+msgid "Db password enc"
+msgstr "Maʼlumotlar bazasi paroli (shifrlangan)"
+
+#: config/field_labels.py
+msgid "Db sha256"
+msgstr "Maʼlumotlar bazasi SHA-256"
+
+#: config/field_labels.py
+msgid "Db size bytes"
+msgstr "Maʼlumotlar bazasi hajmi (bayt)"
+
+#: config/field_labels.py
+msgid "Db user"
+msgstr "Maʼlumotlar bazasi foydalanuvchisi"
+
+#: config/field_labels.py
+msgid "Detail"
+msgstr "Tafsilot"
+
+#: config/field_labels.py
+msgid "Email"
+msgstr "Email"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Ends on"
+msgstr "Tugash sanasi"
+
+#: config/field_labels.py
+msgid "Error"
+msgstr "Xato"
+
+#: config/field_labels.py
+msgid "Finished at"
+msgstr "Tugatilgan vaqt"
+
+#: config/field_labels.py
+msgid "From version"
+msgstr "Qaysi versiyadan"
+
+#: config/field_labels.py
+msgid "Full name"
+msgstr "Toʻliq ism"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Groups"
+msgstr "Guruhlar"
+
+#: config/field_labels.py
+msgid "Http ok"
+msgstr "HTTP soz"
+
+#: config/field_labels.py
+msgid "ID"
+msgstr "ID"
+
+#: config/field_labels.py templates/central/releases.html
+msgid "Image"
+msgstr "Tasvir (image)"
+
+#: config/field_labels.py
+msgid "Initial admin password enc"
+msgstr "Administratorning boshlangʻich paroli (shifrlangan)"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Instance"
+msgstr "Nusxa (instans)"
+
+#: config/field_labels.py
+msgid "Instance dir"
+msgstr "Nusxa papkasi"
+
+#: config/field_labels.py
+msgid "Ip address"
+msgstr "IP manzil"
+
+#: config/field_labels.py
+msgid "Is active"
+msgstr "Faol"
+
+#: config/field_labels.py
+msgid "Is default"
+msgstr "Sukut boʻyicha"
+
+#: config/field_labels.py templates/central/backup_list.html
+msgid "Kind"
+msgstr "Turi"
+
+#: config/field_labels.py templates/partials/_language.html
+msgid "Language"
+msgstr "Til"
+
+#: config/field_labels.py
+msgid "Last error"
+msgstr "Oxirgi xato"
+
+#: config/field_labels.py templates/central/versions.html
+msgid "Log"
+msgstr "Jurnal"
+
+#: config/field_labels.py
+msgid "Logo"
+msgstr "Logotip"
+
+#: config/field_labels.py
+msgid "Media file"
+msgstr "Media fayli"
+
+#: config/field_labels.py
+msgid "Media sha256"
+msgstr "Media SHA-256"
+
+#: config/field_labels.py
+msgid "Meta"
+msgstr "Qoʻshimcha maʼlumot"
+
+#: config/field_labels.py templates/central/backup_list.html
+msgid "Note"
+msgstr "Izoh"
+
+#: config/field_labels.py templates/central/releases.html
+msgid "Notes"
+msgstr "Izohlar"
+
+#: config/field_labels.py
+msgid "Phone"
+msgstr "Telefon"
+
+#: config/field_labels.py
+msgid "Pid"
+msgstr "Jarayon raqami (PID)"
+
+#: config/field_labels.py templates/central/subscription_list.html templates/central/university_detail.html
+msgid "Plan"
+msgstr "Tarif"
+
+#: config/field_labels.py
+msgid "Port"
+msgstr "Port"
+
+#: config/field_labels.py
+msgid "Published timetable"
+msgstr "Eʼlon qilingan dars jadvali"
+
+#: config/field_labels.py templates/central/support.html
+msgid "Reason"
+msgstr "Sabab"
+
+#: config/field_labels.py templates/central/university_list.html
+msgid "Region"
+msgstr "Viloyat"
+
+#: config/field_labels.py
+msgid "Release"
+msgstr "Reliz"
+
+#: config/field_labels.py
+msgid "Response ms"
+msgstr "Javob vaqti (ms)"
+
+#: config/field_labels.py
+msgid "Restored at"
+msgstr "Tiklangan vaqt"
+
+#: config/field_labels.py
+msgid "Short name"
+msgstr "Qisqa nomi"
+
+#: config/field_labels.py
+msgid "Size bytes"
+msgstr "Hajmi (bayt)"
+
+#: config/field_labels.py
+msgid "Slug"
+msgstr "Slug"
+
+#: config/field_labels.py
+msgid "Started at"
+msgstr "Boshlangan vaqt"
+
+#: config/field_labels.py
+msgid "Started by"
+msgstr "Kim boshlagan"
+
+#: config/field_labels.py
+msgid "Starts on"
+msgstr "Boshlanish sanasi"
+
+#: config/field_labels.py templates/central/backup_list.html templates/central/university_list.html templates/central/versions.html
+msgid "Status"
+msgstr "Holati"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Students"
+msgstr "Talabalar"
+
+#: config/field_labels.py templates/central/dashboard.html templates/central/university_detail.html templates/central/university_list.html
+msgid "Subdomain"
+msgstr "Subdomen"
+
+#: config/field_labels.py
+msgid "Support key enc"
+msgstr "Texnik yordam kaliti (shifrlangan)"
+
+#: config/field_labels.py
+msgid "Suspended by"
+msgstr "Kim toʻxtatgan"
+
+#: config/field_labels.py templates/central/audit_list.html
+msgid "Target"
+msgstr "Obyekt"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Teachers"
+msgstr "Oʻqituvchilar"
+
+#: config/field_labels.py
+msgid "To version"
+msgstr "Qaysi versiyaga"
+
+#: config/field_labels.py templates/central/dashboard.html templates/central/subscription_list.html
+msgid "University"
+msgstr "Universitet"
+
+#: config/field_labels.py
+msgid "University type"
+msgstr "Universitet turi"
+
+#: config/field_labels.py templates/registration/login.html
+msgid "Username"
+msgstr "Foydalanuvchi nomi"
+
+#: config/field_labels.py
+msgid "Users signed in 30d"
+msgstr "30 kunda kirgan foydalanuvchilar"
+
+#: config/field_labels.py
+msgid "Users total"
+msgstr "Foydalanuvchilar jami"
+
+#: config/field_labels.py templates/central/backup_list.html templates/central/releases.html templates/central/versions.html
+msgid "Version"
+msgstr "Versiya"
+
+#: config/field_labels.py
+msgid "Worker ok"
+msgstr "Ishchi jarayon soz"
+
+#: config/field_labels.py
+msgid "Worker pid"
+msgstr "Ishchi jarayon raqami (PID)"
+
+#: templates/base.html templates/registration/login.html
+msgid "UniSchedule Central"
+msgstr "UniSchedule Markaz"
+
+#: templates/base.html
+msgid "UniSchedule"
+msgstr "UniSchedule"
+
+#: templates/base.html templates/central/dashboard.html templates/registration/login.html
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+#: templates/base.html templates/central/dashboard.html templates/central/releases.html templates/central/university_list.html
+msgid "Universities"
+msgstr "Universitetlar"
+
+#: templates/base.html templates/central/releases.html
+msgid "Register"
+msgstr "Roʻyxatga olish"
+
+#: templates/base.html templates/central/subscription_list.html
+msgid "Subscriptions"
+msgstr "Obunalar"
+
+#: templates/base.html templates/central/releases.html
+msgid "Releases"
+msgstr "Relizlar"
+
+#: templates/base.html templates/central/audit_list.html
+msgid "Audit log"
+msgstr "Audit jurnali"
+
+#: templates/base.html
+#, python-format
+msgid "Sign out (%(username)s)"
+msgstr "Chiqish (%(username)s)"
+
+#: templates/central/audit_list.html
+msgid "Download CSV"
+msgstr "CSV yuklab olish"
+
+#: templates/central/audit_list.html templates/central/university_list.html
+msgid "Search"
+msgstr "Qidirish"
+
+#: templates/central/audit_list.html
+msgid "action, university, person, IP"
+msgstr "amal, universitet, shaxs, IP"
+
+#: templates/central/audit_list.html
+msgid "All actions"
+msgstr "Barcha amallar"
+
+#: templates/central/audit_list.html
+msgid "From"
+msgstr "Dan"
+
+#: templates/central/audit_list.html
+msgid "To"
+msgstr "Gacha"
+
+#: templates/central/audit_list.html templates/central/subscription_list.html
+msgid "Filter"
+msgstr "Filtr"
+
+#: templates/central/audit_list.html
+msgid "Clear filters"
+msgstr "Filtrlarni tozalash"
+
+#: templates/central/audit_list.html templates/central/support.html
+msgid "When"
+msgstr "Qachon"
+
+#: templates/central/audit_list.html templates/central/support.html
+msgid "Who"
+msgstr "Kim"
+
+#: templates/central/audit_list.html
+msgid "IP"
+msgstr "IP"
+
+#: templates/central/audit_list.html templates/central/university_detail.html
+msgid "Details"
+msgstr "Tafsilotlar"
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "system"
+msgstr "tizim"
+
+#: templates/central/audit_list.html
+msgid "Nothing matches."
+msgstr "Hech narsa mos kelmadi."
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "Previous"
+msgstr "Oldingi"
+
+#: templates/central/audit_list.html
+#, python-format
+msgid "Page %(number)s of %(num_pages)s · %(count)s entries"
+msgstr "%(number)s-sahifa, jami %(num_pages)s · %(count)s ta yozuv"
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "Next"
+msgstr "Keyingi"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Backups · %(short_name)s"
+msgstr "Zaxira nusxalar · %(short_name)s"
+
+#: templates/central/backup_list.html templates/central/university_detail.html
+msgid "Backups"
+msgstr "Zaxira nusxalar"
+
+#: templates/central/backup_list.html
+msgid "Note (optional)"
+msgstr "Izoh (ixtiyoriy)"
+
+#: templates/central/backup_list.html
+msgid "Another operation is running"
+msgstr "Boshqa amal bajarilmoqda"
+
+#: templates/central/backup_list.html
+msgid "Back up now"
+msgstr "Hozir zaxiralash"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Each backup is a PostgreSQL dump of this university's own database plus its media files, protected by checksums that are verified before every restore. Automatic backups run nightly; scheduled, safety and pre-upgrade backups older than %(retention_days)s days are removed (the newest %(keep_last)s of each kind are always kept). Manual backups are only deleted by a person."
+msgstr "Har bir zaxira nusxa — shu universitetning oʻz maʼlumotlar bazasi PostgreSQL dampi va media fayllari boʻlib, har bir tiklashdan oldin tekshiriladigan nazorat yigʻindilari bilan himoyalangan. Avtomatik zaxira nusxalar har kecha yaratiladi; %(retention_days)s kundan eski rejalashtirilgan, xavfsizlik va yangilashdan oldingi nusxalar oʻchiriladi (har turdagi eng yangi %(keep_last)s tasi doim saqlanadi). Qoʻlda yaratilgan nusxalarni faqat inson oʻchiradi."
+
+#: templates/central/backup_list.html
+msgid "An operation is running. This page refreshes by itself."
+msgstr "Amal bajarilmoqda. Sahifa oʻzi yangilanadi."
+
+#: templates/central/backup_list.html
+msgid "Created"
+msgstr "Yaratildi"
+
+#: templates/central/backup_list.html
+msgid "Size"
+msgstr "Hajmi"
+
+#: templates/central/backup_list.html templates/central/versions.html
+msgid "By"
+msgstr "Kim tomonidan"
+
+#: templates/central/backup_list.html
+msgid "Actions"
+msgstr "Amallar"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "restored %(restored_at)s"
+msgstr "tiklangan: %(restored_at)s"
+
+#: templates/central/backup_list.html
+msgid "Database dump"
+msgstr "Maʼlumotlar bazasi dampi"
+
+#: templates/central/backup_list.html templates/central/dashboard.html
+msgid "DB"
+msgstr "Baza"
+
+#: templates/central/backup_list.html
+msgid "Media files"
+msgstr "Media fayllar"
+
+#: templates/central/backup_list.html
+msgid "Media"
+msgstr "Media"
+
+#: templates/central/backup_list.html
+msgid "Restore"
+msgstr "Tiklash"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Delete backup #%(pk)s? The files are removed for good."
+msgstr "#%(pk)s zaxira nusxa oʻchirilsinmi? Fayllar butunlay oʻchiriladi."
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Delete backup %(pk)s"
+msgstr "%(pk)s zaxira nusxani oʻchirish"
+
+#: templates/central/backup_list.html
+msgid "No backups yet."
+msgstr "Hozircha zaxira nusxalar yoʻq."
+
+#: templates/central/backup_list.html templates/central/versions.html
+#, python-format
+msgid "Page %(number)s of %(num_pages)s"
+msgstr "%(num_pages)s sahifadan %(number)s-sahifa"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Restore backup #%(pk)s"
+msgstr "#%(pk)s zaxira nusxani tiklash"
+
+#: templates/central/backup_list.html templates/central/versions.html
+msgid "Close"
+msgstr "Yopish"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "The university's database and media files are <strong>replaced</strong> by the state of %(created_at)s. Everything entered since then is lost from the live system. A safety backup of the current state is taken first, so this can be undone. The university is unavailable for a short time."
+msgstr "Universitetning maʼlumotlar bazasi va media fayllari %(created_at)s holati bilan <strong>almashtiriladi</strong>. Shundan keyin kiritilgan hamma narsa ishlayotgan tizimdan yoʻqoladi. Avval joriy holatning xavfsizlik nusxasi olinadi, shuning uchun buni bekor qilish mumkin. Universitet qisqa vaqt mavjud boʻlmaydi."
+
+#: templates/central/backup_list.html templates/central/versions.html
+#, python-format
+msgid "Type <code>%(slug)s</code> to confirm"
+msgstr "Tasdiqlash uchun <code>%(slug)s</code> ni kiriting"
+
+#: templates/central/backup_list.html templates/central/university_form.html templates/central/versions.html
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: templates/central/credentials.html
+msgid "This link is invalid, expired or has already been used. Ask the platform team for help."
+msgstr "Havola yaroqsiz, muddati tugagan yoki allaqachon ishlatilgan. Platforma jamoasidan yordam soʻrang."
+
+#: templates/central/credentials.html
+msgid "Your one-time password"
+msgstr "Bir martalik parolingiz"
+
+#: templates/central/credentials.html
+msgid "It will be displayed once and then permanently removed from our system. Make sure nobody is looking at your screen."
+msgstr "U bir marta koʻrsatiladi va keyin tizimimizdan butunlay oʻchiriladi. Ekraningizga hech kim qarab turmaganiga ishonch hosil qiling."
+
+#: templates/central/credentials.html
+msgid "Show my password"
+msgstr "Parolimni koʻrsatish"
+
+#: templates/central/credentials.html
+msgid "Login:"
+msgstr "Login:"
+
+#: templates/central/credentials.html
+msgid "Password (copy it now, it will not be shown again):"
+msgstr "Parol (hozir nusxa oling, u qayta koʻrsatilmaydi):"
+
+#: templates/central/credentials.html
+#, python-format
+msgid "Sign in at https://%(subdomain)s/ and change it immediately."
+msgstr "https://%(subdomain)s/ manzilida tizimga kiring va parolni darhol almashtiring."
+
+#: templates/central/dashboard.html
+msgid "Run health checks"
+msgstr "Sogʻliq tekshiruvini ishga tushirish"
+
+#: templates/central/dashboard.html
+msgid "Not active"
+msgstr "Faol emas"
+
+#: templates/central/dashboard.html
+msgid "Instances (running)"
+msgstr "Nusxalar (ishlayotgan)"
+
+#: templates/central/dashboard.html
+msgid "Users (all universities)"
+msgstr "Foydalanuvchilar (barcha universitetlar)"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(users_signed_in_30d)s signed in during the last 30 days"
+msgstr "oxirgi 30 kunda %(users_signed_in_30d)s tasi kirgan"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "from %(reporting)s of %(counter)s instance"
+msgid_plural "from %(reporting)s of %(counter)s instances"
+msgstr[0] "%(counter)s ta nusxadan %(reporting)s tasidan"
+msgstr[1] "%(counter)s ta nusxadan %(reporting)s tasidan"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "Needs attention (%(attention)s)"
+msgstr "Eʼtibor talab qiladi (%(attention)s)"
+
+#: templates/central/dashboard.html
+msgid "urgent"
+msgstr "shoshilinch"
+
+#: templates/central/dashboard.html
+msgid "check"
+msgstr "tekshiring"
+
+#: templates/central/dashboard.html
+msgid "CPU"
+msgstr "CPU"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(cpu_count)s cores · load %(load_1m)s"
+msgstr "%(cpu_count)s yadro · yuklama %(load_1m)s"
+
+#: templates/central/dashboard.html
+msgid "RAM"
+msgstr "RAM"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(ram_used_gb)s / %(ram_total_gb)s GB"
+msgstr "%(ram_used_gb)s / %(ram_total_gb)s GB"
+
+#: templates/central/dashboard.html
+msgid "Disk"
+msgstr "Disk"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(disk_free_gb)s GB free of %(disk_total_gb)s"
+msgstr "%(disk_total_gb)s GB dan %(disk_free_gb)s GB boʻsh"
+
+#: templates/central/dashboard.html
+msgid "Instance health"
+msgstr "Nusxalar sogʻligʻi"
+
+#: templates/central/dashboard.html
+msgid "HTTP"
+msgstr "HTTP"
+
+#: templates/central/dashboard.html
+msgid "Worker"
+msgstr "Ishchi jarayon"
+
+#: templates/central/dashboard.html
+msgid "Response"
+msgstr "Javob"
+
+#: templates/central/dashboard.html
+msgid "DB size"
+msgstr "Baza hajmi"
+
+#: templates/central/dashboard.html
+msgid "Users"
+msgstr "Foydalanuvchilar"
+
+#: templates/central/dashboard.html
+msgid "Checked"
+msgstr "Tekshirilgan"
+
+#: templates/central/dashboard.html
+msgid "ok"
+msgstr "soz"
+
+#: templates/central/dashboard.html
+msgid "down"
+msgstr "ishlamayapti"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(h_ms)s ms"
+msgstr "%(h_ms)s ms"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(age)s ago"
+msgstr "%(age)s oldin"
+
+#: templates/central/dashboard.html templates/central/university_detail.html
+msgid "never"
+msgstr "hech qachon"
+
+#: templates/central/dashboard.html
+msgid "No instances yet."
+msgstr "Hozircha nusxalar yoʻq."
+
+#: templates/central/dashboard.html
+msgid "Register a university"
+msgstr "Universitetni roʻyxatga olish"
+
+#: templates/central/dashboard.html
+msgid "Recently registered"
+msgstr "Yaqinda roʻyxatga olinganlar"
+
+#: templates/central/dashboard.html
+msgid "Nothing yet."
+msgstr "Hozircha hech narsa yoʻq."
+
+#: templates/central/dashboard.html
+msgid "Errors and recent activity"
+msgstr "Xatolar va soʻnggi faoliyat"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(short_name)s: failed at %(current_step)s"
+msgstr "%(short_name)s: %(current_step)s bosqichida muvaffaqiyatsiz"
+
+#: templates/central/dashboard.html
+msgid "No activity."
+msgstr "Faoliyat yoʻq."
+
+#: templates/central/releases.html
+msgid "A release is a tested version of the university application. Every university runs from exactly one release and is upgraded individually, from its own <em>Versions</em> page. The <strong>default</strong> release is given to newly registered universities."
+msgstr "Reliz — universitet ilovasining sinovdan oʻtgan versiyasi. Har bir universitet aynan bitta relizda ishlaydi va alohida, oʻzining <em>Versiyalar</em> sahifasidan yangilanadi. <strong>Sukut boʻyicha</strong> reliz yangi roʻyxatdan oʻtgan universitetlarga beriladi."
+
+#: templates/central/releases.html
+msgid "Directory"
+msgstr "Maʼlumotnoma"
+
+#: templates/central/releases.html
+msgid "Registered"
+msgstr "Roʻyxatga olingan"
+
+#: templates/central/releases.html
+msgid "default"
+msgstr "sukut boʻyicha"
+
+#: templates/central/releases.html
+msgid "Make default"
+msgstr "Sukut boʻyicha qilish"
+
+#: templates/central/releases.html
+msgid "No release registered yet. New universities run the bundled application version."
+msgstr "Hozircha reliz roʻyxatga olinmagan. Yangi universitetlar ilovaning ichiga oʻrnatilgan versiyasida ishlaydi."
+
+#: templates/central/releases.html
+msgid "Register a release"
+msgstr "Relizni roʻyxatga olish"
+
+#: templates/central/releases.html
+msgid "(empty = the default repository : version)"
+msgstr "(boʻsh = sukut boʻyicha repozitoriy : versiya)"
+
+#: templates/central/releases.html
+msgid "Directory with manage.py"
+msgstr "manage.py joylashgan papka"
+
+#: templates/central/releases.html
+#, python-format
+msgid "(inside %(releases_root)s)"
+msgstr "(%(releases_root)s ichida)"
+
+#: templates/central/releases.html
+msgid "Give to newly registered universities"
+msgstr "Yangi roʻyxatdan oʻtgan universitetlarga berish"
+
+#: templates/central/subscription_list.html
+msgid "All states"
+msgstr "Barcha holatlar"
+
+#: templates/central/subscription_list.html
+msgid "Ends"
+msgstr "Tugaydi"
+
+#: templates/central/subscription_list.html
+msgid "no end date"
+msgstr "tugash sanasi yoʻq"
+
+#: templates/central/subscription_list.html
+#, python-format
+msgid "%(counter)s day left"
+msgid_plural "%(counter)s days left"
+msgstr[0] "%(counter)s kun qoldi"
+msgstr[1] "%(counter)s kun qoldi"
+
+#: templates/central/subscription_list.html
+#, python-format
+msgid "%(counter)s day ago"
+msgid_plural "%(counter)s days ago"
+msgstr[0] "%(counter)s kun oldin"
+msgstr[1] "%(counter)s kun oldin"
+
+#: templates/central/subscription_list.html
+msgid "Manage"
+msgstr "Boshqarish"
+
+#: templates/central/subscription_list.html
+msgid "No university matches."
+msgstr "Hech bir universitet mos kelmadi."
+
+#: templates/central/support.html
+#, python-format
+msgid "Support · %(short_name)s"
+msgstr "Texnik yordam · %(short_name)s"
+
+#: templates/central/support.html
+msgid "Technical support access"
+msgstr "Texnik yordamga kirish"
+
+#: templates/central/support.html
+msgid "The platform cannot see this university's academic data. To help, ask the <strong>university administrator</strong> to create an access code in their <em>Support access</em> page (it lasts 1, 4 or 24 hours and works once). You will then have a <strong>read-only</strong> session; everything you open is written to the university's own audit log, and the administrator can end it at any time."
+msgstr "Platforma bu universitetning oʻquv maʼlumotlarini koʻra olmaydi. Yordam berish uchun <strong>universitet administratoridan</strong> oʻzining <em>Texnik yordamga kirish</em> sahifasida kirish kodi yaratishini soʻrang (u 1, 4 yoki 24 soat amal qiladi va bir marta ishlaydi). Shundan soʻng sizda <strong>faqat oʻqish</strong> seansi boʻladi; siz ochgan hamma narsa universitetning oʻz audit jurnaliga yoziladi va administrator uni istalgan vaqtda tugatishi mumkin."
+
+#: templates/central/support.html
+msgid "Access code from the administrator"
+msgstr "Administratordan olingan kirish kodi"
+
+#: templates/central/support.html
+msgid "Why are you entering?"
+msgstr "Nima uchun kirayapsiz?"
+
+#: templates/central/support.html
+msgid "e.g. Ticket 1042: generator error"
+msgstr "masalan, 1042-murojaat: generator xatosi"
+
+#: templates/central/support.html
+msgid "Open"
+msgstr "Ochish"
+
+#: templates/central/support.html
+msgid "Recent entries"
+msgstr "Soʻnggi kirishlar"
+
+#: templates/central/support.html
+msgid "Nobody has entered this university."
+msgstr "Bu universitetga hech kim kirmagan."
+
+#: templates/central/university_detail.html
+msgid "Suspend"
+msgstr "Toʻxtatib qoʻyish"
+
+#: templates/central/university_detail.html
+msgid "Activate"
+msgstr "Faollashtirish"
+
+#: templates/central/university_detail.html
+msgid "Check health"
+msgstr "Sogʻligʻini tekshirish"
+
+#: templates/central/university_detail.html
+msgid "Type"
+msgstr "Turi"
+
+#: templates/central/university_detail.html
+msgid "Location"
+msgstr "Joylashuv"
+
+#: templates/central/university_detail.html
+msgid "Contact"
+msgstr "Aloqa"
+
+#: templates/central/university_detail.html
+msgid "Administrator"
+msgstr "Administrator"
+
+#: templates/central/university_detail.html
+msgid "Interface language"
+msgstr "Interfeys tili"
+
+#: templates/central/university_detail.html
+msgid "Database"
+msgstr "Maʼlumotlar bazasi"
+
+#: templates/central/university_detail.html
+msgid "Port / State"
+msgstr "Port / Holat"
+
+#: templates/central/university_detail.html
+msgid "Upgrade / history"
+msgstr "Yangilash / tarix"
+
+#: templates/central/university_detail.html
+msgid "Last check"
+msgstr "Oxirgi tekshiruv"
+
+#: templates/central/university_detail.html
+msgid "healthy"
+msgstr "sogʻlom"
+
+#: templates/central/university_detail.html
+msgid "unhealthy"
+msgstr "nosoz"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "· %(checked_at)s ago"
+msgstr "· %(checked_at)s oldin"
+
+#: templates/central/university_detail.html
+msgid "Not allocated yet."
+msgstr "Hali ajratilmagan."
+
+#: templates/central/university_detail.html
+msgid "Technical support"
+msgstr "Texnik yordam"
+
+#: templates/central/university_detail.html
+msgid "Open support session"
+msgstr "Yordam seansini ochish"
+
+#: templates/central/university_detail.html
+msgid "Possible only with a one-time code from the university's own administrator. Read-only and audited on both sides."
+msgstr "Faqat universitetning oʻz administratoridan olingan bir martalik kod bilan mumkin. Faqat oʻqish uchun va ikkala tomonda ham audit qilinadi."
+
+#: templates/central/university_detail.html
+msgid "Manage backups"
+msgstr "Zaxira nusxalarni boshqarish"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "Last successful backup: %(created_at)s (%(created_at2)s ago, %(size_bytes)s, %(get_kind_display)s)."
+msgstr "Oxirgi muvaffaqiyatli zaxira nusxa: %(created_at)s (%(created_at2)s oldin, %(size_bytes)s, %(get_kind_display)s)."
+
+#: templates/central/university_detail.html
+msgid "No successful backup yet."
+msgstr "Hozircha muvaffaqiyatli zaxira nusxa yoʻq."
+
+#: templates/central/university_detail.html
+msgid "Subscription"
+msgstr "Obuna"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · no end date"
+msgstr "%(plan)s tarifi · tugash sanasi yoʻq"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · ends %(date)s (%(counter)s day left)"
+msgid_plural "%(plan)s plan · ends %(date)s (%(counter)s days left)"
+msgstr[0] "%(plan)s tarifi · %(date)s da tugaydi (%(counter)s kun qoldi)"
+msgstr[1] "%(plan)s tarifi · %(date)s da tugaydi (%(counter)s kun qoldi)"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · ended %(date)s (%(counter)s day ago)"
+msgid_plural "%(plan)s plan · ended %(date)s (%(counter)s days ago)"
+msgstr[0] "%(plan)s tarifi · %(date)s da tugagan (%(counter)s kun oldin)"
+msgstr[1] "%(plan)s tarifi · %(date)s da tugagan (%(counter)s kun oldin)"
+
+#: templates/central/university_detail.html
+msgid "No current subscription."
+msgstr "Joriy obuna yoʻq."
+
+#: templates/central/university_detail.html
+msgid "Suspended automatically because the subscription expired. It is activated again once renewed."
+msgstr "Obuna muddati tugagani uchun avtomatik toʻxtatilgan. Uzaytirilgach, yana faollashtiriladi."
+
+#: templates/central/university_detail.html
+msgid "Renew by (days)"
+msgstr "Necha kunga uzaytirish"
+
+#: templates/central/university_detail.html
+msgid "Renew"
+msgstr "Uzaytirish"
+
+#: templates/central/university_detail.html
+msgid "Set plan"
+msgstr "Tarifni oʻrnatish"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "Provisioning (attempt %(attempts)s) · %(status)s"
+msgstr "Joriy etish (%(attempts)s-urinish) · %(status)s"
+
+#: templates/central/university_detail.html
+msgid "Retry from failed step"
+msgstr "Muvaffaqiyatsiz bosqichdan qayta urinish"
+
+#: templates/central/university_detail.html
+msgid "(waiting for worker)"
+msgstr "(ishchi jarayon kutilmoqda)"
+
+#: templates/central/university_form.html templates/central/university_list.html
+msgid "Register university"
+msgstr "Universitetni roʻyxatga olish"
+
+#: templates/central/university_form.html
+msgid "Register and provision"
+msgstr "Roʻyxatga olish va joriy etish"
+
+#: templates/central/university_list.html
+msgid "Search by name or code"
+msgstr "Nomi yoki kodi boʻyicha qidirish"
+
+#: templates/central/university_list.html
+msgid "Name"
+msgstr "Nomi"
+
+#: templates/central/university_list.html
+msgid "No universities found."
+msgstr "Universitetlar topilmadi."
+
+#: templates/central/versions.html
+#, python-format
+msgid "Versions · %(short_name)s"
+msgstr "Versiyalar · %(short_name)s"
+
+#: templates/central/versions.html
+msgid "An upgrade is running. This page refreshes by itself."
+msgstr "Yangilash bajarilmoqda. Sahifa oʻzi yangilanadi."
+
+#: templates/central/versions.html
+msgid "Running now"
+msgstr "Hozir ishlayapti"
+
+#: templates/central/versions.html
+#, python-format
+msgid "release %(version)s"
+msgstr "%(version)s relizi"
+
+#: templates/central/versions.html
+msgid "bundled application version"
+msgstr "ilovaning ichiga oʻrnatilgan versiyasi"
+
+#: templates/central/versions.html
+msgid "Upgrade"
+msgstr "Yangilash"
+
+#: templates/central/versions.html
+msgid "No other release is registered."
+msgstr "Boshqa reliz roʻyxatga olinmagan."
+
+#: templates/central/versions.html
+msgid "Register one"
+msgstr "Roʻyxatga oling"
+
+#: templates/central/versions.html
+#, python-format
+msgid "Upgrade %(short_name)s? It is unavailable for a short time."
+msgstr "%(short_name)s yangilansinmi? U qisqa vaqt mavjud boʻlmaydi."
+
+#: templates/central/versions.html
+msgid "Upgrade to"
+msgstr "Yangilash versiyasi"
+
+#: templates/central/versions.html
+msgid "(default)"
+msgstr "(sukut boʻyicha)"
+
+#: templates/central/versions.html
+msgid "The university is stopped, a safety backup is taken, the new version is installed and migrated and must answer its health check. If anything fails it is rolled back automatically."
+msgstr "Universitet toʻxtatiladi, xavfsizlik nusxasi olinadi, yangi versiya oʻrnatiladi, migratsiya qilinadi va sogʻliq tekshiruviga javob berishi kerak. Biror narsa muvaffaqiyatsiz boʻlsa, avtomatik ortga qaytariladi."
+
+#: templates/central/versions.html
+#, python-format
+msgid "Roll back to %(from_version)s"
+msgstr "%(from_version)s versiyasiga qaytarish"
+
+#: templates/central/versions.html
+msgid "History"
+msgstr "Tarix"
+
+#: templates/central/versions.html
+msgid "Started"
+msgstr "Boshlangan"
+
+#: templates/central/versions.html
+msgid "What"
+msgstr "Nima"
+
+#: templates/central/versions.html
+msgid "Rollback"
+msgstr "Ortga qaytarish"
+
+#: templates/central/versions.html
+msgid "No upgrades yet."
+msgstr "Hozircha yangilashlar yoʻq."
+
+#: templates/central/versions.html
+#, python-format
+msgid "The previous version is installed and the database returns to the state it had <strong>before the upgrade</strong> (%(created_at)s). <strong>Everything entered since then is lost from the live system</strong> (a safety backup of the current state is taken first, so it can be restored by hand)."
+msgstr "Oldingi versiya oʻrnatiladi va maʼlumotlar bazasi <strong>yangilashdan oldingi</strong> holatiga (%(created_at)s) qaytadi. <strong>Shundan keyin kiritilgan hamma narsa ishlayotgan tizimdan yoʻqoladi</strong> (avval joriy holatning xavfsizlik nusxasi olinadi, uni qoʻlda tiklash mumkin)."
+
+#: templates/central/versions.html
+msgid "Roll back"
+msgstr "Ortga qaytarish"
+
+#: templates/registration/login.html
+msgid "Please enter a correct username and password."
+msgstr "Login va parolni toʻgʻri kiriting."
+
+#: templates/registration/login.html
+msgid "Password"
+msgstr "Parol"
+
+#: templates/registration/login.html
+msgid "Sign in"
+msgstr "Kirish"
+
+#: templates/registration/login.html
+msgid "Already signed in."
+msgstr "Siz allaqachon tizimdasiz."

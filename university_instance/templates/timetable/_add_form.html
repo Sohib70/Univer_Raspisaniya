@@ -1,0 +1,37 @@
+{% load i18n %}
+{# Inline form inside one row of _add_list.html. Contract with timetable.js: form[data-tt-add-form], [data-tt-conflicts]. #}
+<form method="post" action="{{ post_url }}" data-tt-add-form novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="requirement" value="{{ req.pk }}">
+  <div class="row g-2">
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="tt-add-day-{{ req.pk }}">{% trans 'Day' %}</label>
+      <select class="form-select form-select-sm" id="tt-add-day-{{ req.pk }}" name="weekday" required>
+        {% for value, name in days %}<option value="{{ value }}">{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="tt-add-slot-{{ req.pk }}">{% if req.block_size > 1 %}{% trans 'First lesson' %}{% else %}{% trans 'Lesson' %}{% endif %}</label>
+      <select class="form-select form-select-sm" id="tt-add-slot-{{ req.pk }}" name="start_slot" required>
+        {% for s in slots %}<option value="{{ s.slot }}">{{ s.slot }} · {{ s.start|time:"H:i" }}–{{ s.end|time:"H:i" }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="tt-add-room-{{ req.pk }}">{% trans 'Classroom' %}</label>
+      <select class="form-select form-select-sm" id="tt-add-room-{{ req.pk }}" name="classroom" required>
+        <option value="">{% trans 'Choose…' %}</option>
+        {% for r in rooms %}<option value="{{ r.obj.pk }}">{% blocktrans with obj=r.obj capacity=r.obj.capacity trimmed %}{{ obj }} · {{ capacity }} seats{% endblocktrans %}{% if r.too_small %} {% trans '(too small)' %}{% endif %}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="tt-add-teacher-{{ req.pk }}">{% trans 'Teacher' %}</label>
+      <select class="form-select form-select-sm" id="tt-add-teacher-{{ req.pk }}" name="teacher" required>
+        <option value="">{% trans 'Choose…' %}</option>
+        {% for t in teachers %}<option value="{{ t.pk }}"{% if t.pk == default_teacher %} selected{% endif %}>{{ t.full_name }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  {% if req.block_size > 1 %}<div class="form-text">{% blocktrans with block_size=req.block_size trimmed %}This lesson is a block of {{ block_size }} consecutive lessons.{% endblocktrans %}</div>{% endif %}
+  <div class="tl-conflicts" data-tt-conflicts hidden role="alert"></div>
+  <div class="d-flex justify-content-end mt-2"><button type="submit" class="btn btn-primary btn-sm">{% trans 'Place lesson' %}</button></div>
+</form>

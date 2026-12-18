@@ -1,0 +1,45 @@
+{% load i18n %}
+<form method="post" action="" novalidate>
+  {% csrf_token %}
+  <div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-person-plus me-2 text-muted"></i>{% trans 'Choose teacher' %}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+  </div>
+  <div class="modal-body" style="max-height:68vh;overflow:auto">
+    <div class="wl-req mb-3">
+      <div class="fw-semibold">{{ req.subject.name }} <span class="badge-soft">{{ req.get_kind_display }}</span></div>
+      <div class="small text-muted">{% blocktrans with groups=group_names lessons=req.lessons_per_week semester=req.semester trimmed %}{{ groups }} · {{ lessons }} lesson(s) per week · {{ semester }}{% endblocktrans %}</div>
+    </div>
+    {% if form.non_field_errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+    {% if form.teacher.errors %}<div class="alert alert-danger">{% for e in form.teacher.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+    {% if candidates %}
+      <p class="small text-muted mb-2">{% trans 'Teachers qualified for this subject and kind, with their lessons per week in this semester.' %}</p>
+      <div class="wl-candidates" role="radiogroup" aria-label="{% trans 'Teachers' %}">
+        {% for c in candidates %}
+        <label class="wl-candidate{% if not c.fits %} over{% endif %}">
+          <input type="radio" name="teacher" value="{{ c.teacher.pk }}" class="form-check-input"{% if selected == c.teacher.pk|stringformat:"s" %} checked{% endif %}>
+          <span class="wl-cand-main">
+            <span class="fw-semibold">{{ c.teacher.full_name }}</span>
+            <span class="small text-muted">{{ c.teacher.department.name }}</span>
+            <span class="wl-bar" aria-hidden="true"><i class="locked" style="width:{{ c.w_locked }}%"></i><i class="proposed" style="width:{{ c.w_proposed }}%"></i></span>
+          </span>
+          <span class="wl-cand-num text-end">
+            <b>{{ c.total }}</b> / {{ c.limit }}
+            <span class="d-block small text-muted">{% blocktrans with locked=c.locked proposed=c.proposed trimmed %}{{ locked }} locked · {{ proposed }} proposed{% endblocktrans %}</span>
+            {% if not c.fits %}<span class="badge-soft red mt-1">{% trans 'Over the limit if locked' %}</span>{% endif %}
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      <div class="form-check form-switch mt-3">{{ form.locked }}<label class="form-check-label" for="{{ form.locked.id_for_label }}">{{ form.locked.label }}</label></div>
+      <div class="form-text">{{ form.locked.help_text }}</div>
+    {% else %}
+      <div class="empty-state py-4"><i class="bi bi-person-x"></i><h3>{% trans 'No teacher can take this yet' %}</h3>
+        <p class="mb-0">{% trans 'Nobody active and in your scope is qualified for this subject and kind. Add the qualification on the teacher’s page, then come back.' %}</p></div>
+    {% endif %}
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+    {% if candidates %}<button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> {% trans 'Save' %}</button>{% endif %}
+  </div>
+</form>

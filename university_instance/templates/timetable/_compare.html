@@ -1,0 +1,24 @@
+{% load i18n %}
+<div class="tl-compare" data-compare>
+  <p class="text-muted mb-2">{% blocktrans with old=compare.old.title new=compare.new.title same=compare.same count counter=compare.total trimmed %}Changes from <b>{{ old }}</b> to <b>{{ new }}</b>: {{ counter }} lesson differs, {{ same }} unchanged.{% plural %}Changes from <b>{{ old }}</b> to <b>{{ new }}</b>: {{ counter }} lessons differ, {{ same }} unchanged.{% endblocktrans %}</p>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    {% for key, n, tone in compare.summary %}<span class="badge-soft {% if tone == 'green' %}green{% elif tone == 'red' %}red{% elif tone == 'amber' %}amber{% elif tone == 'cyan' %}cyan{% endif %}">{{ n }} {% if key == "time" %}{% trans 'moved' %}{% elif key == "room" %}{% trans 'room changed' %}{% elif key == "teacher" %}{% trans 'teacher changed' %}{% else %}{{ key }}{% endif %}</span>{% endfor %}
+  </div>
+  {% if compare.rows %}
+    <div class="table-responsive"><table class="table table-modern">
+      <thead><tr><th>{% trans 'Lesson' %}</th><th>{% trans 'Groups' %}</th><th>{% trans 'Before' %}</th><th>{% trans 'After' %}</th></tr></thead>
+      <tbody>
+      {% for r in compare.rows %}
+        <tr>
+          <td><b>{{ r.subject }}</b> {% for k in r.kinds %}<span class="badge-soft {% if k == 'added' %}green{% elif k == 'removed' %}red{% else %}amber{% endif %}">{% if k == "time" %}{% trans 'moved' %}{% else %}{{ k }}{% endif %}</span> {% endfor %}</td>
+          <td>{{ r.groups }}</td>
+          <td>{% if r.before %}{{ r.before.pos }}<div class="small text-muted">{% blocktrans with room=r.before.room teacher=r.before.teacher trimmed %}{{ room }} &middot; {{ teacher }}{% endblocktrans %}</div>{% else %}{% trans '&ndash;' %}{% endif %}</td>
+          <td>{% if r.after %}{{ r.after.pos }}<div class="small text-muted">{% blocktrans with room=r.after.room teacher=r.after.teacher trimmed %}{{ room }} &middot; {{ teacher }}{% endblocktrans %}</div>{% else %}{% trans '&ndash;' %}{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody></table></div>
+    {% if compare.total > compare.shown %}<p class="small text-muted mt-2">{% blocktrans with shown=compare.shown total=compare.total trimmed %}Showing the first {{ shown }} of {{ total }} differences.{% endblocktrans %}</p>{% endif %}
+  {% else %}
+    <div class="empty-state py-4"><i class="bi bi-check2-all"></i><h3>{% trans 'Identical' %}</h3><p class="mb-0">{% trans 'Both versions place every lesson the same way.' %}</p></div>
+  {% endif %}
+</div>

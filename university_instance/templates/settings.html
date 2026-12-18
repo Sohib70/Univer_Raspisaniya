@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Settings' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Settings' %}</h1><div class="sub">{% trans 'University profile, the working week and the daily lesson grid the generator plans on.' %}</div></div></div>
+<div class="row g-4">
+  <div class="col-xl-6">
+    <div class="card-soft"><div class="card-head"><h2><i class="bi bi-bank me-2 text-muted"></i>{% trans 'University profile' %}</h2></div>
+      <form method="post" enctype="multipart/form-data" class="card-body-pad" novalidate>{% csrf_token %}<input type="hidden" name="form" value="profile">
+        {% if profile.logo %}<img src="{{ profile.logo.url }}" alt="{% trans 'Logo' %}" class="mb-3 rounded" style="max-height:72px">{% endif %}
+        <div class="row g-3">{% for field in pform %}{% include "partials/_field.html" %}{% endfor %}</div>
+        <button class="btn btn-primary mt-3"><i class="bi bi-check2-circle"></i> {% trans 'Save profile' %}</button>
+      </form></div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card-soft"><div class="card-head"><h2><i class="bi bi-sliders me-2 text-muted"></i>{% trans 'Timetable settings' %}</h2></div>
+      <form method="post" class="card-body-pad" novalidate>{% csrf_token %}<input type="hidden" name="form" value="settings">
+        {% if sform.non_field_errors %}<div class="alert alert-danger">{{ sform.non_field_errors }}</div>{% endif %}
+        <div class="row g-3">{% for field in sform %}{% include "partials/_field.html" %}{% endfor %}</div>
+        <button class="btn btn-primary mt-3"><i class="bi bi-check2-circle"></i> {% trans 'Save settings' %}</button>
+      </form></div>
+  </div>
+</div>
+{% endblock %}

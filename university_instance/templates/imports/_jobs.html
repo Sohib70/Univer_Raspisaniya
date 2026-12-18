@@ -1,0 +1,12 @@
+{% load i18n %}
+{# table of import jobs: pass `rows` (views._job_rows) #}
+<div class="table-responsive"><table class="table table-modern imp-table">
+  <thead><tr><th>{% trans 'Import' %}</th><th>{% trans 'Status' %}</th><th>{% trans 'Rows' %}</th><th>{% trans 'Result' %}</th><th>{% trans 'By' %}</th><th>{% trans 'When' %}</th></tr></thead>
+  <tbody>{% for r in rows %}
+    <tr><td><a class="fw-semibold" href="{{ r.url }}">{{ r.job.entity_label }}</a><div class="small text-muted imp-file">{{ r.job.filename }}</div></td>
+      <td>{% include "imports/_status.html" with job=r.job %}</td>
+      <td>{{ r.job.total_rows }}{% if r.job.error_rows %}<div class="small text-danger">{% blocktrans with error_rows=r.job.error_rows trimmed %}{{ error_rows }} with errors{% endblocktrans %}</div>{% else %}<div class="small text-muted">{% trans 'all valid' %}</div>{% endif %}</td>
+      <td>{% if r.job.status == "imported" %}{% blocktrans with created_count=r.job.created_count updated_count=r.job.updated_count trimmed %}{{ created_count }} new, {{ updated_count }} updated{% endblocktrans %}{% else %}{% trans '&ndash;' %}{% endif %}</td>
+      <td>{{ r.job.created_by.display_name|default:"–" }}</td>
+      <td>{{ r.job.created_at|date:"j M Y, H:i" }}</td></tr>{% endfor %}
+  </tbody></table></div>

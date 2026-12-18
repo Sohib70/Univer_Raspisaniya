@@ -1,0 +1,2 @@
+# One file per university, written by the central platform (apps/instance_manager/routing.py) and activated with `nginx -t && nginx -s reload`.
+include sites/*.conf;

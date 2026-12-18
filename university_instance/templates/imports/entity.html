@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% blocktrans with label=spec.label|lower trimmed %}Import {{ label }}{% endblocktrans %}{% endblock %}
+{% block head %}<link href="{% static 'css/imports.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="imp">
+  <nav class="small mb-2" aria-label="{% trans 'Breadcrumb' %}"><a href="{% url 'import_home' %}"><i class="bi bi-arrow-left"></i> {% trans 'Import' %}</a></nav>
+  <div class="page-head"><div><h1><i class="bi {{ spec.icon }}"></i> {% blocktrans with label=spec.label|lower trimmed %}Import {{ label }}{% endblocktrans %}</h1><div class="sub">{{ spec.description }}</div></div>
+    <a class="btn btn-outline-secondary" href="{% url 'import_template' spec.key %}"><i class="bi bi-download"></i> {% trans 'Download the template' %}</a></div>
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <form class="card-soft imp-upload" data-imp-upload data-upload-url="{% url 'import_upload' spec.key %}" data-max-bytes="{{ max_bytes }}" data-max-mb="{{ max_mb }}" novalidate>
+        {% csrf_token %}
+        <div class="card-head"><h2>{% trans 'Upload your file' %}</h2></div>
+        <div class="card-body-pad">
+          <label class="imp-drop" data-imp-drop for="imp-file">
+            <i class="bi bi-file-earmark-excel"></i>
+            <b data-imp-name>{% trans 'Drop an .xlsx file here or click to choose' %}</b>
+            <small data-imp-hint>{% blocktrans trimmed %}Up to {{ max_mb }} MB and {{ max_rows }} rows. Only the first sheet named “Data” (or the first sheet) is read.{% endblocktrans %}</small>
+          </label>
+          <input class="visually-hidden" type="file" id="imp-file" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-imp-file>
+          <button type="submit" class="btn btn-primary w-100 mt-3" data-imp-go disabled><i class="bi bi-shield-check"></i> {% trans 'Check the file' %}</button>
+          <p class="small text-muted mt-2 mb-0">{% blocktrans trimmed %}The file is only <b>checked</b> now. You will see every problem row by row before anything is saved.{% endblocktrans %}</p>
+        </div>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <div class="card-soft">
+        <div class="card-head"><h2>{% trans 'Columns' %}</h2><span class="tl-meta">{% trans '* required' %}</span></div>
+        <div class="table-responsive"><table class="table table-modern imp-guide">
+          <thead><tr><th>{% trans 'Column' %}</th><th>{% trans 'Example' %}</th><th>{% trans 'Notes' %}</th></tr></thead>
+          <tbody>{% for col in card.columns %}
+            <tr><td class="fw-semibold">{{ col.header }}</td><td>{{ col.example|default:"–" }}</td>
+              <td class="small">{{ col.help }}{% if col.allowed %}{% if col.help %}<br>{% endif %}<span class="text-muted">{% blocktrans with allowed=col.allowed trimmed %}Allowed: {{ allowed }}{% endblocktrans %}</span>{% endif %}</td></tr>{% endfor %}
+          </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/imports.js' %}"></script>{% endblock %}

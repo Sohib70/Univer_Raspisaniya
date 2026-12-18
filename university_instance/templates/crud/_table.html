@@ -1,0 +1,47 @@
+{% load i18n %}
+{% if rows %}
+<div class="table-responsive">
+  <table class="table table-modern align-middle">
+    <thead><tr>{% for c in crud.columns %}<th>{{ c.label }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        {% for col, val in row.cells %}
+          <td>{% if col.boolean %}{% if val %}<span class="badge-soft green"><i class="bi bi-check-lg"></i></span>{% else %}<span class="badge-soft gray">—</span>{% endif %}
+              {% elif col.badge %}{% if val %}<span class="badge-soft">{{ val }}</span>{% endif %}
+              {% else %}{{ val }}{% endif %}</td>
+        {% endfor %}
+        <td class="table-actions">
+          {% for label, icon, url in row.links %}<a class="btn btn-sm btn-light border" href="{{ url }}" title="{{ label }}" aria-label="{{ label }}"><i class="bi {{ icon }}"></i></a>{% endfor %}
+          {% for label, icon, url, confirm in row.actions %}<button class="btn btn-sm btn-light border" data-post="{{ url }}" data-confirm="{{ confirm }}" title="{{ label }}" aria-label="{{ label }}"><i class="bi {{ icon }}"></i></button>{% endfor %}
+          {% if can_manage %}
+            <button class="btn btn-sm btn-light border" data-crud-edit="{{ row.edit_url }}" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-light border text-danger" data-crud-delete="{{ row.delete_url }}" data-name="{{ row.obj }}" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"><i class="bi bi-trash"></i></button>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="pager">
+  <span>{% blocktrans with start_index=page.start_index end_index=page.end_index count=page.paginator.count trimmed %}Showing {{ start_index }}–{{ end_index }} of {{ count }}{% endblocktrans %}</span>
+  {% if page.paginator.num_pages > 1 %}
+    <ul class="pagination pagination-sm">
+      <li class="page-item{% if not page.has_previous %} disabled{% endif %}"><a class="page-link" href="#" data-page="{% if page.has_previous %}{{ page.previous_page_number }}{% else %}1{% endif %}" aria-label="{% trans 'Previous' %}"><i class="bi bi-chevron-left"></i></a></li>
+      {% for n in pages %}
+        {% if n == "…" %}<li class="page-item disabled"><span class="page-link">…</span></li>
+        {% else %}<li class="page-item{% if n == page.number %} active{% endif %}"><a class="page-link" href="#" data-page="{{ n }}">{{ n }}</a></li>{% endif %}
+      {% endfor %}
+      <li class="page-item{% if not page.has_next %} disabled{% endif %}"><a class="page-link" href="#" data-page="{% if page.has_next %}{{ page.next_page_number }}{% else %}{{ page.number }}{% endif %}" aria-label="{% trans 'Next' %}"><i class="bi bi-chevron-right"></i></a></li>
+    </ul>
+  {% endif %}
+</div>
+{% else %}
+<div class="empty-state">
+  <i class="bi bi-inbox"></i>
+  <h3>{% blocktrans with title=crud.title|lower trimmed %}No {{ title }} found{% endblocktrans %}</h3>
+  <p>{% if q or filtered %}{% trans 'Nothing matches your search or filters. Try different words or reset them.' %}{% elif can_manage %}{% trans 'Nothing here yet. Create the first one to get started.' %}{% else %}{% trans 'Nothing to show yet.' %}{% endif %}</p>
+  {% if can_manage and not q and not filtered %}<button class="btn btn-primary" data-crud-new="{{ new_url }}"><i class="bi bi-plus-lg"></i> {% blocktrans with singular=crud.singular trimmed %}New {{ singular }}{% endblocktrans %}</button>{% endif %}
+</div>
+{% endif %}

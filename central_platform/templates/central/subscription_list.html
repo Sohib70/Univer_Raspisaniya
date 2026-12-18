@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Subscriptions' %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="mb-0">{% trans 'Subscriptions' %}</h2>
+  <form method="get" class="d-flex gap-2">
+    <select class="form-select" name="state" onchange="this.form.submit()" aria-label="{% trans 'State' %}">
+      <option value="">{% trans 'All states' %}</option>{% for key, label in states %}<option value="{{ key }}" {% if key == state %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select><noscript><button class="btn btn-outline-secondary">{% trans 'Filter' %}</button></noscript>
+  </form></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>{% trans 'University' %}</th><th>{% trans 'Plan' %}</th><th>{% trans 'Ends' %}</th><th>{% trans 'State' %}</th><th></th></tr></thead><tbody>
+  {% for r in rows %}<tr>
+    <td><a href="{% url 'university_detail' r.university.slug %}">{{ r.university.short_name }}</a><div class="small text-muted">{{ r.university.get_status_display }}</div></td>
+    <td>{{ r.subscription.get_plan_display|default:"–" }}</td>
+    <td>{% if r.subscription.ends_on %}{{ r.subscription.ends_on|date:"d M Y" }}{% elif r.subscription %}{% trans 'no end date' %}{% else %}–{% endif %}</td>
+    <td><span class="badge text-bg-{{ r.tone }}">{{ r.label }}</span>{% if r.days_left is not None %} <span class="small text-muted">{% if r.days_left >= 0 %}{% blocktrans count counter=r.days_left trimmed %}{{ counter }} day left{% plural %}{{ counter }} days left{% endblocktrans %}{% else %}{% widthratio r.days_left 1 -1 as days_ago %}{% blocktrans count counter=days_ago|add:0 trimmed %}{{ counter }} day ago{% plural %}{{ counter }} days ago{% endblocktrans %}{% endif %}</span>{% endif %}</td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'university_detail' r.university.slug %}#subscription">{% trans 'Manage' %}</a></td></tr>
+  {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">{% trans 'No university matches.' %}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

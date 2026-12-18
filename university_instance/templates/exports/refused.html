@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="empty-state"><i class="bi bi-file-earmark-x"></i><h3>{{ title }}</h3><p class="mb-3">{{ message }}</p>
+  <a class="btn btn-primary" href="javascript:history.back()"><i class="bi bi-arrow-left"></i> {% trans 'Go back' %}</a>
+  <a class="btn btn-outline-secondary" href="{% url 'timetable' %}">{% trans 'Open the timetable' %}</a></div></div>
+{% endblock %}

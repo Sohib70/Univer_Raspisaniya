@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with short_name=uni.short_name trimmed %}Support · {{ short_name }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="mb-3"><h2 class="mb-1">{% trans 'Technical support access' %}</h2><a href="{% url 'university_detail' uni.slug %}">{{ uni.full_name }}</a> <span class="badge text-bg-secondary">{{ uni.get_status_display }}</span></div>
+<div class="alert alert-secondary">{% blocktrans trimmed %}The platform cannot see this university's academic data. To help, ask the <strong>university administrator</strong> to create an access code in their <em>Support access</em> page (it lasts 1, 4 or 24 hours and works once). You will then have a <strong>read-only</strong> session; everything you open is written to the university's own audit log, and the administrator can end it at any time.{% endblocktrans %}</div>
+<div class="card mb-4"><div class="card-body">
+  {% if can_open %}<form method="post" action="{% url 'support_open' uni.slug %}" class="row g-3" autocomplete="off">{% csrf_token %}
+    <div class="col-md-4"><label class="form-label" for="sup-code">{% trans 'Access code from the administrator' %}</label><input id="sup-code" class="form-control font-monospace" name="code" placeholder="ABCD-EFGH-JKLM-NPQR" required maxlength="40"></div>
+    <div class="col-md-6"><label class="form-label" for="sup-reason">{% trans 'Why are you entering?' %}</label><input id="sup-reason" class="form-control" name="reason" minlength="5" maxlength="200" required placeholder="{% trans 'e.g. Ticket 1042: generator error' %}"></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100"><i class="bi bi-box-arrow-up-right"></i> {% trans 'Open' %}</button></div></form>
+  {% else %}<p class="text-muted mb-0">{% trans 'This university has no instance yet.' %}</p>{% endif %}</div></div>
+<div class="card"><div class="card-header">{% trans 'Recent entries' %}</div><div class="table-responsive"><table class="table mb-0">
+  <thead><tr><th>{% trans 'When' %}</th><th>{% trans 'Who' %}</th><th>{% trans 'Reason' %}</th></tr></thead><tbody>
+  {% for s in sessions %}<tr><td>{{ s.created_at|date:"d M Y H:i" }}</td><td>{{ s.admin_username }}</td><td>{{ s.reason }}</td></tr>
+  {% empty %}<tr><td colspan="3" class="text-center text-muted py-4">{% trans 'Nobody has entered this university.' %}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

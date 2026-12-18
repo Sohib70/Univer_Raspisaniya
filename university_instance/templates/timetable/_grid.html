@@ -1,0 +1,41 @@
+{% load ui i18n %}
+{# desktop week board: sticky day header, time column, one column per weekday; a 2-lesson block is ONE card #}
+<div class="tl-board" data-board style="--cols:{{ board.columns|length }};--rows:{{ board.slot_count }}" data-slot-count="{{ board.slot_count }}">
+  <div class="tl-head">
+    <div class="tl-corner" aria-hidden="true"><i class="bi bi-clock"></i></div>
+    {% for col in board.columns %}
+      <div class="tl-dayhead" data-day="{{ col.day }}"><b>{{ col.name }}</b><span>{% blocktrans count counter=col.count trimmed %}{{ counter }} lesson{% plural %}{{ counter }} lessons{% endblocktrans %}</span></div>
+    {% endfor %}
+  </div>
+  <div class="tl-body">
+    <div class="tl-times">
+      {% for s in board.slots %}
+        <div class="tl-time{% if s.long_break %} has-break{% endif %}"><b>{{ s.slot }}</b><span>{{ s.start|time:"H:i" }}</span><span>{{ s.end|time:"H:i" }}</span></div>
+      {% endfor %}
+    </div>
+    {% for col in board.columns %}
+      <div class="tl-day" data-day="{{ col.day }}" aria-label="{{ col.name }}">
+        {% for s in board.slots %}<div class="tl-cell{% if s.long_break %} has-break{% endif %}" data-slot="{{ s.slot }}"></div>{% endfor %}
+        {% for c in col.cards %}{% include "timetable/_card.html" %}{% endfor %}
+        {% for st in col.stacks %}
+          <button type="button" class="tl-stack{% if st.has_conflict %} is-conflict{% endif %}" style="--s:{{ st.start }};--n:{{ st.rows }}" data-stack
+                  aria-label="{% blocktrans count counter=st.count with col_name=col.name time=st.time trimmed %}{{ counter }} lesson at {{ col_name }} {{ time }}{% plural %}{{ counter }} lessons at {{ col_name }} {{ time }}{% endblocktrans %}">
+            <b>{% blocktrans with count=st.count trimmed %}{{ count }} lessons{% endblocktrans %}</b><span>{{ col.name }} {{ st.time }}</span>
+            <span class="tl-stack-hint">{% trans 'Show all' %}<i class="bi bi-arrows-angle-expand"></i></span>
+            <template class="tl-stack-items" data-title="{{ col.name }} {{ st.time }}">
+              <ul class="tl-stack-list">
+                {% for c in st.items %}
+                  <li class="tl-li" data-session="{{ c.id }}" style="--h:{{ c.subject_id|hue }}">
+                    <span class="tl-kind">{{ c.kind_short }}</span> <b>{{ c.subject_name }}</b>
+                    <span class="text-muted">{{ c.time }} · {{ c.teacher_name }} · {{ c.room_label }} · {{ c.group_names|join:", " }}</span>
+                    {% if editable %}<button type="button" class="btn btn-sm btn-soft ms-auto" data-edit-session="{{ c.id }}"><i class="bi bi-pencil"></i> {% trans 'Edit' %}</button>{% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </template>
+          </button>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

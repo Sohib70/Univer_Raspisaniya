@@ -1,0 +1,29 @@
+{% load i18n %}
+{# preview table: pass `job` and `rows` (services.rows_page + pages) or `rows_error` #}
+{% if rows_error %}
+  <div class="empty-state py-4"><i class="bi bi-file-earmark-x"></i><h3>{% trans 'The file cannot be shown' %}</h3><p class="mb-0">{{ rows_error }}</p></div>
+{% else %}
+  <div class="imp-tabs" role="tablist" aria-label="{% trans 'Rows to show' %}">
+    <button type="button" class="imp-tab{% if rows.show == 'errors' %} is-on{% endif %}" data-imp-show="errors" role="tab"{% if not job.error_rows %} disabled{% endif %}><i class="bi bi-x-octagon"></i> {% trans 'With errors' %} <b>{{ job.error_rows }}</b></button>
+    <button type="button" class="imp-tab{% if rows.show == 'valid' %} is-on{% endif %}" data-imp-show="valid" role="tab"{% if not job.valid_rows %} disabled{% endif %}><i class="bi bi-check2-circle"></i> {% trans 'Valid' %} <b>{{ job.valid_rows }}</b></button>
+    <button type="button" class="imp-tab{% if rows.show == 'all' %} is-on{% endif %}" data-imp-show="all" role="tab"><i class="bi bi-list-ul"></i> {% trans 'All' %} <b>{{ job.total_rows }}</b></button>
+  </div>
+  {% if rows.count %}
+    <div class="table-responsive"><table class="table table-modern imp-rows">
+      <thead><tr><th class="imp-no">{% trans 'Row' %}</th>{% for h in rows.headers %}<th>{{ h }}</th>{% endfor %}<th class="imp-msg">{% trans 'Problems' %}</th></tr></thead>
+      <tbody>{% for r in rows.page.object_list %}
+        <tr class="{% if not r.ok %}is-bad{% endif %}"><td class="imp-no">{{ r.row }}</td>
+          {% for cell in r.marked %}<td{% if cell.bad %} class="is-bad-cell"{% endif %}>{{ cell.text }}</td>{% endfor %}
+          <td class="imp-msg">{% if r.ok %}<span class="badge-soft green"><i class="bi bi-check2"></i>{% trans 'OK' %}</span>{% else %}<ul>{% for m in r.messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    <div class="pager"><span>{% blocktrans with start_index=rows.page.start_index end_index=rows.page.end_index count=rows.count trimmed %}Showing {{ start_index }}–{{ end_index }} of {{ count }}{% endblocktrans %}</span>
+      {% if rows.page.paginator.num_pages > 1 %}<ul class="pagination pagination-sm">
+        <li class="page-item{% if not rows.page.has_previous %} disabled{% endif %}"><a class="page-link" href="#" data-imp-page="{% if rows.page.has_previous %}{{ rows.page.previous_page_number }}{% else %}1{% endif %}" aria-label="{% trans 'Previous' %}"><i class="bi bi-chevron-left"></i></a></li>
+        {% for n in rows.pages %}{% if n == "…" %}<li class="page-item disabled"><span class="page-link">…</span></li>
+          {% else %}<li class="page-item{% if n == rows.page.number %} active{% endif %}"><a class="page-link" href="#" data-imp-page="{{ n }}">{{ n }}</a></li>{% endif %}{% endfor %}
+        <li class="page-item{% if not rows.page.has_next %} disabled{% endif %}"><a class="page-link" href="#" data-imp-page="{% if rows.page.has_next %}{{ rows.page.next_page_number }}{% else %}{{ rows.page.number }}{% endif %}" aria-label="{% trans 'Next' %}"><i class="bi bi-chevron-right"></i></a></li>
+      </ul>{% endif %}</div>
+  {% else %}
+    <div class="empty-state py-4"><i class="bi bi-check2-all"></i><h3>{% trans 'Nothing to show here' %}</h3><p class="mb-0">{% if rows.show == "errors" %}{% trans 'No row has errors.' %}{% else %}{% trans 'No rows match.' %}{% endif %}</p></div>
+  {% endif %}
+{% endif %}

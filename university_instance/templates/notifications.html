@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Notifications' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Notifications' %}</h1><div class="sub">{% trans 'Changes to timetables and generator results.' %}</div></div>
+  {% if page.object_list %}<button class="btn btn-light border" data-post="{% url 'notification_read_all' %}"><i class="bi bi-check2-all"></i> {% trans 'Mark all as read' %}</button>{% endif %}</div>
+<div class="card-soft">
+  {% for n in page %}
+    <div class="d-flex gap-3 p-3 border-bottom align-items-start">
+      <span class="stat-icon {% if n.kind == 'generator_failed' %}rose{% elif n.is_read %}cyan{% endif %}" style="width:40px;height:40px;font-size:1.1rem"><i class="bi bi-bell"></i></span>
+      <div class="flex-grow-1">
+        <div class="fw-semibold">{% if n.url %}<a href="{{ n.url }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %} {% if not n.is_read %}<span class="badge-soft">{% trans 'new' %}</span>{% endif %}</div>
+        <div class="text-muted small">{{ n.message }}</div><div class="small text-muted mt-1">{{ n.created_at|date:"Y-m-d H:i" }}</div>
+      </div>
+      {% if not n.is_read %}<button class="btn btn-sm btn-light border" data-post="{% url 'notification_read' n.pk %}" title="{% trans 'Mark as read' %}"><i class="bi bi-check2"></i></button>{% endif %}
+    </div>
+  {% empty %}
+    <div class="empty-state"><i class="bi bi-bell-slash"></i><h3>{% trans 'You are all caught up' %}</h3><p>{% trans 'New timetable and generator messages appear here.' %}</p></div>
+  {% endfor %}
+  {% if page.paginator.num_pages > 1 %}<div class="pager"><span>{% blocktrans with number=page.number num_pages=page.paginator.num_pages trimmed %}Page {{ number }} of {{ num_pages }}{% endblocktrans %}</span><span>
+    {% if page.has_previous %}<a class="btn btn-sm btn-light border" href="?page={{ page.previous_page_number }}">{% trans 'Newer' %}</a>{% endif %}
+    {% if page.has_next %}<a class="btn btn-sm btn-light border" href="?page={{ page.next_page_number }}">{% trans 'Older' %}</a>{% endif %}</span></div>{% endif %}
+</div>
+{% endblock %}

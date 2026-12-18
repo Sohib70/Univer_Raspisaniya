@@ -1,0 +1,225 @@
+# UniSchedule - production stack of the CENTRAL platform on ONE server.
+#
+#   cp deploy/env.central.example .env  &&  edit it   (see docs/DEPLOYMENT.md)   - run everything from the repository root:
+#   docker compose -f deploy/docker-compose.yml --env-file .env up -d
+#
+# Every university is NOT part of this file: the central platform starts two containers per university itself
+# (apps/instance_manager/docker_runner.py) on the `unischedule` network, from the image of the release it runs.
+#
+# Network layout
+#   * postgres, redis      on the `unischedule` network (the university containers reach them as `postgres` / `redis`) AND published on
+#                          127.0.0.1 of the host only (the central containers use the host network and reach them there).
+#   * central-*            host network: they must reach 127.0.0.1:<port> of every university container, and the docker daemon.
+#   * nginx                host network: the only thing that listens on a public address (80/443).
+#   * university web       published by the central platform on 127.0.0.1:<port> only (never on a public address).
+name: unischedule
+
+x-central: &central
+  image: unischedule/central:${CENTRAL_VERSION:-latest}
+  build: { context: .., dockerfile: deploy/Dockerfile.central }
+  network_mode: host
+  restart: unless-stopped
+  group_add: ["${DOCKER_GID:?set DOCKER_GID (getent group docker | cut -d: -f3)}"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  volumes:
+    # the docker CLI inside passes HOST paths to `docker run -v`: the data tree must be visible at the same path
+    - ${DATA_DIR:?}:${DATA_DIR:?}
+    - /var/run/docker.sock:/var/run/docker.sock
+    - ${DATA_DIR}/letsencrypt:/etc/letsencrypt
+    - ${DATA_DIR}/certbot-www:/var/www/certbot
+  # Only what the central platform needs is passed on explicitly (NOT the whole .env: it also holds the PostgreSQL superuser password).
+  environment: &central-env
+    # --- secrets (required) ---
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?}
+    FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?}
+    CENTRAL_DB_NAME: ${CENTRAL_DB_NAME:?}
+    CENTRAL_DB_USER: ${CENTRAL_DB_USER:?}
+    CENTRAL_DB_PASSWORD: ${CENTRAL_DB_PASSWORD:?}
+    PROVISION_DB_USER: ${PROVISION_DB_USER:?}
+    PROVISION_DB_PASSWORD: ${PROVISION_DB_PASSWORD:?}
+    # --- domain / TLS / Django ---
+    DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?}
+    DJANGO_SSL_REDIRECT: ${DJANGO_SSL_REDIRECT:-1}
+    CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:?}
+    PLATFORM_BASE_DOMAIN: ${PLATFORM_BASE_DOMAIN:?}
+    PLATFORM_PUBLIC_URL: ${PLATFORM_PUBLIC_URL:?}
+    TLS_MODE: ${TLS_MODE:-wildcard}
+    TLS_CERTBOT_EMAIL: ${TLS_CERTBOT_EMAIL:-}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-uz}
+    INSTANCE_DEFAULT_LANGUAGE: ${INSTANCE_DEFAULT_LANGUAGE:-uz}
+    PLATFORM_ADMIN_USERNAME: ${PLATFORM_ADMIN_USERNAME:-admin}
+    PLATFORM_ADMIN_EMAIL: ${PLATFORM_ADMIN_EMAIL:-}
+    PLATFORM_ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD:-}
+    # --- e-mail ---
+    EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.smtp.EmailBackend}
+    EMAIL_HOST: ${EMAIL_HOST:-localhost}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+    EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-noreply@unischedule.uz}
+    # --- university containers ---
+    INSTANCE_CODE_VERSION: ${INSTANCE_CODE_VERSION:-0.1.0}
+    DOCKER_MEMORY: ${DOCKER_MEMORY:-768m}
+    DOCKER_CPUS: ${DOCKER_CPUS:-1.0}
+    DOCKER_WEB_WORKERS: ${DOCKER_WEB_WORKERS:-2}
+    INSTANCE_PORT_START: ${INSTANCE_PORT_START:-9001}
+    INSTANCE_PORT_END: ${INSTANCE_PORT_END:-9999}
+    CREDENTIAL_LINK_TTL_HOURS: ${CREDENTIAL_LINK_TTL_HOURS:-72}
+    UPGRADE_HEALTH_TIMEOUT: ${UPGRADE_HEALTH_TIMEOUT:-60}
+    # --- processes, backups, subscriptions, login protection ---
+    GUNICORN_WORKERS: ${GUNICORN_WORKERS:-3}
+    CELERY_CONCURRENCY: ${CELERY_CONCURRENCY:-2}
+    BACKUP_HOUR: ${BACKUP_HOUR:-2}
+    BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+    BACKUP_KEEP_LAST: ${BACKUP_KEEP_LAST:-3}
+    BACKUP_STALE_DAYS: ${BACKUP_STALE_DAYS:-2}
+    HEALTH_RETENTION_DAYS: ${HEALTH_RETENTION_DAYS:-30}
+    SUBSCRIPTION_ENFORCE: ${SUBSCRIPTION_ENFORCE:-0}
+    SUBSCRIPTION_WARN_DAYS: ${SUBSCRIPTION_WARN_DAYS:-14}
+    SUBSCRIPTION_GRACE_DAYS: ${SUBSCRIPTION_GRACE_DAYS:-7}
+    SUBSCRIPTION_TRIAL_DAYS: ${SUBSCRIPTION_TRIAL_DAYS:-30}
+    LOGIN_MAX_FAILURES: ${LOGIN_MAX_FAILURES:-5}
+    LOGIN_LOCK_MINUTES: ${LOGIN_LOCK_MINUTES:-10}
+    # --- fixed by this file ---
+    DJANGO_SETTINGS_MODULE: config.settings_prod
+    TRUST_PROXY_HEADERS: "1"
+    INSTANCE_RUNNER: docker
+    DOCKER_NETWORK: unischedule
+    DOCKER_PUBLISH_PORTS: "1"
+    INSTANCES_ROOT: ${DATA_DIR}/instances
+    RELEASES_ROOT: ${DATA_DIR}/releases
+    NGINX_SITES_DIR: ${DATA_DIR}/nginx-sites
+    NGINX_RELOAD_COMMAND: "docker exec unischedule-nginx sh -c 'nginx -t && nginx -s reload'"
+    NGINX_RATE_LIMIT: "1"
+    NGINX_HTTP2_ON: "1"                 # the nginx image below is 1.27
+    TLS_WILDCARD_CERT: /etc/ssl/unischedule/fullchain.pem
+    TLS_WILDCARD_KEY: /etc/ssl/unischedule/privkey.pem
+    # how the central processes reach the services (host network -> the published loopback ports) ...
+    CENTRAL_DB_HOST: 127.0.0.1
+    CENTRAL_DB_PORT: ${PG_HOST_PORT:-5432}
+    PROVISION_DB_HOST: 127.0.0.1
+    PROVISION_DB_PORT: ${PG_HOST_PORT:-5432}
+    CELERY_BROKER_URL: redis://:${REDIS_PASSWORD}@127.0.0.1:${REDIS_HOST_PORT:-6379}/0
+    # ... and how the university containers reach them (docker network)
+    INSTANCE_DB_HOST: postgres
+    INSTANCE_DB_PORT: "5432"
+    INSTANCE_BROKER_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    CENTRAL_BIND: 127.0.0.1:8000
+  logging: &log
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unischedule-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      PROVISION_DB_USER: ${PROVISION_DB_USER:?}
+      PROVISION_DB_PASSWORD: ${PROVISION_DB_PASSWORD:?}
+      CENTRAL_DB_NAME: ${CENTRAL_DB_NAME:?}
+      CENTRAL_DB_USER: ${CENTRAL_DB_USER:?}
+      CENTRAL_DB_PASSWORD: ${CENTRAL_DB_PASSWORD:?}
+    command: ["postgres", "-c", "max_connections=${PG_MAX_CONNECTIONS:-300}", "-c", "password_encryption=scram-sha-256"]
+    volumes:
+      - ${DATA_DIR}/postgres:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:${PG_HOST_PORT:-5432}:5432"]
+    networks: [unischedule]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging: *log
+
+  redis:
+    image: redis:7-alpine
+    container_name: unischedule-redis
+    restart: unless-stopped
+    # no persistence of queues is needed: tasks are re-created by the schedule; the password is the only access control
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no --maxmemory 256mb --maxmemory-policy noeviction"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+    ports: ["127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"]
+    networks: [unischedule]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    logging: *log
+
+  central-web:
+    <<: *central
+    container_name: unischedule-central-web
+    command: ["web"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      # Django redirects plain http to https (SECURE_SSL_REDIRECT); the header makes the probe look like what nginx forwards
+      test: ["CMD", "python", "-c", "import urllib.request as u; r=u.Request('http://127.0.0.1:8000/login/', headers={'X-Forwarded-Proto':'https'}); u.urlopen(r, timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 90s
+    logging: *log
+
+  central-worker:
+    <<: *central
+    container_name: unischedule-central-worker
+    command: ["worker"]
+    depends_on:
+      central-web: { condition: service_healthy }
+    logging: *log
+
+  central-beat:
+    <<: *central
+    container_name: unischedule-central-beat
+    command: ["beat"]
+    depends_on:
+      central-web: { condition: service_healthy }
+    logging: *log
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: unischedule-nginx
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PLATFORM_BASE_DOMAIN: ${PLATFORM_BASE_DOMAIN:?}
+      TLS_MODE: ${TLS_MODE:-wildcard}
+      RATE_GENERAL: ${RATE_GENERAL:-30}
+      RATE_LOGIN: ${RATE_LOGIN:-6}
+      CENTRAL_TLS_CERT: ${CENTRAL_TLS_CERT:-/etc/ssl/unischedule/fullchain.pem}
+      CENTRAL_TLS_KEY: ${CENTRAL_TLS_KEY:-/etc/ssl/unischedule/privkey.pem}
+      NGINX_ENVSUBST_FILTER: "^(PLATFORM_BASE_DOMAIN|RATE_GENERAL|RATE_LOGIN|CENTRAL_TLS_CERT|CENTRAL_TLS_KEY)$$"
+    volumes:
+      - ./nginx/templates-src:/templates-src:ro
+      - ./nginx/docker-entrypoint.d/05-unischedule.sh:/docker-entrypoint.d/05-unischedule.sh:ro
+      - ${DATA_DIR}/nginx-sites:/etc/nginx/sites:ro
+      # each university's logo directory is served by nginx itself; the path is the same as in the generated vhosts
+      - ${DATA_DIR}/instances:${DATA_DIR}/instances:ro
+      - ${DATA_DIR}/tls:/etc/ssl/unischedule:ro
+      - ${DATA_DIR}/letsencrypt:/etc/letsencrypt:ro
+      - ${DATA_DIR}/certbot-www:/var/www/certbot:ro
+    depends_on:
+      central-web: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t -q"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+    logging: *log
+
+networks:
+  unischedule:
+    name: unischedule

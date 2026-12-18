@@ -1,0 +1,6 @@
+# A request for a host name nobody here owns gets no answer at all (instead of leaking whichever site is listed first).
+server {
+    listen 80 default_server;
+    server_name _;
+    return 444;
+}

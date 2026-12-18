@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{% trans 'Timetable' %}{% endblock %}
+{% block head %}<link href="{% static 'css/timetable.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+{% url 'timetable_export' fmt='pdf' as pdf_url %}
+{% url 'timetable_export' fmt='xlsx' as xlsx_url %}
+<div class="tl" data-tt data-url="{% url 'timetable' %}" data-version="{{ version.pk|default:'' }}"
+     {% if version and can_edit_perm %}data-session-url="{% url 'session_form' version.pk 0 %}" data-edit-url="{% url 'session_edit' version.pk 0 %}"
+     data-delete-url="{% url 'session_delete' version.pk 0 %}" data-add-url="{% url 'session_add' version.pk %}"{% endif %}>
+  <div class="page-head no-print">
+    <div>
+      <h1>{% if is_self %}{% trans 'My timetable' %}{% else %}{% trans 'Timetable' %}{% endif %}</h1>
+      <div class="sub">{% if semester %}{{ semester }}{% else %}{% trans 'No semester has been set up yet' %}{% endif %}</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="{% trans 'Print and export' %}">
+      <button type="button" class="btn btn-outline-secondary" data-tt-print><i class="bi bi-printer"></i> {% trans 'Print' %}</button>
+      {% if pdf_url %}<a class="btn btn-outline-secondary" data-tt-export="pdf" data-base="{{ pdf_url }}" href="{{ pdf_url }}{% if qs %}?{{ qs }}{% endif %}"><i class="bi bi-file-earmark-pdf"></i> {% trans 'PDF' %}</a>{% endif %}
+      {% if xlsx_url %}<a class="btn btn-outline-secondary" data-tt-export="xlsx" data-base="{{ xlsx_url }}" href="{{ xlsx_url }}{% if qs %}?{{ qs }}{% endif %}"><i class="bi bi-file-earmark-excel"></i> {% trans 'Excel' %}</a>{% endif %}
+      {% if can_view_all and pdf_url and xlsx_url %}
+      <div class="dropdown" data-tt-export-all{% if mode == "week" %} hidden{% endif %}>
+        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-files"></i> <span data-tt-all-text>{{ txt.all }}</span></button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" data-tt-export="pdf" data-all="1" data-base="{{ pdf_url }}" href="{{ pdf_url }}?{% if qs %}{{ qs }}&amp;{% endif %}all=1"><i class="bi bi-file-earmark-pdf"></i> <span data-tt-one-pdf>{{ txt.one_pdf }}</span></a></li>
+          <li><a class="dropdown-item" data-tt-export="xlsx" data-all="1" data-base="{{ xlsx_url }}" href="{{ xlsx_url }}?{% if qs %}{{ qs }}&amp;{% endif %}all=1"><i class="bi bi-file-earmark-excel"></i> <span data-tt-one-xlsx>{{ txt.one_xlsx }}</span></a></li>
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if semester %}
+  <form method="get" action="{% url 'timetable' %}" class="card-soft tl-controls no-print" data-tt-form aria-label="{% trans 'Timetable filters' %}">
+    <div class="tl-controls-row">
+      {% if semesters|length > 1 %}
+        <div class="tl-field">
+          <label class="form-label" for="tt-semester">{% trans 'Semester' %}</label>
+          <select class="form-select" id="tt-semester" name="semester" data-tt-semester>
+            {% for s in semesters %}<option value="{{ s.pk }}"{% if s.pk == semester.pk %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      {% if versions|length > 1 %}
+        <div class="tl-field">
+          <label class="form-label" for="tt-version">{% trans 'Version' %}</label>
+          <select class="form-select" id="tt-version" name="version" data-tt-live>
+            {% for v in versions %}<option value="{{ v.pk }}"{% if version and v.pk == version.pk %} selected{% endif %}>{% blocktrans with title=v.title get_status_display=v.get_status_display trimmed %}{{ title }} &middot; {{ get_status_display }}{% endblocktrans %}{% if v.is_recommended %} &#9733;{% endif %}</option>{% endfor %}
+          </select>
+        </div>
+      {% elif version %}<input type="hidden" name="version" value="{{ version.pk }}">{% endif %}
+      {% if show_mode_tabs %}
+        <div class="tl-field tl-field-grow">
+          <span class="form-label d-block" id="tt-mode-label">{% trans 'View by' %}</span>
+          <nav class="tl-modes" aria-labelledby="tt-mode-label" data-tt-modes>
+            {% for m in mode_links %}<a href="{{ m.href }}" data-mode="{{ m.mode }}" class="{% if m.active %}active{% endif %}"{% if m.active %} aria-current="page"{% endif %}><i class="bi {{ m.icon }}"></i>{{ m.label }}</a>{% endfor %}
+          </nav>
+        </div>
+      {% endif %}
+    </div>
+    <input type="hidden" name="mode" value="{% if mode != 'week' %}{{ mode }}{% endif %}" data-tt-mode>
+    <div class="tl-controls-row">
+      <div class="tl-field tl-entity" data-tt-entity-field{% if mode == "week" %} hidden{% endif %}>
+        <label class="form-label" for="tt-entity" data-tt-entity-label>{{ txt.label }}</label>
+        <select class="form-select" id="tt-entity" name="entity" data-tt-entity>
+          {% if options %}<option value="">{{ txt.choose }}&hellip;</option>{% endif %}
+          {% for pk, label in options %}<option value="{{ pk }}"{% if pk == entity %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="tl-field tl-field-search">
+        <label class="form-label" for="tt-q">{% trans 'Search' %}</label>
+        <div class="search-box"><i class="bi bi-search"></i><input type="search" class="form-control" id="tt-q" name="q" value="{{ q }}" maxlength="100"
+             placeholder="{% trans 'Subject, teacher, room or group' %}" autocomplete="off" data-tt-search></div>
+      </div>
+      <div class="tl-field">
+        <label class="form-label" for="tt-day">{% trans 'Day' %}</label>
+        <select class="form-select" id="tt-day" name="day" data-tt-live>
+          <option value="">{% trans 'All days' %}</option>
+          {% for d, n in days %}<option value="{{ d }}"{% if d == day %} selected{% endif %}>{{ n }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="tl-field">
+        <label class="form-label" for="tt-kind">{% trans 'Type' %}</label>
+        <select class="form-select" id="tt-kind" name="kind" data-tt-live>
+          <option value="">{% trans 'All types' %}</option>
+          {% for k, label in kinds %}<option value="{{ k }}"{% if k == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="tl-field tl-actions">
+        <button type="button" class="btn btn-outline-secondary" data-tt-reset title="{% trans 'Clear search and filters' %}"><i class="bi bi-x-circle"></i><span class="d-none d-xl-inline"> {% trans 'Clear' %}</span></button>
+        <noscript><button type="submit" class="btn btn-primary">{% trans 'Apply' %}</button></noscript>
+      </div>
+    </div>
+  </form>
+  {% endif %}
+
+  <div class="tl-print-head">
+    <h2>{{ data.title|default:"Timetable" }}</h2>
+    <p>{% if version %}{% blocktrans with title=version.title get_status_display=version.get_status_display trimmed %}{{ title }} &middot; {{ get_status_display }}{% endblocktrans %}{% if version.published_at %} {% blocktrans with published_at=version.published_at|date:"j M Y" trimmed %}&middot; published {{ published_at }}{% endblocktrans %}{% endif %}{% endif %} {% trans '&middot; printed' %} {% now "j M Y, H:i" %}</p>
+  </div>
+
+  <div class="tl-result" data-tt-result aria-live="polite">{% include "timetable/_result.html" %}</div>
+</div>
+{% include "timetable/_stack_modal.html" %}
+{% if can_edit_perm and version %}{% include "timetable/_modals.html" %}{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/timetable.js' %}"></script>{% endblock %}

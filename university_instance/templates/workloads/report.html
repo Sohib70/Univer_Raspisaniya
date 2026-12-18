@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}<link href="{% static 'css/workloads.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ title }}</h1>
+    <div class="sub">{% trans 'Lessons per week of every teacher against their weekly limit.' %}{% if semester %} {{ semester }}{% endif %}</div></div>
+  <div class="d-flex gap-2 flex-wrap align-items-center">
+    {% if semesters %}
+    <form method="get" class="d-flex gap-2 align-items-center" data-no-busy>
+      <label class="visually-hidden" for="wlSemester">{% trans 'Semester' %}</label>
+      <select class="form-select w-auto" id="wlSemester" name="semester" data-autosubmit>
+        {% for s in semesters %}<option value="{{ s.pk }}"{% if semester and s.pk == semester.pk %} selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </form>
+    {% endif %}
+    {% if semester %}
+      <a class="btn btn-light border" href="{% url 'requirement_list' %}?semester={{ semester.pk }}"><i class="bi bi-list-check"></i> {% trans 'Lesson requirements' %}</a>
+      <a class="btn btn-light border" href="{% url 'workload_export' %}?semester={{ semester.pk }}&format=xlsx"><i class="bi bi-file-earmark-excel"></i> {% trans 'Excel' %}</a>
+      <a class="btn btn-light border" href="{% url 'workload_export' %}?semester={{ semester.pk }}&format=csv"><i class="bi bi-filetype-csv"></i> {% trans 'CSV' %}</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if not semester %}
+<div class="card-soft"><div class="empty-state">
+  <i class="bi bi-calendar3"></i><h3>{% trans 'No semester yet' %}</h3>
+  <p>{% trans 'The teaching load is counted per semester. Create an academic year and a semester first.' %}</p>
+  <a class="btn btn-primary" href="{% url 'semester_list' %}"><i class="bi bi-calendar3"></i> {% trans 'Semesters' %}</a>
+</div></div>
+{% else %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><span class="stat-icon cyan"><i class="bi bi-person-workspace"></i></span><div><div class="num">{{ report.totals.teachers }}</div><div class="lbl">{% trans 'Teachers' %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><span class="stat-icon green"><i class="bi bi-lock"></i></span><div><div class="num">{{ report.totals.locked }}</div><div class="lbl">{% trans 'Locked lessons' %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><span class="stat-icon amber"><i class="bi bi-lightbulb"></i></span><div><div class="num">{{ report.totals.proposed }}</div><div class="lbl">{% trans 'Proposed lessons' %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-soft stat-card"><span class="stat-icon rose"><i class="bi bi-exclamation-triangle"></i></span><div><div class="num">{{ report.totals.over }}</div><div class="lbl">{% trans 'Over the weekly limit' %}</div></div></div></div>
+</div>
+
+{% if warnings %}
+<div class="alert alert-warning">
+  <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle"></i> {% blocktrans count counter=warnings|length trimmed %}{{ counter }} requirement has no qualified teacher, so the generator cannot place it:{% plural %}{{ counter }} requirements have no qualified teacher, so the generator cannot place them:{% endblocktrans %}</div>
+  <ul class="mb-1 small">
+    {% for w in warnings|slice:":8" %}<li>{{ w.obj.subject.name }} · {{ w.obj.get_kind_display }}{% if w.groups %} · {{ w.groups }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% if warnings|length > 8 %}<div class="small">{% blocktrans with n=warnings|length|add:"-8" trimmed %}…and {{ n }} more.{% endblocktrans %}</div>{% endif %}
+  <div class="small">{% trans 'Add the subject to a teacher’s qualifications, or remove the requirement.' %}</div>
+</div>
+{% endif %}
+
+<div class="card-soft mb-4"><div class="card-head"><h2>{% trans 'Busiest teachers' %}</h2>
+  <span class="small text-muted"><span class="legend-dot" style="background:#16a34a"></span> {% trans 'Locked' %} <span class="legend-dot ms-2" style="background:#f59e0b"></span> {% trans 'Proposed' %}</span></div>
+  <div class="card-body-pad">
+  {% if chart %}<div style="height:{% widthratio chart|length 1 26 %}px;min-height:200px;max-height:720px"><canvas id="chWorkload" aria-label="{% trans 'Teaching load by teacher' %}"></canvas></div>
+  {% else %}<div class="empty-state py-4"><i class="bi bi-bar-chart-steps"></i><p class="mb-0">{% trans 'No teachers have assigned lessons yet.' %}</p></div>{% endif %}
+</div></div>
+
+{% for d in report.departments %}
+<div class="card-soft mb-3">
+  <div class="card-head"><h2>{{ d.department.name }} <span class="small text-muted fw-normal">· {{ d.department.faculty.name }}</span></h2>
+    <span class="small text-muted">{% blocktrans with total=d.total limit=d.limit percent=d.percent trimmed %}{{ total }} of {{ limit }} lessons per week ({{ percent }}%){% endblocktrans %}</span></div>
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0">
+      <thead><tr><th>{% trans 'Teacher' %}</th><th class="text-end">{% trans 'Locked' %}</th><th class="text-end">{% trans 'Proposed' %}</th><th class="text-end">{% trans 'Total' %}</th><th class="text-end">{% trans 'Limit' %}</th><th style="min-width:160px">{% trans 'Utilisation' %}</th><th>{% trans 'State' %}</th><th class="text-end">{% trans 'Requirements' %}</th></tr></thead>
+      <tbody>
+      {% for r in d.rows %}
+        <tr>
+          <td class="fw-semibold">{{ r.teacher.full_name }}</td>
+          <td class="text-end">{{ r.locked }}</td><td class="text-end">{{ r.proposed }}</td><td class="text-end fw-semibold">{{ r.total }}</td><td class="text-end">{{ r.limit }}</td>
+          <td><div class="d-flex align-items-center gap-2"><div class="wl-bar grow" aria-hidden="true"><i class="locked" style="width:{{ r.bar }}%"></i></div><span class="small text-muted text-nowrap">{% if r.percent is None %}—{% else %}{{ r.percent }}%{% endif %}</span></div></td>
+          <td><span class="badge-soft {% if r.state == 'over' %}red{% elif r.state == 'full' %}amber{% elif r.state == 'ok' %}green{% elif r.state == 'under' %}cyan{% else %}gray{% endif %}">{{ r.state_label }}</span></td>
+          <td class="text-end">{{ r.requirements }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% empty %}
+<div class="card-soft"><div class="empty-state"><i class="bi bi-person-x"></i><h3>{% trans 'No teachers to show' %}</h3><p>{% trans 'Add teachers first, then assign them to lesson requirements.' %}</p>
+  <a class="btn btn-primary" href="{% url 'teacher_list' %}"><i class="bi bi-person-workspace"></i> {% trans 'Teachers' %}</a></div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/workloads.js' %}"></script>
+{% if chart %}
+{{ chart|json_script:"wl-chart-data" }}
+{% trans 'Locked' as lbl_locked %}{% trans 'Proposed' as lbl_proposed %}{% trans 'Weekly limit' as lbl_limit %}
+<script src="{% static 'vendor/chart.umd.js' %}"></script>
+<script>
+(() => {
+  const rows = JSON.parse(document.getElementById('wl-chart-data').textContent);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  let chart = null;
+  function draw() {
+    if (chart) chart.destroy();
+    Chart.defaults.color = css('--us-muted'); Chart.defaults.borderColor = css('--us-border'); Chart.defaults.font.family = css('--us-font');
+    chart = new Chart(document.getElementById('chWorkload'), { type: 'bar',
+      data: { labels: rows.map((r) => r.label), datasets: [
+        { label: '{{ lbl_locked|escapejs }}', data: rows.map((r) => r.locked), backgroundColor: '#16a34a', stack: 'load', borderRadius: 4 },
+        { label: '{{ lbl_proposed|escapejs }}', data: rows.map((r) => r.proposed), backgroundColor: '#f59e0b', stack: 'load', borderRadius: 4 },
+        { label: '{{ lbl_limit|escapejs }}', data: rows.map((r) => r.limit), type: 'line', showLine: false, pointStyle: 'rectRot', pointRadius: 6, borderColor: css('--us-danger'), backgroundColor: css('--us-danger') }] },
+      options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: true, position: 'bottom' } },
+        scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0 } }, y: { stacked: true } } } });
+  }
+  draw(); document.addEventListener('themechange', draw);
+})();
+</script>
+{% endif %}
+{% endblock %}

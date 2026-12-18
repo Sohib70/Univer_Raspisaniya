@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Support access' %}{% endblock %}
+{% block content %}
+<div class="card-soft mb-3"><div class="p-3">
+  <h5 class="mb-2">{% trans "Let the platform's technical support look at this university" %}</h5>
+  <p class="text-muted mb-3">{% url 'audit_list' as audit_url %}{% blocktrans trimmed %}Nobody from the platform can see your academic data unless you allow it here. Access is <strong>read-only</strong>, lasts only as long as you choose, needs the one-time code below, can be ended by you at any moment, and everything the engineer opens appears in your <a href="{{ audit_url }}">audit log</a>.{% endblocktrans %}</p>
+  {% if new_code %}<div class="alert alert-success"><div class="fw-semibold mb-1">{% trans 'Access code - shown only now' %}</div>
+    <code class="fs-4 user-select-all" data-support-code>{{ new_code }}</code>
+    <div class="small mt-2">{% trans 'Give it to the support engineer (phone or chat). It works once and only until the time you chose.' %}</div></div>{% endif %}
+  <form method="post" action="{% url 'support_grant_create' %}" class="row g-2 align-items-end">{% csrf_token %}
+    <div class="col-md-6"><label class="form-label" for="sup-reason">{% trans 'What do you need help with?' %}</label><input id="sup-reason" class="form-control" name="reason" minlength="5" maxlength="200" required placeholder="{% trans 'e.g. Generator reports an error I do not understand' %}"></div>
+    <div class="col-md-3"><label class="form-label" for="sup-hours">{% trans 'Access lasts' %}</label><select id="sup-hours" class="form-select" name="hours">{% for h, label in durations %}<option value="{{ h }}">{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><button class="btn btn-primary w-100" {% if not configured %}disabled{% endif %}><i class="bi bi-key"></i> {% trans 'Create access code' %}</button></div>
+  </form>
+  {% if not configured %}<div class="text-danger small mt-2">{% trans 'Support access is not configured for this university (no signing key).' %}</div>{% endif %}
+</div></div>
+<div class="card-soft mb-3"><div class="table-responsive"><table class="table align-middle mb-0">
+  <thead><tr><th>{% trans 'Created' %}</th><th>{% trans 'Reason' %}</th><th>{% trans 'Status' %}</th><th>{% trans 'Engineer' %}</th><th>{% trans 'Until' %}</th><th></th></tr></thead><tbody>
+  {% for g in grants %}<tr><td>{{ g.created_at|date:"d M Y H:i" }}<div class="small text-muted">{{ g.created_by.username|default:"-" }}</div></td><td>{{ g.reason }}</td>
+    <td><span class="badge text-bg-{% if g.status == 'in_use' %}danger{% elif g.status == 'pending' %}warning{% else %}secondary{% endif %}">{{ g.status_label }}</span></td>
+    <td>{{ g.engineer|default:"-" }}</td><td>{{ g.expires_at|date:"d M H:i" }}</td>
+    <td class="text-end">{% if g.is_live %}<form method="post" action="{% url 'support_grant_revoke' g.pk %}" onsubmit="return confirm('End this access now?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% if g.status == 'in_use' %}{% trans 'End session' %}{% else %}{% trans 'Revoke' %}{% endif %}</button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">{% trans 'No access has been granted yet.' %}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% if activity %}<div class="card-soft"><div class="p-3 pb-0"><h6>{% trans 'What support did' %}</h6></div><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+  <thead><tr><th>{% trans 'When' %}</th><th>{% trans 'What' %}</th><th>{% trans 'Detail' %}</th></tr></thead><tbody>
+  {% for a in activity %}<tr><td class="text-nowrap">{{ a.created_at|date:"d M H:i:s" }}</td><td><span class="badge text-bg-secondary">{{ a.action }}</span></td><td class="small text-break">{{ a.object_repr }}</td></tr>{% endfor %}
+  </tbody></table></div><div class="p-2 small text-muted">{% url 'audit_list' as audit_url %}{% blocktrans with activity=activity|length trimmed %}The latest {{ activity }} entries. The complete record is in the <a href="{{ audit_url }}?q=support">audit log</a>.{% endblocktrans %}</div></div>{% endif %}
+{% endblock %}

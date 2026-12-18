@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}<link href="{% static 'css/workloads.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ title }}</h1>
+    <div class="sub">{% trans 'What each group has to study in a semester, and who teaches it.' %}</div></div>
+  <div class="d-flex gap-2 flex-wrap align-items-center">
+    {% if semesters %}
+    <form method="get" class="d-flex gap-2 align-items-center" data-no-busy>
+      <label class="visually-hidden" for="wlSemester">{% trans 'Semester' %}</label>
+      <select class="form-select w-auto" id="wlSemester" name="semester" data-autosubmit>
+        {% for s in semesters %}<option value="{{ s.pk }}"{% if semester and s.pk == semester.pk %} selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </form>
+    {% endif %}
+    <a class="btn btn-light border" href="{% url 'workload_report' %}{% if semester %}?semester={{ semester.pk }}{% endif %}"><i class="bi bi-bar-chart-steps"></i> {% trans 'Teaching load' %}</a>
+  </div>
+</div>
+
+{% if not semester %}
+<div class="card-soft"><div class="empty-state">
+  <i class="bi bi-calendar3"></i>
+  <h3>{% trans 'No semester yet' %}</h3>
+  <p>{% trans 'Lesson requirements belong to a semester. Create an academic year and a semester first.' %}</p>
+  <a class="btn btn-primary" href="{% url 'semester_list' %}"><i class="bi bi-calendar3"></i> {% trans 'Semesters' %}</a>
+</div></div>
+{% else %}
+<div class="card-soft" data-crud data-table-url="{{ table_url }}" data-wl-root
+     data-generate-url="{{ generate_url }}" data-bulk-url="{{ bulk_url }}">
+  <div class="toolbar">
+    <div class="search-box"><i class="bi bi-search"></i>
+      <input type="search" class="form-control" placeholder="{% trans 'Search subject, group or teacher…' %}" data-crud-search value="{{ q }}" aria-label="{% trans 'Search' %}"></div>
+    {% for f in filters %}
+      <select class="form-select w-auto" name="{{ f.param }}" data-crud-filter aria-label="{{ f.label }}">
+        <option value="">{% blocktrans with label=f.label trimmed %}{{ label }}: all{% endblocktrans %}</option>
+        {% for value, label in f.choices %}<option value="{{ value }}"{% if f.value == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    {% endfor %}
+    <button type="button" class="btn btn-link text-muted" data-crud-reset><i class="bi bi-x-circle"></i> {% trans 'Reset' %}</button>
+    {% if can_manage %}
+    <div class="ms-auto d-flex gap-2 flex-wrap">
+      <button type="button" class="btn btn-light border" data-wl-bulk="lock" title="{% trans 'Lock every proposed teacher of the current selection' %}"><i class="bi bi-lock"></i> {% trans 'Lock proposed' %}</button>
+      <button type="button" class="btn btn-light border" data-wl-bulk="unlock" title="{% trans 'Unlock every locked teacher of the current selection' %}"><i class="bi bi-unlock"></i> {% trans 'Unlock all' %}</button>
+      <button type="button" class="btn btn-light border" data-wl-generate><i class="bi bi-magic"></i> {% trans 'Generate from curriculum' %}</button>
+      <button type="button" class="btn btn-primary" data-crud-new="{{ new_url }}"><i class="bi bi-plus-lg"></i> {% trans 'New requirement' %}</button>
+    </div>
+    {% endif %}
+  </div>
+  <div data-crud-table>{% include "workloads/_table.html" %}</div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/workloads.js' %}"></script>{% endblock %}

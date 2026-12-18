@@ -1,0 +1,47 @@
+# UniSchedule - university instance image  (build context = repository root)
+#
+#   docker build -f deploy/Dockerfile.instance --build-arg CODE_VERSION=0.1.0 -t unischedule/instance:0.1.0 .
+#
+# One image per released code version. The central platform starts TWO containers from it for every university
+# (apps/instance_manager/docker_runner.py): the web server (gunicorn) and the Celery worker. Both receive their
+# configuration only through the university's own .env file (INSTANCE_ENV_FILE), bind-mounted read-only, and the
+# command is supplied by the runner - so this image deliberately has no ENTRYPOINT and no HEALTHCHECK (a worker
+# container has no web server to probe; the central platform runs the health checks).
+FROM python:3.13-slim-trixie
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HOME=/tmp
+
+WORKDIR /app
+
+# 1. dependencies (cached until requirements / constraints change). Test-only packages are left out.
+COPY university_instance/requirements.txt /tmp/requirements.txt
+COPY deploy/constraints-instance.txt /tmp/constraints.txt
+RUN grep -viE '^(pytest|polib)' /tmp/requirements.txt > /tmp/runtime-requirements.txt \
+ && pip install -c /tmp/constraints.txt -r /tmp/runtime-requirements.txt \
+ && rm -f /tmp/requirements.txt /tmp/runtime-requirements.txt /tmp/constraints.txt
+
+# 2. the application (the .dockerignore keeps tests, .env files, media and local data out)
+COPY university_instance/ /app/
+
+# 3. static files are collected at build time (WhiteNoise serves them from STATIC_ROOT). The values below exist only
+#    so the settings module can be imported; the real ones come from the university's .env at run time.
+RUN SECRET_KEY=build-only DB_NAME=build DB_USER=build DB_PASSWORD=build DEBUG=0 \
+    python manage.py collectstatic --noinput \
+ && python -m compileall -q /app \
+ && mkdir -p /data/media \
+ && chmod -R a+rX /app
+
+ARG CODE_VERSION=dev
+ENV CODE_VERSION=${CODE_VERSION}
+LABEL org.opencontainers.image.title="unischedule-instance" \
+      org.opencontainers.image.version="${CODE_VERSION}" \
+      org.opencontainers.image.description="UniSchedule university instance (one per university)"
+
+# The runner overrides --user with the uid:gid that owns the instance directory; this default is for standalone runs.
+USER 10001:10001
+EXPOSE 8000
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--access-logfile", "-", "--error-logfile", "-"]

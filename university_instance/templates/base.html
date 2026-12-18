@@ -1,0 +1,77 @@
+{% load static ui i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans 'Dashboard' %}{% endblock %} · {{ university_label }}</title>
+  <script>/* theme before first paint: no flash */
+    try { var t = localStorage.getItem('unischedule-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}</script>
+  <link href="{% static 'vendor/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/sweetalert2.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}" rel="stylesheet">
+  <link href="{% static 'css/lang.css' %}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="{% trans 'Main navigation' %}">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-mark"><i class="bi bi-calendar2-check"></i></span>
+      <span>{% trans 'UniSchedule' %}<small>{{ university_label }}</small></span>
+    </a>
+    <nav>
+      {% for group in nav %}
+        <div class="nav-section">{{ group.section }}</div>
+        {% for item in group.items %}
+          <a class="nav-item-link{% if item.active %} active{% endif %}" href="{{ item.url }}"><i class="bi {{ item.icon }}"></i><span>{{ item.label }}</span></a>
+        {% endfor %}
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <span class="avatar">{{ user|initials }}</span>
+        <span class="who"><b>{{ user.display_name }}</b><span>{{ user.get_role_display }}</span></span>
+        <form method="post" action="{% url 'logout' %}" class="ms-auto" data-no-busy>{% csrf_token %}
+          <button class="btn btn-sm text-white-50 p-1" title="{% trans 'Sign out' %}" aria-label="{% trans 'Sign out' %}"><i class="bi bi-box-arrow-right fs-5"></i></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" data-sidebar-toggle aria-label="{% trans 'Open menu' %}"><i class="bi bi-list fs-5"></i></button>
+      <h2 class="page-title">{% block page_title %}{{ title|default:"Dashboard" }}{% endblock %}</h2>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        {% include "partials/_language.html" %}
+        <button class="icon-btn" data-theme-toggle title="{% trans 'Toggle dark / light mode' %}" aria-label="{% trans 'Toggle theme' %}"><i class="bi bi-moon-stars"></i></button>
+        <a class="icon-btn" href="{% url 'notification_list' %}" title="{% trans 'Notifications' %}" aria-label="{% trans 'Notifications' %}">
+          <i class="bi bi-bell"></i>{% if unread_notifications %}<span class="dot">{{ unread_notifications }}</span>{% endif %}
+        </a>
+      </div>
+    </header>
+    <main class="content">
+      {% if support_grant %}{% include "support/_banner.html" %}{% endif %}
+      {% for m in messages %}
+        <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %} alert-dismissible fade show" data-autohide>
+          {{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></button></div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<div class="modal fade" id="crudModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-frame"></div></div></div>
+</div>
+
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/sweetalert2.all.min.js' %}"></script>
+<script src="{% url 'jsi18n' %}?v={{ LANGUAGE_CODE }}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% load i18n %}
+{# Modal body: change one lesson of an editable version. Contract with static/js/timetable.js: form[data-tt-edit-form], [data-tt-conflicts], [data-tt-delete]. #}
+<form method="post" action="{{ post_url }}" data-tt-edit-form novalidate>
+  {% csrf_token %}
+  <div class="modal-header">
+    <h5 class="modal-title" id="ttEditTitle">{% trans 'Edit lesson' %}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+  </div>
+  <div class="modal-body">
+    <div class="tl-edit-facts">
+      <b>{{ session.subject.code }} · {{ session.subject.name }}</b>
+      <span><span class="badge-soft">{{ kind_label }}</span>{% if session.span > 1 %} <span class="badge-soft gray">{% blocktrans with span=session.span trimmed %}{{ span }} lessons in a row{% endblocktrans %}</span>{% endif %}</span>
+      <span class="text-muted"><i class="bi bi-people"></i>
+        {% for g in groups %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% blocktrans count counter=students trimmed %}· {{ counter }} student{% plural %}· {{ counter }} students{% endblocktrans %}</span>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label class="form-label" for="tt-edit-day">{% trans 'Day' %}</label>
+        <select class="form-select" id="tt-edit-day" name="weekday" required>
+          {% for value, name in days %}<option value="{{ value }}"{% if value == session.weekday %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="tt-edit-slot">{% if session.span > 1 %}{% trans 'First lesson' %}{% else %}{% trans 'Lesson' %}{% endif %}</label>
+        <select class="form-select" id="tt-edit-slot" name="start_slot" required>
+          {% for s in slots %}<option value="{{ s.slot }}"{% if s.slot == session.start_slot %} selected{% endif %}>{{ s.slot }} · {{ s.start|time:"H:i" }}–{{ s.end|time:"H:i" }}</option>{% endfor %}
+        </select>
+        {% if session.span > 1 %}<div class="form-text">{% blocktrans with span=session.span trimmed %}The block occupies {{ span }} consecutive lessons from here.{% endblocktrans %}</div>{% endif %}
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="tt-edit-room">{% trans 'Classroom' %}</label>
+        <select class="form-select" id="tt-edit-room" name="classroom">
+          {% for r in rooms %}<option value="{{ r.obj.pk }}"{% if r.obj.pk == session.classroom_id %} selected{% endif %}>{% blocktrans with obj=r.obj capacity=r.obj.capacity trimmed %}{{ obj }} · {{ capacity }} seats{% endblocktrans %}{% if r.too_small %} {% trans '(too small)' %}{% endif %}</option>{% endfor %}
+        </select>
+        <div class="form-text">{% trans 'Only rooms of the right type are listed.' %}</div>
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="tt-edit-teacher">{% trans 'Teacher' %}</label>
+        <select class="form-select" id="tt-edit-teacher" name="teacher">
+          {% for t in teachers %}<option value="{{ t.pk }}"{% if t.pk == session.teacher_id %} selected{% endif %}>{{ t.full_name }}</option>{% endfor %}
+        </select>
+        <div class="form-text">{% trans 'Only teachers qualified for this subject and lesson type.' %}</div>
+      </div>
+    </div>
+    <p class="text-muted small mt-3 mb-0"><i class="bi bi-shield-check"></i> {% trans 'Every rule is checked again before anything is saved. A change that breaks a rule is refused.' %}</p>
+    <div class="tl-conflicts" data-tt-conflicts hidden role="alert"></div>
+  </div>
+  <div class="modal-footer justify-content-between">
+    <button type="button" class="btn btn-outline-danger" data-tt-delete="{{ delete_url }}" data-name="{{ session.subject.code }} · {{ kind_label }} ({% for g in groups %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %})"><i class="bi bi-trash"></i> {% trans 'Delete' %}</button>
+    <span class="d-flex gap-2">
+      <button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+      <button type="submit" class="btn btn-primary">{% trans 'Save change' %}</button>
+    </span>
+  </div>
+</form>

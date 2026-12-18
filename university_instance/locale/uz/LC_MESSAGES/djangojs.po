@@ -1,0 +1,380 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 12:12+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/app.js
+msgid "Network error. Check your connection and try again."
+msgstr "Tarmoq xatosi. Ulanishni tekshirib, qayta urinib koʻring."
+
+#: static/js/app.js
+msgid "Yes"
+msgstr "Ha"
+
+#: static/js/app.js
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#: static/js/app.js
+msgid "Credentials"
+msgstr "Kirish maʼlumotlari"
+
+#: static/js/app.js
+msgid "Copy it now. It will not be shown again."
+msgstr "Hozir nusxa oling. U boshqa koʻrsatilmaydi."
+
+#: static/js/app.js
+msgid "Password"
+msgstr "Parol"
+
+#: static/js/app.js
+msgid "I have copied it"
+msgstr "Nusxa olindi"
+
+#: static/js/app.js
+msgid "Could not load the data."
+msgstr "Maʼlumotlarni yuklab boʻlmadi."
+
+#: static/js/app.js
+msgid "You cannot open this form."
+msgstr "Bu shaklni ochishga huquqingiz yoʻq."
+
+#: static/js/app.js static/js/timetable.js
+msgid "Saved."
+msgstr "Saqlandi."
+
+#: static/js/app.js
+msgid "Could not save."
+msgstr "Saqlab boʻlmadi."
+
+#: static/js/app.js
+msgid "Delete this record?"
+msgstr "Bu yozuv oʻchirilsinmi?"
+
+#: static/js/app.js static/js/timetable.js
+msgid "Delete"
+msgstr "Oʻchirish"
+
+#: static/js/app.js
+msgid "Could not delete."
+msgstr "Oʻchirib boʻlmadi."
+
+#: static/js/app.js
+msgid "Done."
+msgstr "Bajarildi."
+
+#: static/js/app.js static/js/workloads.js
+msgid "The action failed."
+msgstr "Amal bajarilmadi."
+
+#: static/js/generator.js
+msgid "One timetable, balanced between students and teachers."
+msgstr "Bitta jadval, talabalar va oʻqituvchilar oʻrtasida muvozanatlangan."
+
+#: static/js/generator.js
+msgid "Two timetables: balanced, and one that keeps lessons compact for students."
+msgstr "Ikkita jadval: muvozanatli va talabalar uchun darslarni ixcham joylashtiradigan."
+
+#: static/js/generator.js
+msgid "Three timetables: balanced, compact for students, compact for teachers. The best valid one is recommended."
+msgstr "Uchta jadval: muvozanatli, talabalar uchun ixcham, oʻqituvchilar uchun ixcham. Eng yaxshi yaroqlisi tavsiya etiladi."
+
+#: static/js/generator.js
+msgid "%(n)s timetables with different emphases. The best valid one is recommended."
+msgstr "Turli urgʻuli %(n)s ta jadval. Eng yaxshi yaroqlisi tavsiya etiladi."
+
+#: static/js/generator.js
+msgid "About %(sec)s seconds for each."
+msgstr "Har biriga taxminan %(sec)s soniya."
+
+#: static/js/generator.js
+msgid "Select at least one group, or schedule all groups."
+msgstr "Kamida bitta guruhni tanlang yoki barcha guruhlar uchun jadval tuzing."
+
+#: static/js/generator.js
+msgid "The calculation time must be at least 5 seconds."
+msgstr "Hisoblash vaqti kamida 5 soniya boʻlishi kerak."
+
+#: static/js/generator.js
+msgid "The calculation time cannot exceed %(max)s seconds."
+msgstr "Hisoblash vaqti %(max)s soniyadan oshmasligi kerak."
+
+#: static/js/generator.js
+msgid "Checking the data…"
+msgstr "Maʼlumotlar tekshirilmoqda…"
+
+#: static/js/generator.js
+msgid "The pre-check failed."
+msgstr "Dastlabki tekshiruv bajarilmadi."
+
+#: static/js/generator.js
+msgid "Generate anyway?"
+msgstr "Baribir yaratilsinmi?"
+
+#: static/js/generator.js
+msgid "Generate anyway"
+msgstr "Baribir yaratish"
+
+#: static/js/generator.js
+msgid "The pre-check found %(n)s problem that will leave some lessons unplaced. You will get a report of exactly which ones."
+msgid_plural "The pre-check found %(n)s problems that will leave some lessons unplaced. You will get a report of exactly which ones."
+msgstr[0] "Dastlabki tekshiruv %(n)s ta muammo topdi, ular baʼzi darslarning joylashtirilmasligiga olib keladi. Aynan qaysilari ekani haqida hisobot olasiz."
+msgstr[1] "Dastlabki tekshiruv %(n)s ta muammo topdi, ular baʼzi darslarning joylashtirilmasligiga olib keladi. Aynan qaysilari ekani haqida hisobot olasiz."
+
+#: static/js/generator.js
+msgid "The generator could not be started."
+msgstr "Generatorni ishga tushirib boʻlmadi."
+
+#: static/js/generator.js
+msgid "Waiting for a worker"
+msgstr "Ishchi jarayon kutilmoqda"
+
+#: static/js/generator.js
+msgid "%(n)s solution found so far"
+msgid_plural "%(n)s solutions found so far"
+msgstr[0] "hozircha %(n)s ta yechim topildi"
+msgstr[1] "hozircha %(n)s ta yechim topildi"
+
+#: static/js/generator.js
+msgid "%(n)s line"
+msgid_plural "%(n)s lines"
+msgstr[0] "%(n)s ta qator"
+msgstr[1] "%(n)s ta qator"
+
+#: static/js/imports.js
+msgid "Choose an Excel (.xlsx) file to upload."
+msgstr "Yuklash uchun Excel (.xlsx) faylini tanlang."
+
+#: static/js/imports.js
+msgid "Upload an Excel .xlsx file. Save older .xls files as .xlsx first."
+msgstr "Excel .xlsx faylini yuklang. Eski .xls fayllarni avval .xlsx sifatida saqlang."
+
+#: static/js/imports.js
+msgid "This file is empty."
+msgstr "Bu fayl boʻsh."
+
+#: static/js/imports.js
+msgid "The file is larger than %(mb)s MB."
+msgstr "Fayl %(mb)s MB dan katta."
+
+#: static/js/imports.js
+msgid "%(size)s KB — ready to check."
+msgstr "%(size)s KB — tekshirishga tayyor."
+
+#: static/js/imports.js
+msgid "The file could not be checked."
+msgstr "Faylni tekshirib boʻlmadi."
+
+#: static/js/imports.js
+msgid "Could not load the rows."
+msgstr "Qatorlarni yuklab boʻlmadi."
+
+#: static/js/imports.js
+msgid "Import %(valid)s valid row and skip %(errors)s?"
+msgid_plural "Import %(valid)s valid rows and skip %(errors)s?"
+msgstr[0] "%(valid)s ta toʻgʻri qator import qilinib, %(errors)s tasi oʻtkazib yuborilsinmi?"
+msgstr[1] "%(valid)s ta toʻgʻri qator import qilinib, %(errors)s tasi oʻtkazib yuborilsinmi?"
+
+#: static/js/imports.js
+msgid "Import %(valid)s row?"
+msgid_plural "Import %(valid)s rows?"
+msgstr[0] "%(valid)s ta qator import qilinsinmi?"
+msgstr[1] "%(valid)s ta qator import qilinsinmi?"
+
+#: static/js/imports.js
+msgid "Rows with errors are not imported. Existing records with the same code are updated."
+msgstr "Xatoli qatorlar import qilinmaydi. Kodi bir xil mavjud yozuvlar yangilanadi."
+
+#: static/js/imports.js
+msgid "New records are created and existing ones with the same code are updated. The whole import is undone if anything fails."
+msgstr "Yangi yozuvlar yaratiladi, kodi bir xil mavjudlari yangilanadi. Biror narsa muvaffaqiyatsiz boʻlsa, butun import bekor qilinadi."
+
+#: static/js/imports.js
+msgid "Import"
+msgstr "Import"
+
+#: static/js/imports.js
+msgid "The import failed."
+msgstr "Import muvaffaqiyatsiz tugadi."
+
+#: static/js/timetable.js
+msgid "You do not have access to this timetable."
+msgstr "Bu jadvalga kirish huquqingiz yoʻq."
+
+#: static/js/timetable.js
+msgid "Could not load the timetable."
+msgstr "Jadvalni yuklab boʻlmadi."
+
+#: static/js/timetable.js
+msgid "Could not load the timetable. Check your connection and try again."
+msgstr "Jadvalni yuklab boʻlmadi. Ulanishni tekshirib, qayta urinib koʻring."
+
+#: static/js/timetable.js
+msgid "Type to search…"
+msgstr "Qidirish uchun yozing…"
+
+#: static/js/timetable.js
+msgid "Search the list"
+msgstr "Roʻyxatdan qidirish"
+
+#: static/js/timetable.js
+msgid "No matches"
+msgstr "Mos keladigani yoʻq"
+
+#: static/js/timetable.js static/js/versions.js
+msgid "Lessons"
+msgstr "Darslar"
+
+#: static/js/timetable.js
+msgid "Unexpected answer from the server."
+msgstr "Serverdan kutilmagan javob."
+
+#: static/js/timetable.js
+msgid "Rule"
+msgstr "Qoida"
+
+#: static/js/timetable.js
+msgid "This change breaks the timetable rules, so nothing was saved"
+msgstr "Bu oʻzgarish jadval qoidalarini buzadi, shuning uchun hech narsa saqlanmadi"
+
+#: static/js/timetable.js
+msgid "You cannot edit this lesson."
+msgstr "Bu darsni tahrirlash huquqingiz yoʻq."
+
+#: static/js/timetable.js
+msgid "That lesson no longer exists."
+msgstr "Bu dars endi mavjud emas."
+
+#: static/js/timetable.js
+msgid "Could not open the lesson."
+msgstr "Darsni ochib boʻlmadi."
+
+#: static/js/timetable.js
+msgid "Change refused: it would break a timetable rule."
+msgstr "Oʻzgarish rad etildi: u jadval qoidasini buzardi."
+
+#: static/js/timetable.js
+msgid "Could not save the change."
+msgstr "Oʻzgarishni saqlab boʻlmadi."
+
+#: static/js/timetable.js
+msgid "Delete this lesson?"
+msgstr "Bu dars oʻchirilsinmi?"
+
+#: static/js/timetable.js
+msgid "The lesson is removed from this version. You can place it again with Add lesson."
+msgstr "Dars bu versiyadan olib tashlanadi. Uni «Dars qoʻshish» orqali qayta joylashtirishingiz mumkin."
+
+#: static/js/timetable.js
+msgid "Lesson deleted."
+msgstr "Dars oʻchirildi."
+
+#: static/js/timetable.js
+msgid "Could not delete the lesson."
+msgstr "Darsni oʻchirib boʻlmadi."
+
+#: static/js/timetable.js
+msgid "Could not load the form."
+msgstr "Shaklni yuklab boʻlmadi."
+
+#: static/js/timetable.js
+msgid "Could not load the list of lessons to place."
+msgstr "Joylashtiriladigan darslar roʻyxatini yuklab boʻlmadi."
+
+#: static/js/timetable.js
+msgid "The lesson does not fit there: it would run past the end of the day."
+msgstr "Dars u yerga sigʻmaydi: kun oxiridan oʻtib ketardi."
+
+#: static/js/timetable.js
+msgid "Lesson moved."
+msgstr "Dars koʻchirildi."
+
+#: static/js/timetable.js
+msgid "Move refused: it would break a timetable rule."
+msgstr "Koʻchirish rad etildi: u jadval qoidasini buzardi."
+
+#: static/js/timetable.js
+msgid "This move breaks the rules"
+msgstr "Bu koʻchirish qoidalarni buzadi"
+
+#: static/js/timetable.js
+msgid "OK, leave it where it was"
+msgstr "Yaxshi, avvalgi joyida qolsin"
+
+#: static/js/timetable.js
+msgid "Could not move the lesson."
+msgstr "Darsni koʻchirib boʻlmadi."
+
+#: static/js/versions.js
+msgid "%(n)s lesson"
+msgid_plural "%(n)s lessons"
+msgstr[0] "%(n)s ta dars"
+msgstr[1] "%(n)s ta dars"
+
+#: static/js/versions.js
+msgid "Could not compare these versions."
+msgstr "Bu versiyalarni solishtirib boʻlmadi."
+
+#: static/js/versions.js
+msgid "Network error. Try again."
+msgstr "Tarmoq xatosi. Qayta urinib koʻring."
+
+#: static/js/workloads.js
+msgid "Some teachers were not locked"
+msgstr "Baʼzi oʻqituvchilar qulflanmadi"
+
+#: static/js/workloads.js
+msgid "Generate the requirements from the curriculum?"
+msgstr "Talablar oʻquv rejadan yaratilsinmi?"
+
+#: static/js/workloads.js
+msgid "Only the groups of the current selection are processed. Manual requirements and locked teachers are kept."
+msgstr "Faqat joriy tanlovdagi guruhlar ishlanadi. Qoʻlda kiritilgan talablar va qulflangan oʻqituvchilar saqlanadi."
+
+#: static/js/workloads.js
+msgid "Every group is processed. Manual requirements and locked teachers are kept."
+msgstr "Barcha guruhlar ishlanadi. Qoʻlda kiritilgan talablar va qulflangan oʻqituvchilar saqlanadi."
+
+#: static/js/workloads.js
+#| msgid "Generate anyway"
+msgid "Generate"
+msgstr "Yaratish"
+
+#: static/js/workloads.js
+msgid "Lock every proposed teacher?"
+msgstr "Barcha taklif etilgan oʻqituvchilar qulflansinmi?"
+
+#: static/js/workloads.js
+msgid "Unlock every locked teacher?"
+msgstr "Barcha qulflangan oʻqituvchilar ochilsinmi?"
+
+#: static/js/workloads.js
+msgid "This applies to the requirements of the current selection (kind, faculty, group)."
+msgstr "Bu joriy tanlov (tur, fakultet, guruh) talablariga qoʻllanadi."
+
+#: static/js/workloads.js
+msgid "This applies to every requirement you can see in this semester."
+msgstr "Bu shu semestrda siz koʻra oladigan barcha talablarga qoʻllanadi."
+
+#: static/js/workloads.js
+msgid "Lock"
+msgstr "Qulflash"
+
+#: static/js/workloads.js
+msgid "Unlock"
+msgstr "Ochish"

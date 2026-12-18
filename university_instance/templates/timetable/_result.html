@@ -1,0 +1,45 @@
+{% load i18n %}
+{# the part of the page that AJAX replaces #}
+<div data-tt-meta hidden data-qs="{{ qs }}" data-mode="{{ mode }}" data-entity="{{ entity|default_if_none:'' }}" data-version="{{ version.pk|default:'' }}"
+     data-state="{{ state }}" data-label="{{ txt.label }}" data-all-text="{{ txt.all }}" data-one-pdf="{{ txt.one_pdf }}" data-one-xlsx="{{ txt.one_xlsx }}" data-editable="{% if editable %}1{% else %}0{% endif %}" data-slots="{{ board.slot_count|default:0 }}"></div>
+<template data-tt-options>
+  {% if options %}<option value="">{{ txt.choose }}&hellip;</option>{% endif %}
+  {% for pk, label in options %}<option value="{{ pk }}"{% if pk == entity %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</template>
+
+{% if state == "no_version" %}
+  <div class="card-soft"><div class="empty-state">
+    <i class="bi bi-calendar-x"></i>
+    <h3>{% if is_planner %}{% blocktrans with semester=semester|default:"this semester" trimmed %}No timetable has been generated for {{ semester }} yet{% endblocktrans %}{% else %}{% trans 'No timetable has been published yet' %}{% endif %}</h3>
+    <p class="mb-3">{% if is_planner %}{% trans 'Run the generator to create the first version.' %}{% else %}{% trans 'You will get a notification as soon as the timetable is published.' %}{% endif %}</p>
+    {% if generator_url %}<a class="btn btn-primary" href="{{ generator_url }}"><i class="bi bi-cpu"></i> {% trans 'Open the generator' %}</a>{% endif %}
+  </div></div>
+{% else %}
+  {% include "timetable/_banner.html" %}
+
+  {% if state == "needs_entity" %}
+    <div class="card-soft"><div class="empty-state">
+      <i class="bi bi-hand-index-thumb"></i>
+      <h3>{{ txt.choose }}</h3>
+      <p class="mb-0">{{ txt.pick }}{% if not options %} {% trans 'There is nothing to choose from in this version.' %}{% endif %}</p>
+    </div></div>
+  {% elif state == "empty_version" %}
+    <div class="card-soft"><div class="empty-state">
+      <i class="bi bi-inboxes"></i><h3>{% trans 'This version has no lessons' %}</h3>
+      <p class="mb-0">{% if editable %}{% blocktrans trimmed %}Use <b>Add lesson</b> to place the first one.{% endblocktrans %}{% else %}{% trans 'Nothing was scheduled in it.' %}{% endif %}</p>
+    </div></div>
+  {% elif state == "no_match" %}
+    <div class="card-soft"><div class="empty-state">
+      <i class="bi bi-search"></i><h3>{% trans 'No lessons match' %}</h3>
+      <p class="mb-3">{% if is_self %}{% trans 'You have no lessons in this timetable.' %}{% else %}{{ txt.retry }}{% endif %}</p>
+      {% if q or kind or day != "" %}<button type="button" class="btn btn-soft" data-tt-reset><i class="bi bi-x-circle"></i> {% trans 'Clear filters' %}</button>{% endif %}
+    </div></div>
+  {% else %}
+    <div class="tl-summary">
+      <h2 class="tl-summary-title">{{ data.title }}</h2>
+      <span class="tl-meta"><i class="bi bi-journal-check"></i> {% blocktrans count counter=data.entries|length trimmed %}{{ counter }} session{% plural %}{{ counter }} sessions{% endblocktrans %}</span>
+    </div>
+    {% include "timetable/_grid.html" %}
+    {% include "timetable/_agenda.html" %}
+  {% endif %}
+{% endif %}

@@ -1,0 +1,7 @@
+{% load i18n %}
+{# one status pill; pass `status` #}
+{% if status == "PUBLISHED" %}<span class="badge-soft green"><i class="bi bi-broadcast"></i>{% trans 'Published' %}</span>
+{% elif status == "APPROVED" %}<span class="badge-soft cyan"><i class="bi bi-patch-check"></i>{% trans 'Approved' %}</span>
+{% elif status == "VALIDATED" %}<span class="badge-soft"><i class="bi bi-check2-circle"></i>{% trans 'Validated' %}</span>
+{% elif status == "ARCHIVED" %}<span class="badge-soft gray"><i class="bi bi-archive"></i>{% trans 'Archived' %}</span>
+{% else %}<span class="badge-soft amber"><i class="bi bi-pencil-square"></i>{% trans 'Draft' %}</span>{% endif %}

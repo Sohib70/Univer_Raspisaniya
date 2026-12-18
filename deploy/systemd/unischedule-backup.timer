@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly UniSchedule central backup (after the universities' own 02:00 backups)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

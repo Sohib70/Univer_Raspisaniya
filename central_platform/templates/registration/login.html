@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block anon %}
+<div class="container" style="max-width:420px;margin-top:12vh">
+  <h3 class="mb-3">{% trans 'UniSchedule Central' %}</h3>
+  <form method="post" class="card card-body">{% csrf_token %}
+    {% if form.errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}{{ e }}{% empty %}{% trans 'Please enter a correct username and password.' %}{% endfor %}</div>{% endif %}
+    <label class="form-label">{% trans 'Username' %}</label><input name="username" class="form-control mb-3" autofocus required>
+    <label class="form-label">{% trans 'Password' %}</label><input type="password" name="password" class="form-control mb-3" required>
+    <button class="btn btn-primary">{% trans 'Sign in' %}</button>
+  </form>
+</div>
+{% endblock %}
+{% block content %}<p>{% trans 'Already signed in.' %} <a href="{% url 'dashboard' %}">{% trans 'Dashboard' %}</a></p>{% endblock %}

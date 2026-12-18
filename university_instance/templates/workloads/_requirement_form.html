@@ -1,0 +1,20 @@
+{% load i18n %}
+<form method="post" action="" novalidate>
+  {% csrf_token %}
+  <div class="modal-header">
+    <h5 class="modal-title"><i class="bi bi-list-check me-2 text-muted"></i>{% if obj %}{% trans 'Edit requirement' %}{% else %}{% trans 'New requirement' %}{% endif %}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+  </div>
+  <div class="modal-body" style="max-height:68vh;overflow:auto">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+    {% for h in form.hidden_fields %}{{ h }}{% endfor %}
+    <div class="alert alert-light border small"><i class="bi bi-info-circle"></i> {% trans 'Use this for lessons the curriculum does not produce: an elective, a consultation, a joint lecture for several groups.' %}</div>
+    <div class="row g-3">
+      {% for field in form.visible_fields %}{% include "partials/_field.html" %}{% endfor %}
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-light" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> {% trans 'Save' %}</button>
+  </div>
+</form>

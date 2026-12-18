@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div><h2 class="mb-1">{{ uni.full_name }}</h2><span class="badge text-bg-{% if uni.status == 'active' %}success{% elif uni.status == 'failed' %}danger{% elif uni.status == 'suspended' %}warning{% else %}secondary{% endif %}">{{ uni.get_status_display }}</span> <span class="text-muted">{{ uni.code }}</span></div>
+  <div class="d-flex gap-2">
+    {% if uni.status == 'active' %}<form method="post" action="{% url 'toggle_status' uni.slug %}">{% csrf_token %}<input type="hidden" name="action" value="suspend"><button class="btn btn-outline-warning">{% trans 'Suspend' %}</button></form>{% endif %}
+    {% if uni.status == 'suspended' %}<form method="post" action="{% url 'toggle_status' uni.slug %}">{% csrf_token %}<input type="hidden" name="action" value="activate"><button class="btn btn-outline-success">{% trans 'Activate' %}</button></form>{% endif %}
+    {% if inst %}<form method="post" action="{% url 'check_health' uni.slug %}">{% csrf_token %}<button class="btn btn-outline-primary">{% trans 'Check health' %}</button></form>{% endif %}
+  </div>
+</div>
+<div class="row g-3">
+ <div class="col-lg-6"><div class="card"><div class="card-header">{% trans 'Details' %}</div><dl class="row p-3 mb-0">
+  <dt class="col-5">{% trans 'Type' %}</dt><dd class="col-7">{{ uni.get_university_type_display }}</dd>
+  <dt class="col-5">{% trans 'Location' %}</dt><dd class="col-7">{{ uni.region }}, {{ uni.city }}</dd>
+  <dt class="col-5">{% trans 'Contact' %}</dt><dd class="col-7">{{ uni.email }}<br>{{ uni.phone }}</dd>
+  <dt class="col-5">{% trans 'Administrator' %}</dt><dd class="col-7">{{ uni.admin_full_name }}<br>{{ uni.admin_email }}</dd>
+  <dt class="col-5">{% trans 'Interface language' %}</dt><dd class="col-7">{{ uni.get_language_display }}</dd>
+  <dt class="col-5">{% trans 'Plan' %}</dt><dd class="col-7">{{ sub.subscription.get_plan_display|default:"–" }}</dd></dl></div></div>
+ <div class="col-lg-6"><div class="card"><div class="card-header">{% trans 'Instance' %}</div>
+  {% if inst %}<dl class="row p-3 mb-0">
+  <dt class="col-5">{% trans 'Subdomain' %}</dt><dd class="col-7">{{ inst.subdomain }}</dd>
+  <dt class="col-5">{% trans 'Database' %}</dt><dd class="col-7">{{ inst.db_name }}</dd>
+  <dt class="col-5">{% trans 'Port / State' %}</dt><dd class="col-7">{{ inst.port }} / {{ inst.get_state_display }}</dd>
+  <dt class="col-5">{% trans 'Code version' %}</dt><dd class="col-7">{{ inst.code_version }} <a class="small ms-1" href="{% url 'version_page' uni.slug %}">{% trans 'Upgrade / history' %}</a></dd>
+  <dt class="col-5">{% trans 'Last check' %}</dt><dd class="col-7">{% if health %}{% if health.healthy %}<span class="text-success">{% trans 'healthy' %}</span>{% else %}<span class="text-danger">{% trans 'unhealthy' %}</span>{% endif %} {% blocktrans with checked_at=health.checked_at|timesince trimmed %}· {{ checked_at }} ago{% endblocktrans %}{% else %}{% trans 'never' %}{% endif %}</dd></dl>
+  {% else %}<div class="p-3 text-muted">{% trans 'Not allocated yet.' %}</div>{% endif %}</div></div>
+</div>
+<div class="card mt-3" id="support"><div class="card-header d-flex justify-content-between align-items-center"><span>{% trans 'Technical support' %}</span>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'support_page' uni.slug %}">{% trans 'Open support session' %}</a></div>
+  <div class="card-body py-2 small text-muted">{% trans "Possible only with a one-time code from the university's own administrator. Read-only and audited on both sides." %}</div></div>
+<div class="card mt-3" id="backups"><div class="card-header d-flex justify-content-between align-items-center"><span>{% trans 'Backups' %}</span>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'backup_list' uni.slug %}">{% trans 'Manage backups' %}</a></div>
+  <div class="card-body py-2">{% if last_backup %}{% blocktrans with created_at=last_backup.created_at|date:"d M Y H:i" created_at2=last_backup.created_at|timesince size_bytes=last_backup.size_bytes|filesizeformat get_kind_display=last_backup.get_kind_display|lower trimmed %}Last successful backup: {{ created_at }} ({{ created_at2 }} ago, {{ size_bytes }}, {{ get_kind_display }}).{% endblocktrans %}{% else %}<span class="text-warning">{% trans 'No successful backup yet.' %}</span>{% endif %}</div></div>
+<div class="card mt-3" id="subscription"><div class="card-header d-flex justify-content-between align-items-center"><span>{% trans 'Subscription' %}</span>
+  <span class="badge text-bg-{{ sub.tone }}">{{ sub.label }}</span></div>
+  <div class="card-body">
+    <p class="mb-3">{% if sub.subscription %}{% if not sub.subscription.ends_on %}{% blocktrans with plan=sub.subscription.get_plan_display trimmed %}{{ plan }} plan · no end date{% endblocktrans %}
+      {% elif sub.days_left >= 0 %}{% blocktrans with plan=sub.subscription.get_plan_display date=sub.subscription.ends_on|date:"d M Y" count counter=sub.days_left trimmed %}{{ plan }} plan · ends {{ date }} ({{ counter }} day left){% plural %}{{ plan }} plan · ends {{ date }} ({{ counter }} days left){% endblocktrans %}
+      {% else %}{% widthratio sub.days_left 1 -1 as days_ago %}{% blocktrans with plan=sub.subscription.get_plan_display date=sub.subscription.ends_on|date:"d M Y" count counter=days_ago|add:0 trimmed %}{{ plan }} plan · ended {{ date }} ({{ counter }} day ago){% plural %}{{ plan }} plan · ended {{ date }} ({{ counter }} days ago){% endblocktrans %}{% endif %}
+      {% else %}{% trans 'No current subscription.' %}{% endif %}
+      {% if uni.status == 'suspended' and uni.suspended_by == 'subscription' %}<br><span class="text-warning">{% trans 'Suspended automatically because the subscription expired. It is activated again once renewed.' %}</span>{% endif %}</p>
+    <div class="row g-3">
+      <form method="post" action="{% url 'subscription_extend' uni.slug %}" class="col-md-5 d-flex gap-2 align-items-end">{% csrf_token %}
+        <div class="flex-grow-1"><label class="form-label small mb-1" for="ext-days">{% trans 'Renew by (days)' %}</label><input id="ext-days" class="form-control" type="number" name="days" min="1" max="3660" value="365" required></div>
+        <button class="btn btn-success">{% trans 'Renew' %}</button></form>
+      <form method="post" action="{% url 'subscription_change' uni.slug %}" class="col-md-7 d-flex gap-2 align-items-end flex-wrap">{% csrf_token %}
+        <div><label class="form-label small mb-1" for="sub-plan">{% trans 'Plan' %}</label><select id="sub-plan" class="form-select" name="plan">{% for v, l in plans %}<option value="{{ v }}" {% if sub.subscription.plan == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <div><label class="form-label small mb-1" for="sub-end">{% trans 'Ends on' %}</label><input id="sub-end" class="form-control" type="date" name="ends_on" value="{{ sub.subscription.ends_on|date:'Y-m-d' }}"></div>
+        <button class="btn btn-outline-primary">{% trans 'Set plan' %}</button></form>
+    </div></div></div>
+{% if job %}<div class="card mt-3"><div class="card-header d-flex justify-content-between"><span>{% blocktrans with attempts=job.attempts status=job.get_status_display trimmed %}Provisioning (attempt {{ attempts }}) · {{ status }}{% endblocktrans %}</span>
+  {% if job.status == 'failed' %}<form method="post" action="{% url 'provisioning_retry' job.pk %}">{% csrf_token %}<button class="btn btn-sm btn-warning">{% trans 'Retry from failed step' %}</button></form>{% endif %}</div>
+  <div class="card-body"><div class="d-flex flex-wrap gap-2 mb-3">
+  {% for s in steps %}<span class="badge text-bg-{% if s in job.completed_steps %}success{% elif s == job.current_step and job.status == 'failed' %}danger{% elif s == job.current_step %}primary{% else %}light border text-muted{% endif %}">{{ s }}</span>{% endfor %}</div>
+  {% if job.last_error %}<pre class="text-danger small">{{ job.last_error }}</pre>{% endif %}
+  {% trans '(waiting for worker)' as waiting %}<pre class="small bg-body-secondary p-2 rounded mb-0">{{ job.log|default:waiting }}</pre></div></div>{% endif %}
+{% endblock %}

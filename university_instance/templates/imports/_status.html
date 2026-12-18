@@ -1,0 +1,5 @@
+{% load i18n %}
+{# status pill of an import job: pass `job` #}
+{% if job.status == "imported" %}<span class="badge-soft green"><i class="bi bi-check-circle"></i>{% trans 'Imported' %}</span>
+{% elif job.status == "failed" %}<span class="badge-soft red"><i class="bi bi-x-octagon"></i>{% trans 'Failed' %}</span>
+{% else %}<span class="badge-soft cyan"><i class="bi bi-hourglass-split"></i>{% trans 'Waiting for confirmation' %}</span>{% endif %}

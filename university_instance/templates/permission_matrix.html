@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load ui i18n %}
+{% block title %}{% trans 'Permissions' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Role permissions' %}</h1><div class="sub">{% trans 'Tick what each role may do. A Dean is further limited to their own faculty, a Department Head to their department, teachers and students to their own data.' %}</div></div>
+  <button class="btn btn-primary" id="saveMatrix"><i class="bi bi-check2-circle"></i> {% trans 'Save' %}</button></div>
+<div class="card-soft"><div class="table-responsive">
+  <table class="table table-modern align-middle" id="matrix">
+    <thead><tr><th style="min-width:260px">{% trans 'Permission' %}</th>{% for value, label in roles %}<th class="text-center">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for section, items in groups %}
+      <tr><td colspan="{{ roles|length|add:1 }}" class="fw-bold small text-uppercase text-muted bg-body-tertiary">{{ section }}</td></tr>
+      {% for code, label in items %}
+        <tr><td>{{ label }}<div class="small text-muted font-monospace">{{ code }}</div></td>
+          {% for value, rlabel in roles %}
+            <td class="text-center"><input type="checkbox" class="form-check-input" data-role="{{ value }}" data-code="{{ code }}"
+              {% if code in current|get_item:value %}checked{% endif %}
+              aria-label="{{ rlabel }}: {{ label }}"></td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}
+{% block scripts %}
+{{ protected|json_script:"protected-data" }}
+{% trans 'Could not save.' as msg_failed %}
+<script>
+(() => {
+  const { $, $$, http, toast, busy } = window.UniSchedule;
+  const protectedPairs = JSON.parse(document.getElementById('protected-data').textContent);          // "role:code" that can never be removed
+  protectedPairs.forEach((p) => { const [role, code] = p.split(':'); const el = $(`input[data-role="${role}"][data-code="${code}"]`); if (el) { el.checked = true; el.disabled = true; } });
+  $('#saveMatrix').addEventListener('click', async (e) => {
+    const matrix = {};
+    $$('#matrix input[data-role]').forEach((c) => { (matrix[c.dataset.role] = matrix[c.dataset.role] || []); if (c.checked) matrix[c.dataset.role].push(c.dataset.code); });
+    busy(e.currentTarget, true);
+    try { const r = await http(location.pathname, { method: 'POST', json: { matrix } });
+      if (r.ok && r.data.ok) toast('success', r.data.message); else toast('error', (r.data && r.data.message) || '{{ msg_failed|escapejs }}');
+    } finally { busy(e.currentTarget, false); }
+  });
+})();
+</script>
+{% endblock %}

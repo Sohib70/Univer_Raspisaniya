@@ -1,0 +1,19 @@
+{% load i18n %}
+{# result of the pre-check: pass `r` (services.preflight) #}
+<div class="gen-pre" data-errors="{{ r.errors }}" data-warnings="{{ r.warnings }}">
+  <div class="gen-pre-stats">
+    <span>{% blocktrans count counter=r.sessions trimmed %}<b>{{ counter }}</b> lesson to place{% plural %}<b>{{ counter }}</b> lessons to place{% endblocktrans %}</span><span>{% blocktrans count counter=r.requirements trimmed %}<b>{{ counter }}</b> requirement{% plural %}<b>{{ counter }}</b> requirements{% endblocktrans %}</span><span>{% blocktrans count counter=r.groups trimmed %}<b>{{ counter }}</b> group{% plural %}<b>{{ counter }}</b> groups{% endblocktrans %}</span>
+    <span>{% blocktrans count counter=r.teachers trimmed %}<b>{{ counter }}</b> teacher{% plural %}<b>{{ counter }}</b> teachers{% endblocktrans %}</span><span>{% blocktrans count counter=r.rooms trimmed %}<b>{{ counter }}</b> room{% plural %}<b>{{ counter }}</b> rooms{% endblocktrans %}</span>
+    {% if r.fixed %}<span>{% blocktrans count counter=r.fixed trimmed %}<b>{{ counter }}</b> lesson kept from the published version{% plural %}<b>{{ counter }}</b> lessons kept from the published version{% endblocktrans %}</span>{% endif %}
+  </div>
+  {% if not r.findings %}
+    <div class="gen-pre-ok"><i class="bi bi-shield-check"></i><div><b>{% trans 'No obvious problem found.' %}</b>
+      <p class="mb-0">{% trans 'Every lesson has at least one teacher, a fitting room and a possible start time, and nobody is overloaded. The solver can still fail to find a timetable if the combination is too tight.' %}</p></div></div>
+  {% else %}
+    {% if r.errors %}<div class="gen-pre-head error"><i class="bi bi-x-octagon-fill"></i> {% blocktrans count counter=r.errors trimmed %}{{ counter }} problem that would stop some lessons from being placed{% plural %}{{ counter }} problems that would stop some lessons from being placed{% endblocktrans %}</div>
+      <ul class="gen-findings">{% for f in r.findings %}{% if f.severity == "error" %}<li><span class="gen-code">{{ f.code }}</span>{{ f.message }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+    {% if r.warnings %}<div class="gen-pre-head warning"><i class="bi bi-exclamation-triangle-fill"></i> {% blocktrans count counter=r.warnings trimmed %}{{ counter }} tight spot{% plural %}{{ counter }} tight spots{% endblocktrans %}</div>
+      <ul class="gen-findings">{% for f in r.findings %}{% if f.severity == "warning" %}<li><span class="gen-code">{{ f.code }}</span>{{ f.message }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+  {% endif %}
+  {% if r.notes %}<div class="gen-notes">{% for n in r.notes %}<div><i class="bi bi-info-circle"></i> {{ n }}</div>{% endfor %}</div>{% endif %}
+</div>

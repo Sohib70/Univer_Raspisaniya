@@ -1,0 +1,5 @@
+/* Language switcher (templates/partials/_language.html) */
+.lang-switch { display: inline-block; }
+.lang-btn { width: auto !important; padding: 0 .6rem !important; gap: .35rem; display: inline-flex; align-items: center; }
+.lang-btn .lang-code { font-size: .75rem; font-weight: 700; letter-spacing: .03em; }
+.auth-lang { position: fixed; top: 1rem; right: 1rem; z-index: 10; }

@@ -1,0 +1,386 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 12:12+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: static/js/app.js
+msgid "Network error. Check your connection and try again."
+msgstr "Ошибка сети. Проверьте подключение и повторите попытку."
+
+#: static/js/app.js
+msgid "Yes"
+msgstr "Да"
+
+#: static/js/app.js
+msgid "Cancel"
+msgstr "Отмена"
+
+#: static/js/app.js
+msgid "Credentials"
+msgstr "Учётные данные"
+
+#: static/js/app.js
+msgid "Copy it now. It will not be shown again."
+msgstr "Скопируйте его сейчас. Повторно он показан не будет."
+
+#: static/js/app.js
+msgid "Password"
+msgstr "Пароль"
+
+#: static/js/app.js
+msgid "I have copied it"
+msgstr "Скопировано"
+
+#: static/js/app.js
+msgid "Could not load the data."
+msgstr "Не удалось загрузить данные."
+
+#: static/js/app.js
+msgid "You cannot open this form."
+msgstr "Вы не можете открыть эту форму."
+
+#: static/js/app.js static/js/timetable.js
+msgid "Saved."
+msgstr "Сохранено."
+
+#: static/js/app.js
+msgid "Could not save."
+msgstr "Не удалось сохранить."
+
+#: static/js/app.js
+msgid "Delete this record?"
+msgstr "Удалить эту запись?"
+
+#: static/js/app.js static/js/timetable.js
+msgid "Delete"
+msgstr "Удалить"
+
+#: static/js/app.js
+msgid "Could not delete."
+msgstr "Не удалось удалить."
+
+#: static/js/app.js
+msgid "Done."
+msgstr "Готово."
+
+#: static/js/app.js static/js/workloads.js
+msgid "The action failed."
+msgstr "Не удалось выполнить действие."
+
+#: static/js/generator.js
+msgid "One timetable, balanced between students and teachers."
+msgstr "Одно расписание, сбалансированное между студентами и преподавателями."
+
+#: static/js/generator.js
+msgid "Two timetables: balanced, and one that keeps lessons compact for students."
+msgstr "Два расписания: сбалансированное и то, что делает занятия компактными для студентов."
+
+#: static/js/generator.js
+msgid "Three timetables: balanced, compact for students, compact for teachers. The best valid one is recommended."
+msgstr "Три расписания: сбалансированное, компактное для студентов, компактное для преподавателей. Рекомендуется лучшее из допустимых."
+
+#: static/js/generator.js
+msgid "%(n)s timetables with different emphases. The best valid one is recommended."
+msgstr "%(n)s расписаний с разными акцентами. Рекомендуется лучшее из допустимых."
+
+#: static/js/generator.js
+msgid "About %(sec)s seconds for each."
+msgstr "Примерно %(sec)s сек. на каждое."
+
+#: static/js/generator.js
+msgid "Select at least one group, or schedule all groups."
+msgstr "Выберите хотя бы одну группу или составьте расписание для всех групп."
+
+#: static/js/generator.js
+msgid "The calculation time must be at least 5 seconds."
+msgstr "Время расчёта должно быть не менее 5 секунд."
+
+#: static/js/generator.js
+msgid "The calculation time cannot exceed %(max)s seconds."
+msgstr "Время расчёта не может превышать %(max)s сек."
+
+#: static/js/generator.js
+msgid "Checking the data…"
+msgstr "Проверка данных…"
+
+#: static/js/generator.js
+msgid "The pre-check failed."
+msgstr "Предпроверка не удалась."
+
+#: static/js/generator.js
+msgid "Generate anyway?"
+msgstr "Всё равно составить?"
+
+#: static/js/generator.js
+msgid "Generate anyway"
+msgstr "Всё равно составить"
+
+#: static/js/generator.js
+msgid "The pre-check found %(n)s problem that will leave some lessons unplaced. You will get a report of exactly which ones."
+msgid_plural "The pre-check found %(n)s problems that will leave some lessons unplaced. You will get a report of exactly which ones."
+msgstr[0] "Предпроверка нашла %(n)s проблему, из-за которой часть занятий не будет размещена. Вы получите отчёт, каких именно."
+msgstr[1] "Предпроверка нашла %(n)s проблемы, из-за которых часть занятий не будет размещена. Вы получите отчёт, каких именно."
+msgstr[2] "Предпроверка нашла %(n)s проблем, из-за которых часть занятий не будет размещена. Вы получите отчёт, каких именно."
+
+#: static/js/generator.js
+msgid "The generator could not be started."
+msgstr "Не удалось запустить генератор."
+
+#: static/js/generator.js
+msgid "Waiting for a worker"
+msgstr "Ожидание обработчика"
+
+#: static/js/generator.js
+msgid "%(n)s solution found so far"
+msgid_plural "%(n)s solutions found so far"
+msgstr[0] "пока найдено: %(n)s решение"
+msgstr[1] "пока найдено: %(n)s решения"
+msgstr[2] "пока найдено: %(n)s решений"
+
+#: static/js/generator.js
+msgid "%(n)s line"
+msgid_plural "%(n)s lines"
+msgstr[0] "%(n)s строка"
+msgstr[1] "%(n)s строки"
+msgstr[2] "%(n)s строк"
+
+#: static/js/imports.js
+msgid "Choose an Excel (.xlsx) file to upload."
+msgstr "Выберите файл Excel (.xlsx) для загрузки."
+
+#: static/js/imports.js
+msgid "Upload an Excel .xlsx file. Save older .xls files as .xlsx first."
+msgstr "Загрузите файл Excel .xlsx. Старые файлы .xls сначала сохраните как .xlsx."
+
+#: static/js/imports.js
+msgid "This file is empty."
+msgstr "Этот файл пуст."
+
+#: static/js/imports.js
+msgid "The file is larger than %(mb)s MB."
+msgstr "Файл больше %(mb)s МБ."
+
+#: static/js/imports.js
+msgid "%(size)s KB — ready to check."
+msgstr "%(size)s КБ — готов к проверке."
+
+#: static/js/imports.js
+msgid "The file could not be checked."
+msgstr "Не удалось проверить файл."
+
+#: static/js/imports.js
+msgid "Could not load the rows."
+msgstr "Не удалось загрузить строки."
+
+#: static/js/imports.js
+msgid "Import %(valid)s valid row and skip %(errors)s?"
+msgid_plural "Import %(valid)s valid rows and skip %(errors)s?"
+msgstr[0] "Импортировать %(valid)s корректную строку и пропустить %(errors)s?"
+msgstr[1] "Импортировать %(valid)s корректные строки и пропустить %(errors)s?"
+msgstr[2] "Импортировать %(valid)s корректных строк и пропустить %(errors)s?"
+
+#: static/js/imports.js
+msgid "Import %(valid)s row?"
+msgid_plural "Import %(valid)s rows?"
+msgstr[0] "Импортировать %(valid)s строку?"
+msgstr[1] "Импортировать %(valid)s строки?"
+msgstr[2] "Импортировать %(valid)s строк?"
+
+#: static/js/imports.js
+msgid "Rows with errors are not imported. Existing records with the same code are updated."
+msgstr "Строки с ошибками не импортируются. Существующие записи с тем же кодом обновляются."
+
+#: static/js/imports.js
+msgid "New records are created and existing ones with the same code are updated. The whole import is undone if anything fails."
+msgstr "Новые записи создаются, существующие с тем же кодом обновляются. Если что-то не удастся, весь импорт откатывается."
+
+#: static/js/imports.js
+msgid "Import"
+msgstr "Импортировать"
+
+#: static/js/imports.js
+msgid "The import failed."
+msgstr "Импорт не удался."
+
+#: static/js/timetable.js
+msgid "You do not have access to this timetable."
+msgstr "У вас нет доступа к этому расписанию."
+
+#: static/js/timetable.js
+msgid "Could not load the timetable."
+msgstr "Не удалось загрузить расписание."
+
+#: static/js/timetable.js
+msgid "Could not load the timetable. Check your connection and try again."
+msgstr "Не удалось загрузить расписание. Проверьте подключение и повторите попытку."
+
+#: static/js/timetable.js
+msgid "Type to search…"
+msgstr "Введите для поиска…"
+
+#: static/js/timetable.js
+msgid "Search the list"
+msgstr "Поиск по списку"
+
+#: static/js/timetable.js
+msgid "No matches"
+msgstr "Совпадений нет"
+
+#: static/js/timetable.js static/js/versions.js
+msgid "Lessons"
+msgstr "Занятия"
+
+#: static/js/timetable.js
+msgid "Unexpected answer from the server."
+msgstr "Неожиданный ответ сервера."
+
+#: static/js/timetable.js
+msgid "Rule"
+msgstr "Правило"
+
+#: static/js/timetable.js
+msgid "This change breaks the timetable rules, so nothing was saved"
+msgstr "Это изменение нарушает правила расписания, поэтому ничего не сохранено"
+
+#: static/js/timetable.js
+msgid "You cannot edit this lesson."
+msgstr "Вы не можете изменять это занятие."
+
+#: static/js/timetable.js
+msgid "That lesson no longer exists."
+msgstr "Этого занятия больше нет."
+
+#: static/js/timetable.js
+msgid "Could not open the lesson."
+msgstr "Не удалось открыть занятие."
+
+#: static/js/timetable.js
+msgid "Change refused: it would break a timetable rule."
+msgstr "Изменение отклонено: оно нарушило бы правило расписания."
+
+#: static/js/timetable.js
+msgid "Could not save the change."
+msgstr "Не удалось сохранить изменение."
+
+#: static/js/timetable.js
+msgid "Delete this lesson?"
+msgstr "Удалить это занятие?"
+
+#: static/js/timetable.js
+msgid "The lesson is removed from this version. You can place it again with Add lesson."
+msgstr "Занятие будет удалено из этой версии. Вы можете снова поставить его через «Добавить занятие»."
+
+#: static/js/timetable.js
+msgid "Lesson deleted."
+msgstr "Занятие удалено."
+
+#: static/js/timetable.js
+msgid "Could not delete the lesson."
+msgstr "Не удалось удалить занятие."
+
+#: static/js/timetable.js
+msgid "Could not load the form."
+msgstr "Не удалось загрузить форму."
+
+#: static/js/timetable.js
+msgid "Could not load the list of lessons to place."
+msgstr "Не удалось загрузить список занятий для размещения."
+
+#: static/js/timetable.js
+msgid "The lesson does not fit there: it would run past the end of the day."
+msgstr "Занятие туда не помещается: оно вышло бы за конец дня."
+
+#: static/js/timetable.js
+msgid "Lesson moved."
+msgstr "Занятие перенесено."
+
+#: static/js/timetable.js
+msgid "Move refused: it would break a timetable rule."
+msgstr "Перенос отклонён: он нарушил бы правило расписания."
+
+#: static/js/timetable.js
+msgid "This move breaks the rules"
+msgstr "Этот перенос нарушает правила"
+
+#: static/js/timetable.js
+msgid "OK, leave it where it was"
+msgstr "Хорошо, оставить на прежнем месте"
+
+#: static/js/timetable.js
+msgid "Could not move the lesson."
+msgstr "Не удалось перенести занятие."
+
+#: static/js/versions.js
+msgid "%(n)s lesson"
+msgid_plural "%(n)s lessons"
+msgstr[0] "%(n)s занятие"
+msgstr[1] "%(n)s занятия"
+msgstr[2] "%(n)s занятий"
+
+#: static/js/versions.js
+msgid "Could not compare these versions."
+msgstr "Не удалось сравнить эти версии."
+
+#: static/js/versions.js
+msgid "Network error. Try again."
+msgstr "Ошибка сети. Повторите попытку."
+
+#: static/js/workloads.js
+msgid "Some teachers were not locked"
+msgstr "Некоторые преподаватели не были закреплены"
+
+#: static/js/workloads.js
+msgid "Generate the requirements from the curriculum?"
+msgstr "Сформировать требования из учебного плана?"
+
+#: static/js/workloads.js
+msgid "Only the groups of the current selection are processed. Manual requirements and locked teachers are kept."
+msgstr "Обрабатываются только группы текущей выборки. Требования, добавленные вручную, и закреплённые преподаватели сохраняются."
+
+#: static/js/workloads.js
+msgid "Every group is processed. Manual requirements and locked teachers are kept."
+msgstr "Обрабатываются все группы. Требования, добавленные вручную, и закреплённые преподаватели сохраняются."
+
+#: static/js/workloads.js
+#| msgid "Generate anyway"
+msgid "Generate"
+msgstr "Сформировать"
+
+#: static/js/workloads.js
+msgid "Lock every proposed teacher?"
+msgstr "Закрепить всех предложенных преподавателей?"
+
+#: static/js/workloads.js
+msgid "Unlock every locked teacher?"
+msgstr "Открепить всех закреплённых преподавателей?"
+
+#: static/js/workloads.js
+msgid "This applies to the requirements of the current selection (kind, faculty, group)."
+msgstr "Применяется к требованиям текущей выборки (тип, факультет, группа)."
+
+#: static/js/workloads.js
+msgid "This applies to every requirement you can see in this semester."
+msgstr "Применяется ко всем требованиям этого семестра, которые вам доступны."
+
+#: static/js/workloads.js
+msgid "Lock"
+msgstr "Закрепить"
+
+#: static/js/workloads.js
+msgid "Unlock"
+msgstr "Открепить"

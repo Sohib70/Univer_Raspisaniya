@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static ui i18n %}
+{% block title %}{% trans 'Timetable versions' %}{% endblock %}
+{% block head %}<link href="{% static 'css/timetable.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="tl tl-versions">
+  <div class="page-head">
+    <div><h1>{% trans 'Timetable versions' %}</h1>
+      <div class="sub">{% trans 'Every generated or edited timetable is kept as its own version. Publishing a new one archives the old one; nothing is ever deleted.' %}</div></div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if semesters|length > 1 %}
+        <form method="get" class="d-flex gap-2"><label class="visually-hidden" for="v-sem">{% trans 'Semester' %}</label>
+          <select class="form-select" id="v-sem" name="semester" onchange="this.form.submit()">
+            {% for s in semesters %}<option value="{{ s.pk }}"{% if s.pk == semester.pk %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select><noscript><button class="btn btn-primary">{% trans 'Show' %}</button></noscript></form>
+      {% endif %}
+      {% if generator_url %}<a class="btn btn-primary" href="{{ generator_url }}"><i class="bi bi-cpu"></i> {% trans 'Generate a new timetable' %}</a>{% endif %}
+    </div>
+  </div>
+
+  {% if not semester %}
+    <div class="card-soft"><div class="empty-state"><i class="bi bi-calendar-x"></i><h3>{% trans 'No semester yet' %}</h3><p class="mb-0">{% trans 'Create an academic year and a semester first.' %}</p></div></div>
+  {% elif not rows %}
+    <div class="card-soft"><div class="empty-state"><i class="bi bi-layers"></i>
+      <h3>{% if is_planner %}{% blocktrans trimmed %}No versions for {{ semester }} yet{% endblocktrans %}{% else %}{% trans 'No timetable has been published yet' %}{% endif %}</h3>
+      <p class="mb-3">{% if is_planner %}{% trans 'Run the generator to create the first one.' %}{% else %}{% trans 'You will be notified when it is published.' %}{% endif %}</p>
+      {% if generator_url %}<a class="btn btn-primary" href="{{ generator_url }}"><i class="bi bi-cpu"></i> {% trans 'Open the generator' %}</a>{% endif %}</div></div>
+  {% else %}
+    {% if published %}<div class="tl-note"><i class="bi bi-broadcast"></i> {% blocktrans with title=published.title trimmed %}<b>{{ title }}</b> is the published timetable of {{ semester }}. When another version is published it is archived, not deleted.{% endblocktrans %}</div>{% endif %}
+    <div class="card-soft">
+      <div class="table-responsive">
+        <table class="table table-modern tl-vtable">
+          <thead><tr><th>{% trans 'Version' %}</th><th>{% trans 'Status' %}</th><th>{% trans 'Quality' %}</th><th>{% trans 'Checks' %}</th><th>{% trans 'Scope' %}</th><th>{% trans 'History' %}</th><th class="text-end">{% trans 'Actions' %}</th></tr></thead>
+          <tbody>
+          {% for r in rows %}
+            <tr data-version="{{ r.v.pk }}">
+              <td data-label="{% trans 'Version' %}">
+                <div class="fw-semibold">{% if r.detail_url %}<a href="{{ r.detail_url }}">{{ r.v.title }}</a>{% else %}{{ r.v.title }}{% endif %}
+                  {% if r.v.is_recommended %}<span class="badge-soft cyan ms-1" title="{% trans 'Best valid variant of its generator run' %}"><i class="bi bi-star-fill"></i>{% trans 'Recommended' %}</span>{% endif %}</div>
+                <div class="text-muted small">{% blocktrans count counter=r.v.n_sessions trimmed %}{{ counter }} session{% plural %}{{ counter }} sessions{% endblocktrans %}{% if r.v.variant %} {% blocktrans with variant=r.v.variant trimmed %}&middot; variant {{ variant }}{% endblocktrans %}{% endif %}{% if r.v.based_on_id %} {% blocktrans with number=r.v.based_on.number trimmed %}&middot; copy of v{{ number }}{% endblocktrans %}{% endif %}</div>
+              </td>
+              <td data-label="{% trans 'Status' %}">{% include "timetable/_status_badge.html" with status=r.v.status %}</td>
+              <td data-label="{% trans 'Quality' %}">
+                {% if r.v.solver_status %}<div class="small"><span class="text-muted">{% trans 'Solver' %}</span> {{ r.v.solver_status }}</div>{% endif %}
+                <div class="small"><span class="text-muted">{% trans 'Score' %}</span> {% if r.v.objective_score is not None %}{{ r.v.objective_score|floatformat:0 }}{% else %}{% trans '&ndash;' %}{% endif %}</div>
+              </td>
+              <td data-label="{% trans 'Checks' %}">
+                {% if r.errors %}<span class="badge-soft red"><i class="bi bi-x-octagon"></i>{% blocktrans count counter=r.errors trimmed %}{{ counter }} error{% plural %}{{ counter }} errors{% endblocktrans %}</span>{% else %}<span class="badge-soft green"><i class="bi bi-shield-check"></i>{% trans 'Valid' %}</span>{% endif %}
+                {% if r.warnings %}<span class="badge-soft amber mt-1"><i class="bi bi-exclamation-triangle"></i>{{ r.warnings }}</span>{% endif %}
+              </td>
+              <td data-label="{% trans 'Scope' %}">{{ r.scope }}</td>
+              <td data-label="{% trans 'History' %}" class="small">
+                <div><span class="text-muted">{% trans 'Created' %}</span> {{ r.v.created_at|date:"j M Y, H:i" }}{% if r.v.created_by %} {% blocktrans with display_name=r.v.created_by.display_name trimmed %}&middot; {{ display_name }}{% endblocktrans %}{% endif %}</div>
+                {% if r.v.approved_by %}<div><span class="text-muted">{% trans 'Approved by' %}</span> {{ r.v.approved_by.display_name }}</div>{% endif %}
+                {% if r.v.published_at %}<div><span class="text-muted">{% trans 'Published' %}</span> {{ r.v.published_at|date:"j M Y, H:i" }}</div>{% endif %}
+              </td>
+              <td data-label="{% trans 'Actions' %}" class="text-end">
+                <div class="tl-row-actions">
+                  <a class="btn btn-sm btn-soft" href="{{ r.timetable_url }}"><i class="bi bi-calendar-week"></i> {% trans 'Timetable' %}</a>
+                  {% include "timetable/_actions.html" with actions=r.actions compact=True %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

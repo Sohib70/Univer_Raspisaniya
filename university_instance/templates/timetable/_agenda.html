@@ -1,0 +1,23 @@
+{% load ui i18n %}
+{# phone layout: one list per weekday instead of the grid #}
+<div class="tl-agenda" data-agenda>
+  {% for col in board.columns %}
+    <section class="tl-ag-day">
+      <h3>{{ col.name }}<span>{% blocktrans count counter=col.count trimmed %}{{ counter }} lesson{% plural %}{{ counter }} lessons{% endblocktrans %}</span></h3>
+      {% for c in col.agenda %}
+        <div class="tl-ag-item{% if c.conflict %} is-conflict{% endif %}{% if c.focus %} is-focus{% endif %}" style="--h:{{ c.subject_id|hue }}" data-session="{{ c.id }}">
+          <div class="tl-ag-time"><b>{{ c.start }}{% if c.span > 1 %}{% blocktrans with end=c.end trimmed %}&ndash;{{ end }}{% endblocktrans %}{% endif %}</b><span>{{ c.time }}</span></div>
+          <div class="tl-ag-body">
+            <div class="d-flex align-items-start gap-2"><b class="tl-title flex-grow-1">{{ c.subject_name }}</b><span class="tl-kind">{{ c.kind_label }}</span></div>
+            {% if mode != "teacher" %}<span class="tl-line"><i class="bi bi-person"></i>{{ c.teacher_name }}</span>{% endif %}
+            {% if mode != "room" %}<span class="tl-line"><i class="bi bi-geo-alt"></i>{% blocktrans with room_label=c.room_label building=c.building campus=c.campus trimmed %}{{ room_label }} &middot; {{ building }}, {{ campus }}{% endblocktrans %}</span>{% endif %}
+            {% if mode != "group" %}<span class="tl-line"><i class="bi bi-people"></i>{{ c.group_names|join:", " }}</span>{% endif %}
+            {% if editable %}<button type="button" class="btn btn-sm btn-soft mt-2" data-edit-session="{{ c.id }}"><i class="bi bi-pencil"></i> {% trans 'Edit' %}</button>{% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <p class="tl-ag-empty">{% trans 'No lessons' %}</p>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>

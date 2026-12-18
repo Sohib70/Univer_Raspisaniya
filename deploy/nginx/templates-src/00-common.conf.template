@@ -1,0 +1,10 @@
+# http{} level settings shared by every vhost - including the ones the central platform writes into /etc/nginx/sites/.
+# The zone names uni_general / uni_login are referenced by those vhosts (NGINX_RATE_LIMIT=1 in docker-compose.yml).
+limit_req_zone $binary_remote_addr zone=uni_general:10m rate=${RATE_GENERAL}r/s;
+limit_req_zone $binary_remote_addr zone=uni_login:10m rate=${RATE_LOGIN}r/m;
+limit_req_status 429;
+limit_conn_zone $binary_remote_addr zone=uni_conn:10m;
+server_tokens off;
+# the real peer address only - a forwarded-for header sent by a client is never believed
+log_format unischedule '$remote_addr [$time_local] $host "$request" $status $body_bytes_sent $request_time';
+access_log /var/log/nginx/access.log unischedule;

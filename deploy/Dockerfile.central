@@ -1,0 +1,53 @@
+# UniSchedule - central platform image  (build context = repository root)
+#
+#   docker build -f deploy/Dockerfile.central -t unischedule/central:latest .
+#
+# The same image runs three compose services (web, worker, beat); deploy/entrypoints/central-entrypoint.sh picks the role.
+# It contains what the central code shells out to:
+#   * the docker CLI        - apps/instance_manager/docker_runner.py starts/stops the university containers
+#   * PostgreSQL client     - apps/backups/services.py runs pg_dump / pg_restore (client major >= server major: Debian
+#                             trixie ships 17, the compose file runs server 16)
+#   * (optional) certbot    - only for TLS_MODE=certbot, build with --build-arg WITH_CERTBOT=1
+FROM docker:27-cli AS dockercli
+
+FROM python:3.13-slim-trixie
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HOME=/tmp \
+    DJANGO_SETTINGS_MODULE=config.settings_prod
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends postgresql-client ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
+
+ARG WITH_CERTBOT=0
+RUN if [ "$WITH_CERTBOT" = "1" ]; then \
+      python -m venv /opt/certbot && /opt/certbot/bin/pip install certbot && ln -s /opt/certbot/bin/certbot /usr/local/bin/certbot; \
+    fi
+
+WORKDIR /app
+COPY central_platform/requirements.txt /tmp/requirements.txt
+COPY deploy/constraints-central.txt /tmp/constraints.txt
+RUN grep -viE '^(pytest|polib)' /tmp/requirements.txt > /tmp/runtime-requirements.txt \
+ && pip install -c /tmp/constraints.txt -r /tmp/runtime-requirements.txt \
+ && rm -f /tmp/requirements.txt /tmp/runtime-requirements.txt /tmp/constraints.txt
+
+COPY central_platform/ /app/
+# deployment-only settings layer: stdout logging, SMTP from the environment, proxy headers (see the file)
+COPY deploy/central_settings_prod.py /app/config/settings_prod.py
+COPY deploy/entrypoints/central-entrypoint.sh /usr/local/bin/central-entrypoint
+RUN chmod 0755 /usr/local/bin/central-entrypoint \
+ && DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
+ && python -m compileall -q /app \
+ && chmod -R a+rX /app \
+ && install -d -m 0775 -o 10001 -g 10001 /data/media /data/beat /var/lib/letsencrypt /var/log/letsencrypt /etc/letsencrypt /var/www/certbot \
+ && chown -R 10001:10001 /app/staticfiles
+
+USER 10001:10001
+EXPOSE 8000
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/central-entrypoint"]
+CMD ["web"]

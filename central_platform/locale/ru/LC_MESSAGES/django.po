@@ -1,0 +1,1674 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 17:54+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/accounts/models.py
+msgid "platform admin"
+msgstr "администратор платформы"
+
+#: apps/accounts/views.py
+msgid "Too many failed attempts. Try again in a few minutes."
+msgstr "Слишком много неудачных попыток. Повторите через несколько минут."
+
+#: apps/backups/models.py
+msgid "Manual"
+msgstr "Вручную"
+
+#: apps/backups/models.py
+msgid "Scheduled"
+msgstr "По расписанию"
+
+#: apps/backups/models.py
+msgid "Safety (before a restore)"
+msgstr "Страховочная (перед восстановлением)"
+
+#: apps/backups/models.py
+msgid "Before an upgrade"
+msgstr "Перед обновлением"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Running"
+msgstr "Выполняется"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Succeeded"
+msgstr "Успешно"
+
+#: apps/backups/models.py apps/instance_manager/models.py apps/provisioning/models.py
+msgid "Failed"
+msgstr "Не удалось"
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(item)s is not installed on the server (install the PostgreSQL client tools)."
+msgstr "%(item)s не установлен на сервере (установите клиентские инструменты PostgreSQL)."
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(name)s timed out after %(timeout)s seconds"
+msgstr "%(name)s: истекло время ожидания (%(timeout)s с)"
+
+#: apps/backups/services.py
+#, python-format
+msgid "%(name)s failed: %(err)s"
+msgstr "%(name)s завершилась ошибкой: %(err)s"
+
+#: apps/backups/services.py apps/support/services.py templates/central/support.html
+msgid "This university has no instance yet."
+msgstr "У этого университета пока нет экземпляра."
+
+#: apps/backups/services.py apps/backups/views.py
+#, python-format
+msgid "Backup failed: %(error)s"
+msgstr "Не удалось создать резервную копию: %(error)s"
+
+#: apps/backups/services.py
+msgid "Only a successful backup can be used."
+msgstr "Можно использовать только успешную резервную копию."
+
+#: apps/backups/services.py
+#, python-format
+msgid "The %(label)s of this backup is missing."
+msgstr "У этой резервной копии отсутствует: %(label)s."
+
+#: apps/backups/services.py
+#, python-format
+msgid "The %(label)s of this backup is corrupted (checksum mismatch)."
+msgstr "У этой резервной копии повреждено: %(label)s (контрольная сумма не совпала)."
+
+#: apps/backups/services.py
+msgid "Nothing to download."
+msgstr "Нечего скачивать."
+
+#: apps/backups/services.py
+msgid "The file is missing."
+msgstr "Файл отсутствует."
+
+#: apps/backups/services.py
+#, python-format
+msgid "Could not switch to the restored database: %(exc)s"
+msgstr "Не удалось переключиться на восстановленную базу данных: %(exc)s"
+
+#: apps/backups/services.py apps/backups/views.py
+msgid "Only active or suspended universities can be restored."
+msgstr "Восстанавливать можно только активные или приостановленные университеты."
+
+#: apps/backups/services.py
+#, python-format
+msgid "Restore failed (nothing was changed in the database): %(exc)s"
+msgstr "Восстановление не удалось (в базе данных ничего не изменено): %(exc)s"
+
+#: apps/backups/views.py
+msgid "Backup finished."
+msgstr "Резервная копия создана."
+
+#: apps/backups/views.py
+msgid "Backup started in the background."
+msgstr "Резервное копирование запущено в фоне."
+
+#: apps/backups/views.py
+#, python-format
+msgid "To restore, type the university slug (%(slug)s) in the confirmation box. Nothing was changed."
+msgstr "Для восстановления введите slug университета (%(slug)s) в поле подтверждения. Ничего не изменено."
+
+#: apps/backups/views.py
+msgid "Only a successful backup can be restored."
+msgstr "Восстановить можно только успешную резервную копию."
+
+#: apps/backups/views.py apps/instance_manager/releases.py
+#, python-format
+msgid "%(busy)s is already running for %(short_name)s."
+msgstr "Для %(short_name)s уже выполняется: %(busy)s."
+
+#: apps/backups/views.py
+#, python-format
+msgid "Backup #%(pk)s restored. A safety backup of the previous state was made first."
+msgstr "Резервная копия №%(pk)s восстановлена. Сначала была сделана страховочная копия прежнего состояния."
+
+#: apps/backups/views.py
+msgid "Restore started in the background. This page shows the result; the university is unavailable for a short time."
+msgstr "Восстановление запущено в фоне. Результат появится на этой странице; университет ненадолго станет недоступен."
+
+#: apps/backups/views.py
+msgid "A running backup cannot be deleted."
+msgstr "Выполняющуюся резервную копию удалить нельзя."
+
+#: apps/backups/views.py
+msgid "Backup deleted."
+msgstr "Резервная копия удалена."
+
+#: apps/instance_manager/models.py
+msgid "Directory with manage.py (process runner)"
+msgstr "Каталог с manage.py (запуск процессами)"
+
+#: apps/instance_manager/models.py
+msgid "Full image reference (docker runner); empty = <repo>:<version>"
+msgstr "Полная ссылка на образ (запуск через docker); пусто = <repo>:<версия>"
+
+#: apps/instance_manager/models.py
+msgid "Given to newly registered universities"
+msgstr "Выдаётся вновь зарегистрированным университетам"
+
+#: apps/instance_manager/models.py
+msgid "Stopped"
+msgstr "Остановлен"
+
+#: apps/instance_manager/models.py
+msgid "Failed - rolled back automatically"
+msgstr "Неудача — автоматически откачено"
+
+#: apps/instance_manager/releases.py
+msgid "The code directory must be an absolute path."
+msgstr "Каталог с кодом должен быть задан абсолютным путём."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "The code directory must be inside the releases folder (%(folder)s)."
+msgstr "Каталог с кодом должен находиться внутри папки релизов (%(folder)s)."
+
+#: apps/instance_manager/releases.py
+msgid "The code directory has no manage.py."
+msgstr "В каталоге с кодом нет manage.py."
+
+#: apps/instance_manager/releases.py
+msgid "The version may contain letters, digits and . _ + - only (max 30 characters), e.g. 1.4.0."
+msgstr "Версия может содержать только буквы, цифры и символы . _ + - (не более 30 символов), например 1.4.0."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(version)s already exists."
+msgstr "Версия %(version)s уже существует."
+
+#: apps/instance_manager/releases.py
+msgid "That is not a valid image reference."
+msgstr "Это недопустимая ссылка на образ."
+
+#: apps/instance_manager/releases.py
+msgid "Give the directory the release lives in."
+msgstr "Укажите каталог, в котором находится релиз."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "migrate failed: %(output)s"
+msgstr "migrate завершилась ошибкой: %(output)s"
+
+#: apps/instance_manager/releases.py templates/central/versions.html
+msgid "Only active or suspended universities can be upgraded."
+msgstr "Обновлять можно только активные или приостановленные университеты."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "%(short_name)s already runs version %(target)s."
+msgstr "%(short_name)s уже работает на версии %(target)s."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(version)s did not become healthy within %(seconds)s seconds."
+msgstr "Версия %(version)s не стала работоспособной за %(seconds)s с."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(previous_version)s did not become healthy after the rollback."
+msgstr "После отката версия %(previous_version)s не стала работоспособной."
+
+#: apps/instance_manager/releases.py
+msgid "Only the latest successful upgrade, with its safety backup still intact, can be rolled back."
+msgstr "Откатить можно только последнее успешное обновление, если его страховочная копия цела."
+
+#: apps/instance_manager/releases.py
+#, python-format
+msgid "Version %(from_version)s did not become healthy."
+msgstr "Версия %(from_version)s не стала работоспособной."
+
+#: apps/instance_manager/services.py
+msgid "Only active universities can be suspended."
+msgstr "Приостанавливать можно только активные университеты."
+
+#: apps/instance_manager/services.py
+msgid "Only suspended universities can be activated."
+msgstr "Активировать можно только приостановленные университеты."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(short_name)s suspended."
+msgstr "%(short_name)s приостановлен."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(short_name)s activated."
+msgstr "%(short_name)s активирован."
+
+#: apps/instance_manager/views.py
+msgid "Unknown action; expected 'suspend' or 'activate'."
+msgstr "Неизвестное действие; ожидалось 'suspend' или 'activate'."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Release %(version)s registered."
+msgstr "Релиз %(version)s зарегистрирован."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "%(version)s is now given to newly registered universities."
+msgstr "Теперь %(version)s выдаётся вновь зарегистрированным университетам."
+
+#: apps/instance_manager/views.py
+msgid "Choose a version."
+msgstr "Выберите версию."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Upgrade to %(version)s started in the background. This page refreshes by itself."
+msgstr "Обновление до %(version)s запущено в фоне. Страница обновляется сама."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Upgraded to %(version)s."
+msgstr "Обновлено до %(version)s."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "To roll back, type the university slug (%(slug)s) in the confirmation box. Nothing was changed."
+msgstr "Для отката введите slug университета (%(slug)s) в поле подтверждения. Ничего не изменено."
+
+#: apps/instance_manager/views.py
+msgid "Rollback started in the background. This page refreshes by itself."
+msgstr "Откат запущен в фоне. Страница обновляется сама."
+
+#: apps/instance_manager/views.py
+#, python-format
+msgid "Rolled back to %(from_version)s."
+msgstr "Выполнен откат до %(from_version)s."
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: provisioning failed at %(step)s"
+msgstr "%(university)s: развёртывание завершилось ошибкой на шаге %(step)s"
+
+#: apps/monitoring/selectors.py
+msgid "web"
+msgstr "веб"
+
+#: apps/monitoring/selectors.py
+msgid "database"
+msgstr "база данных"
+
+#: apps/monitoring/selectors.py
+msgid "worker"
+msgstr "воркер"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s is unhealthy: %(parts)s down"
+msgstr "%(university)s неисправен: не работает %(parts)s"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: rollback to %(version)s failed"
+msgstr "%(university)s: откат до %(version)s не удался"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: rollback to %(version)s was rolled back"
+msgstr "%(university)s: откат до %(version)s был отменён"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: upgrade to %(version)s failed"
+msgstr "%(university)s: обновление до %(version)s не удалось"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: upgrade to %(version)s was rolled back"
+msgstr "%(university)s: обновление до %(version)s было откачено"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: a %(kind)s backup failed"
+msgstr "%(university)s: не удалось создать резервную копию (%(kind)s)"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: no successful backup in the last %(days)s days"
+msgstr "%(university)s: нет успешной резервной копии за последние %(days)s дн."
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "%(university)s: subscription - %(state)s"
+msgstr "%(university)s: подписка — %(state)s"
+
+#: apps/monitoring/selectors.py
+#, python-format
+msgid "(%(days)s days left)"
+msgstr "(осталось дней: %(days)s)"
+
+#: apps/monitoring/views.py
+msgid "Healthy."
+msgstr "Исправен."
+
+#: apps/monitoring/views.py
+#, python-format
+msgid "Unhealthy: %(detail)s"
+msgstr "Неисправен: %(detail)s"
+
+#: apps/monitoring/views.py
+msgid "check failed"
+msgstr "проверка не удалась"
+
+#: apps/monitoring/views.py
+msgid "Health checks completed."
+msgstr "Проверки работоспособности завершены."
+
+#: apps/provisioning/models.py apps/universities/models.py
+msgid "Pending"
+msgstr "Ожидает"
+
+#: apps/provisioning/services.py
+#, python-format
+msgid "UniSchedule: %(short_name)s is ready"
+msgstr "UniSchedule: %(short_name)s готов"
+
+#: apps/provisioning/services.py
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Your UniSchedule environment is ready: %(url)s/\n"
+"Login: %(login)s\n"
+"\n"
+"Retrieve your one-time password here (valid %(hours)sh, can be opened once):\n"
+"%(link)s\n"
+msgstr ""
+"Здравствуйте, %(name)s!\n"
+"\n"
+"Ваша среда UniSchedule готова: %(url)s/\n"
+"Логин: %(login)s\n"
+"\n"
+"Получите одноразовый пароль по ссылке (действует %(hours)s ч, открывается один раз):\n"
+"%(link)s\n"
+
+#: apps/provisioning/views.py
+msgid "Provisioning retry queued."
+msgstr "Повтор развёртывания поставлен в очередь."
+
+#: apps/subscriptions/forms.py
+msgid "Leave empty for no end date."
+msgstr "Оставьте пустым, если срока окончания нет."
+
+#: apps/subscriptions/models.py
+msgid "Trial"
+msgstr "Пробный"
+
+#: apps/subscriptions/models.py
+msgid "Standard"
+msgstr "Стандарт"
+
+#: apps/subscriptions/models.py
+msgid "Premium"
+msgstr "Премиум"
+
+#: apps/subscriptions/services.py apps/universities/models.py templates/central/dashboard.html
+msgid "Active"
+msgstr "Активен"
+
+#: apps/subscriptions/services.py
+msgid "Expiring soon"
+msgstr "Скоро истекает"
+
+#: apps/subscriptions/services.py
+msgid "Expired - grace period"
+msgstr "Истекла — льготный период"
+
+#: apps/subscriptions/services.py
+msgid "Expired"
+msgstr "Истёк"
+
+#: apps/subscriptions/services.py
+msgid "No subscription"
+msgstr "Нет подписки"
+
+#: apps/subscriptions/services.py
+msgid "Unknown plan."
+msgstr "Неизвестный тариф."
+
+#: apps/subscriptions/services.py
+msgid "A trial needs an end date."
+msgstr "Для пробного периода нужна дата окончания."
+
+#: apps/subscriptions/services.py
+msgid "The end date is too far in the past."
+msgstr "Дата окончания слишком далеко в прошлом."
+
+#: apps/subscriptions/services.py apps/subscriptions/views.py
+msgid "Choose between 1 and 3660 days."
+msgstr "Выберите от 1 до 3660 дней."
+
+#: apps/subscriptions/views.py
+#, python-format
+msgid "Subscription of %(short_name)s updated."
+msgstr "Подписка %(short_name)s обновлена."
+
+#: apps/subscriptions/views.py
+#, python-format
+msgid "%(short_name)s renewed until %(date)s."
+msgstr "Подписка %(short_name)s продлена до %(date)s."
+
+#: apps/support/services.py
+msgid "That is not an access code. It has 16 letters and digits, like ABCD-EFGH-JKLM-NPQR."
+msgstr "Это не код доступа. В нём 16 букв и цифр, например ABCD-EFGH-JKLM-NPQR."
+
+#: apps/support/services.py
+msgid "Support access is not set up for this university (it has no signing key)."
+msgstr "Для этого университета не настроен доступ поддержки (нет ключа подписи)."
+
+#: apps/support/services.py
+msgid "Write why you are entering (5 to 200 characters). It is kept in the platform audit log."
+msgstr "Напишите, зачем вы входите (от 5 до 200 символов). Это сохраняется в журнале аудита платформы."
+
+#: apps/support/services.py
+msgid "Only active or suspended universities can be entered."
+msgstr "Входить можно только в активные или приостановленные университеты."
+
+#: apps/support/services.py
+msgid "The university is stopped, so there is nothing to look at. Activate it first, or ask the administrator."
+msgstr "Университет остановлен, смотреть нечего. Сначала активируйте его или обратитесь к администратору."
+
+#: apps/universities/forms.py
+msgid "A university with this code already exists."
+msgstr "Университет с таким кодом уже существует."
+
+#: apps/universities/forms.py
+msgid "Logo must be at most 2 MB."
+msgstr "Логотип должен быть не более 2 МБ."
+
+#: apps/universities/models.py config/field_labels.py templates/central/dashboard.html templates/central/subscription_list.html
+msgid "State"
+msgstr "Состояние"
+
+#: apps/universities/models.py
+msgid "Non-state (private)"
+msgstr "Негосударственный (частный)"
+
+#: apps/universities/models.py
+msgid "Foreign"
+msgstr "Иностранный"
+
+#: apps/universities/models.py
+msgid "Provisioning"
+msgstr "Развёртывание"
+
+#: apps/universities/models.py
+msgid "Suspended"
+msgstr "Приостановлен"
+
+#: apps/universities/models.py
+msgid "Provisioning failed"
+msgstr "Развёртывание не удалось"
+
+#: apps/universities/models.py
+msgid "The language the university's users see by default. Every person can still switch it for themselves."
+msgstr "Язык, который пользователи университета видят по умолчанию. Каждый человек всё равно может переключить его для себя."
+
+#: apps/universities/models.py
+msgid "university registry"
+msgstr "реестр университетов"
+
+#: apps/universities/validators.py
+msgid "Use 2-30 letters, digits, '-' or '_'."
+msgstr "Используйте 2–30 букв, цифр, '-' или '_'."
+
+#: apps/universities/validators.py
+msgid "Enter a valid phone number, e.g. +998 71 123 45 67."
+msgstr "Введите корректный номер телефона, например +998 71 123 45 67."
+
+#: apps/universities/views.py
+#, python-format
+msgid "%(short_name)s registered. Provisioning started in the background."
+msgstr "%(short_name)s зарегистрирован. Развёртывание запущено в фоне."
+
+#: config/field_labels.py templates/central/audit_list.html
+msgid "Action"
+msgstr "Действие"
+
+#: config/field_labels.py
+msgid "Actor"
+msgstr "Исполнитель"
+
+#: config/field_labels.py
+msgid "Address"
+msgstr "Адрес"
+
+#: config/field_labels.py
+msgid "Admin"
+msgstr "Администратор"
+
+#: config/field_labels.py
+msgid "Admin email"
+msgstr "E-mail администратора"
+
+#: config/field_labels.py
+msgid "Admin full name"
+msgstr "ФИО администратора"
+
+#: config/field_labels.py
+msgid "Admin phone"
+msgstr "Телефон администратора"
+
+#: config/field_labels.py
+msgid "Admin username"
+msgstr "Логин администратора"
+
+#: config/field_labels.py
+msgid "Attempts"
+msgstr "Попытки"
+
+#: config/field_labels.py templates/central/versions.html
+msgid "Backup"
+msgstr "Резервная копия"
+
+#: config/field_labels.py
+msgid "Checked at"
+msgstr "Время проверки"
+
+#: config/field_labels.py
+msgid "City"
+msgstr "Город"
+
+#: config/field_labels.py templates/central/university_list.html
+msgid "Code"
+msgstr "Код"
+
+#: config/field_labels.py
+msgid "Code dir"
+msgstr "Каталог кода"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Code version"
+msgstr "Версия кода"
+
+#: config/field_labels.py
+msgid "Completed steps"
+msgstr "Выполненные шаги"
+
+#: config/field_labels.py
+msgid "Created at"
+msgstr "Создано"
+
+#: config/field_labels.py
+msgid "Created by"
+msgstr "Создал"
+
+#: config/field_labels.py
+msgid "Credential token"
+msgstr "Токен учётных данных"
+
+#: config/field_labels.py
+msgid "Credential token expires"
+msgstr "Срок действия токена"
+
+#: config/field_labels.py
+msgid "Current step"
+msgstr "Текущий шаг"
+
+#: config/field_labels.py
+msgid "Db file"
+msgstr "Файл базы данных"
+
+#: config/field_labels.py
+msgid "Db name"
+msgstr "Имя базы данных"
+
+#: config/field_labels.py
+msgid "Db ok"
+msgstr "База данных исправна"
+
+#: config/field_labels.py
+msgid "Db password enc"
+msgstr "Пароль базы данных (зашифрован)"
+
+#: config/field_labels.py
+msgid "Db sha256"
+msgstr "SHA-256 базы данных"
+
+#: config/field_labels.py
+msgid "Db size bytes"
+msgstr "Размер базы данных (байт)"
+
+#: config/field_labels.py
+msgid "Db user"
+msgstr "Пользователь базы данных"
+
+#: config/field_labels.py
+msgid "Detail"
+msgstr "Подробности"
+
+#: config/field_labels.py
+msgid "Email"
+msgstr "Email"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Ends on"
+msgstr "Дата окончания"
+
+#: config/field_labels.py
+msgid "Error"
+msgstr "Ошибка"
+
+#: config/field_labels.py
+msgid "Finished at"
+msgstr "Закончено"
+
+#: config/field_labels.py
+msgid "From version"
+msgstr "С версии"
+
+#: config/field_labels.py
+msgid "Full name"
+msgstr "ФИО"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Groups"
+msgstr "Группы"
+
+#: config/field_labels.py
+msgid "Http ok"
+msgstr "HTTP исправен"
+
+#: config/field_labels.py
+msgid "ID"
+msgstr "ID"
+
+#: config/field_labels.py templates/central/releases.html
+msgid "Image"
+msgstr "Образ"
+
+#: config/field_labels.py
+msgid "Initial admin password enc"
+msgstr "Начальный пароль администратора (зашифрован)"
+
+#: config/field_labels.py templates/central/university_detail.html
+msgid "Instance"
+msgstr "Экземпляр"
+
+#: config/field_labels.py
+msgid "Instance dir"
+msgstr "Каталог экземпляра"
+
+#: config/field_labels.py
+msgid "Ip address"
+msgstr "IP-адрес"
+
+#: config/field_labels.py
+msgid "Is active"
+msgstr "Активно"
+
+#: config/field_labels.py
+msgid "Is default"
+msgstr "По умолчанию"
+
+#: config/field_labels.py templates/central/backup_list.html
+msgid "Kind"
+msgstr "Тип"
+
+#: config/field_labels.py templates/partials/_language.html
+msgid "Language"
+msgstr "Язык"
+
+#: config/field_labels.py
+msgid "Last error"
+msgstr "Последняя ошибка"
+
+#: config/field_labels.py templates/central/versions.html
+msgid "Log"
+msgstr "Журнал"
+
+#: config/field_labels.py
+msgid "Logo"
+msgstr "Логотип"
+
+#: config/field_labels.py
+msgid "Media file"
+msgstr "Файл медиа"
+
+#: config/field_labels.py
+msgid "Media sha256"
+msgstr "SHA-256 медиа"
+
+#: config/field_labels.py
+msgid "Meta"
+msgstr "Метаданные"
+
+#: config/field_labels.py templates/central/backup_list.html
+msgid "Note"
+msgstr "Примечание"
+
+#: config/field_labels.py templates/central/releases.html
+msgid "Notes"
+msgstr "Примечания"
+
+#: config/field_labels.py
+msgid "Phone"
+msgstr "Телефон"
+
+#: config/field_labels.py
+msgid "Pid"
+msgstr "PID процесса"
+
+#: config/field_labels.py templates/central/subscription_list.html templates/central/university_detail.html
+msgid "Plan"
+msgstr "Тариф"
+
+#: config/field_labels.py
+msgid "Port"
+msgstr "Порт"
+
+#: config/field_labels.py
+msgid "Published timetable"
+msgstr "Опубликованное расписание"
+
+#: config/field_labels.py templates/central/support.html
+msgid "Reason"
+msgstr "Причина"
+
+#: config/field_labels.py templates/central/university_list.html
+msgid "Region"
+msgstr "Регион"
+
+#: config/field_labels.py
+msgid "Release"
+msgstr "Релиз"
+
+#: config/field_labels.py
+msgid "Response ms"
+msgstr "Время ответа (мс)"
+
+#: config/field_labels.py
+msgid "Restored at"
+msgstr "Время восстановления"
+
+#: config/field_labels.py
+msgid "Short name"
+msgstr "Краткое название"
+
+#: config/field_labels.py
+msgid "Size bytes"
+msgstr "Размер (байт)"
+
+#: config/field_labels.py
+msgid "Slug"
+msgstr "Slug"
+
+#: config/field_labels.py
+msgid "Started at"
+msgstr "Начато"
+
+#: config/field_labels.py
+msgid "Started by"
+msgstr "Запустил"
+
+#: config/field_labels.py
+msgid "Starts on"
+msgstr "Дата начала"
+
+#: config/field_labels.py templates/central/backup_list.html templates/central/university_list.html templates/central/versions.html
+msgid "Status"
+msgstr "Статус"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Students"
+msgstr "Студенты"
+
+#: config/field_labels.py templates/central/dashboard.html templates/central/university_detail.html templates/central/university_list.html
+msgid "Subdomain"
+msgstr "Поддомен"
+
+#: config/field_labels.py
+msgid "Support key enc"
+msgstr "Ключ поддержки (зашифрован)"
+
+#: config/field_labels.py
+msgid "Suspended by"
+msgstr "Кем приостановлен"
+
+#: config/field_labels.py templates/central/audit_list.html
+msgid "Target"
+msgstr "Объект"
+
+#: config/field_labels.py templates/central/dashboard.html
+msgid "Teachers"
+msgstr "Преподаватели"
+
+#: config/field_labels.py
+msgid "To version"
+msgstr "До версии"
+
+#: config/field_labels.py templates/central/dashboard.html templates/central/subscription_list.html
+msgid "University"
+msgstr "Университет"
+
+#: config/field_labels.py
+msgid "University type"
+msgstr "Тип университета"
+
+#: config/field_labels.py templates/registration/login.html
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: config/field_labels.py
+msgid "Users signed in 30d"
+msgstr "Вошли за 30 дней"
+
+#: config/field_labels.py
+msgid "Users total"
+msgstr "Всего пользователей"
+
+#: config/field_labels.py templates/central/backup_list.html templates/central/releases.html templates/central/versions.html
+msgid "Version"
+msgstr "Версия"
+
+#: config/field_labels.py
+msgid "Worker ok"
+msgstr "Воркер исправен"
+
+#: config/field_labels.py
+msgid "Worker pid"
+msgstr "PID воркера"
+
+#: templates/base.html templates/registration/login.html
+msgid "UniSchedule Central"
+msgstr "UniSchedule Центр"
+
+#: templates/base.html
+msgid "UniSchedule"
+msgstr "UniSchedule"
+
+#: templates/base.html templates/central/dashboard.html templates/registration/login.html
+msgid "Dashboard"
+msgstr "Панель управления"
+
+#: templates/base.html templates/central/dashboard.html templates/central/releases.html templates/central/university_list.html
+msgid "Universities"
+msgstr "Университеты"
+
+#: templates/base.html templates/central/releases.html
+msgid "Register"
+msgstr "Зарегистрировать"
+
+#: templates/base.html templates/central/subscription_list.html
+msgid "Subscriptions"
+msgstr "Подписки"
+
+#: templates/base.html templates/central/releases.html
+msgid "Releases"
+msgstr "Релизы"
+
+#: templates/base.html templates/central/audit_list.html
+msgid "Audit log"
+msgstr "Журнал аудита"
+
+#: templates/base.html
+#, python-format
+msgid "Sign out (%(username)s)"
+msgstr "Выйти (%(username)s)"
+
+#: templates/central/audit_list.html
+msgid "Download CSV"
+msgstr "Скачать CSV"
+
+#: templates/central/audit_list.html templates/central/university_list.html
+msgid "Search"
+msgstr "Поиск"
+
+#: templates/central/audit_list.html
+msgid "action, university, person, IP"
+msgstr "действие, университет, человек, IP"
+
+#: templates/central/audit_list.html
+msgid "All actions"
+msgstr "Все действия"
+
+#: templates/central/audit_list.html
+msgid "From"
+msgstr "С"
+
+#: templates/central/audit_list.html
+msgid "To"
+msgstr "По"
+
+#: templates/central/audit_list.html templates/central/subscription_list.html
+msgid "Filter"
+msgstr "Фильтр"
+
+#: templates/central/audit_list.html
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+#: templates/central/audit_list.html templates/central/support.html
+msgid "When"
+msgstr "Когда"
+
+#: templates/central/audit_list.html templates/central/support.html
+msgid "Who"
+msgstr "Кто"
+
+#: templates/central/audit_list.html
+msgid "IP"
+msgstr "IP"
+
+#: templates/central/audit_list.html templates/central/university_detail.html
+msgid "Details"
+msgstr "Подробности"
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "system"
+msgstr "система"
+
+#: templates/central/audit_list.html
+msgid "Nothing matches."
+msgstr "Ничего не найдено."
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "Previous"
+msgstr "Назад"
+
+#: templates/central/audit_list.html
+#, python-format
+msgid "Page %(number)s of %(num_pages)s · %(count)s entries"
+msgstr "Страница %(number)s из %(num_pages)s · записей: %(count)s"
+
+#: templates/central/audit_list.html templates/central/backup_list.html templates/central/versions.html
+msgid "Next"
+msgstr "Далее"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Backups · %(short_name)s"
+msgstr "Резервные копии · %(short_name)s"
+
+#: templates/central/backup_list.html templates/central/university_detail.html
+msgid "Backups"
+msgstr "Резервные копии"
+
+#: templates/central/backup_list.html
+msgid "Note (optional)"
+msgstr "Примечание (необязательно)"
+
+#: templates/central/backup_list.html
+msgid "Another operation is running"
+msgstr "Выполняется другая операция"
+
+#: templates/central/backup_list.html
+msgid "Back up now"
+msgstr "Создать копию сейчас"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Each backup is a PostgreSQL dump of this university's own database plus its media files, protected by checksums that are verified before every restore. Automatic backups run nightly; scheduled, safety and pre-upgrade backups older than %(retention_days)s days are removed (the newest %(keep_last)s of each kind are always kept). Manual backups are only deleted by a person."
+msgstr "Каждая резервная копия — это дамп PostgreSQL собственной базы данных этого университета и его медиафайлы, защищённые контрольными суммами, которые проверяются перед каждым восстановлением. Автоматические копии создаются каждую ночь; плановые, страховочные и предобновленческие копии старше %(retention_days)s дн. удаляются (новейшие %(keep_last)s каждого вида всегда сохраняются). Копии, созданные вручную, удаляет только человек."
+
+#: templates/central/backup_list.html
+msgid "An operation is running. This page refreshes by itself."
+msgstr "Выполняется операция. Страница обновляется сама."
+
+#: templates/central/backup_list.html
+msgid "Created"
+msgstr "Создано"
+
+#: templates/central/backup_list.html
+msgid "Size"
+msgstr "Размер"
+
+#: templates/central/backup_list.html templates/central/versions.html
+msgid "By"
+msgstr "Кем"
+
+#: templates/central/backup_list.html
+msgid "Actions"
+msgstr "Действия"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "restored %(restored_at)s"
+msgstr "восстановлено: %(restored_at)s"
+
+#: templates/central/backup_list.html
+msgid "Database dump"
+msgstr "Дамп базы данных"
+
+#: templates/central/backup_list.html templates/central/dashboard.html
+msgid "DB"
+msgstr "БД"
+
+#: templates/central/backup_list.html
+msgid "Media files"
+msgstr "Медиафайлы"
+
+#: templates/central/backup_list.html
+msgid "Media"
+msgstr "Медиа"
+
+#: templates/central/backup_list.html
+msgid "Restore"
+msgstr "Восстановить"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Delete backup #%(pk)s? The files are removed for good."
+msgstr "Удалить резервную копию №%(pk)s? Файлы будут удалены навсегда."
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Delete backup %(pk)s"
+msgstr "Удалить резервную копию %(pk)s"
+
+#: templates/central/backup_list.html
+msgid "No backups yet."
+msgstr "Резервных копий пока нет."
+
+#: templates/central/backup_list.html templates/central/versions.html
+#, python-format
+msgid "Page %(number)s of %(num_pages)s"
+msgstr "Страница %(number)s из %(num_pages)s"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "Restore backup #%(pk)s"
+msgstr "Восстановить резервную копию №%(pk)s"
+
+#: templates/central/backup_list.html templates/central/versions.html
+msgid "Close"
+msgstr "Закрыть"
+
+#: templates/central/backup_list.html
+#, python-format
+msgid "The university's database and media files are <strong>replaced</strong> by the state of %(created_at)s. Everything entered since then is lost from the live system. A safety backup of the current state is taken first, so this can be undone. The university is unavailable for a short time."
+msgstr "База данных и медиафайлы университета будут <strong>заменены</strong> состоянием на %(created_at)s. Всё, что было введено после этого, пропадёт из рабочей системы. Сначала делается страховочная копия текущего состояния, поэтому это можно отменить. Университет ненадолго станет недоступен."
+
+#: templates/central/backup_list.html templates/central/versions.html
+#, python-format
+msgid "Type <code>%(slug)s</code> to confirm"
+msgstr "Для подтверждения введите <code>%(slug)s</code>"
+
+#: templates/central/backup_list.html templates/central/university_form.html templates/central/versions.html
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/central/credentials.html
+msgid "This link is invalid, expired or has already been used. Ask the platform team for help."
+msgstr "Ссылка недействительна, срок её действия истёк или она уже использована. Обратитесь за помощью к команде платформы."
+
+#: templates/central/credentials.html
+msgid "Your one-time password"
+msgstr "Ваш одноразовый пароль"
+
+#: templates/central/credentials.html
+msgid "It will be displayed once and then permanently removed from our system. Make sure nobody is looking at your screen."
+msgstr "Он будет показан один раз, после чего навсегда удалён из нашей системы. Убедитесь, что никто не смотрит на ваш экран."
+
+#: templates/central/credentials.html
+msgid "Show my password"
+msgstr "Показать мой пароль"
+
+#: templates/central/credentials.html
+msgid "Login:"
+msgstr "Логин:"
+
+#: templates/central/credentials.html
+msgid "Password (copy it now, it will not be shown again):"
+msgstr "Пароль (скопируйте сейчас, повторно он показан не будет):"
+
+#: templates/central/credentials.html
+#, python-format
+msgid "Sign in at https://%(subdomain)s/ and change it immediately."
+msgstr "Войдите на https://%(subdomain)s/ и сразу смените пароль."
+
+#: templates/central/dashboard.html
+msgid "Run health checks"
+msgstr "Запустить проверки работоспособности"
+
+#: templates/central/dashboard.html
+msgid "Not active"
+msgstr "Неактивные"
+
+#: templates/central/dashboard.html
+msgid "Instances (running)"
+msgstr "Экземпляры (работающие)"
+
+#: templates/central/dashboard.html
+msgid "Users (all universities)"
+msgstr "Пользователи (все университеты)"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(users_signed_in_30d)s signed in during the last 30 days"
+msgstr "за последние 30 дней входили: %(users_signed_in_30d)s"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "from %(reporting)s of %(counter)s instance"
+msgid_plural "from %(reporting)s of %(counter)s instances"
+msgstr[0] "по %(reporting)s из %(counter)s экземпляра"
+msgstr[1] "по %(reporting)s из %(counter)s экземпляров"
+msgstr[2] "по %(reporting)s из %(counter)s экземпляров"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "Needs attention (%(attention)s)"
+msgstr "Требует внимания (%(attention)s)"
+
+#: templates/central/dashboard.html
+msgid "urgent"
+msgstr "срочно"
+
+#: templates/central/dashboard.html
+msgid "check"
+msgstr "проверьте"
+
+#: templates/central/dashboard.html
+msgid "CPU"
+msgstr "ЦП"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(cpu_count)s cores · load %(load_1m)s"
+msgstr "ядер: %(cpu_count)s · нагрузка %(load_1m)s"
+
+#: templates/central/dashboard.html
+msgid "RAM"
+msgstr "ОЗУ"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(ram_used_gb)s / %(ram_total_gb)s GB"
+msgstr "%(ram_used_gb)s / %(ram_total_gb)s ГБ"
+
+#: templates/central/dashboard.html
+msgid "Disk"
+msgstr "Диск"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(disk_free_gb)s GB free of %(disk_total_gb)s"
+msgstr "свободно %(disk_free_gb)s ГБ из %(disk_total_gb)s"
+
+#: templates/central/dashboard.html
+msgid "Instance health"
+msgstr "Состояние экземпляров"
+
+#: templates/central/dashboard.html
+msgid "HTTP"
+msgstr "HTTP"
+
+#: templates/central/dashboard.html
+msgid "Worker"
+msgstr "Воркер"
+
+#: templates/central/dashboard.html
+msgid "Response"
+msgstr "Ответ"
+
+#: templates/central/dashboard.html
+msgid "DB size"
+msgstr "Размер БД"
+
+#: templates/central/dashboard.html
+msgid "Users"
+msgstr "Пользователи"
+
+#: templates/central/dashboard.html
+msgid "Checked"
+msgstr "Проверено"
+
+#: templates/central/dashboard.html
+msgid "ok"
+msgstr "ок"
+
+#: templates/central/dashboard.html
+msgid "down"
+msgstr "не работает"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(h_ms)s ms"
+msgstr "%(h_ms)s мс"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(age)s ago"
+msgstr "%(age)s назад"
+
+#: templates/central/dashboard.html templates/central/university_detail.html
+msgid "never"
+msgstr "никогда"
+
+#: templates/central/dashboard.html
+msgid "No instances yet."
+msgstr "Экземпляров пока нет."
+
+#: templates/central/dashboard.html
+msgid "Register a university"
+msgstr "Зарегистрировать университет"
+
+#: templates/central/dashboard.html
+msgid "Recently registered"
+msgstr "Недавно зарегистрированные"
+
+#: templates/central/dashboard.html
+msgid "Nothing yet."
+msgstr "Пока ничего нет."
+
+#: templates/central/dashboard.html
+msgid "Errors and recent activity"
+msgstr "Ошибки и последняя активность"
+
+#: templates/central/dashboard.html
+#, python-format
+msgid "%(short_name)s: failed at %(current_step)s"
+msgstr "%(short_name)s: ошибка на шаге %(current_step)s"
+
+#: templates/central/dashboard.html
+msgid "No activity."
+msgstr "Активности нет."
+
+#: templates/central/releases.html
+msgid "A release is a tested version of the university application. Every university runs from exactly one release and is upgraded individually, from its own <em>Versions</em> page. The <strong>default</strong> release is given to newly registered universities."
+msgstr "Релиз — это проверенная версия приложения университета. Каждый университет работает ровно на одном релизе и обновляется отдельно, со своей страницы <em>Версии</em>. Релиз <strong>по умолчанию</strong> выдаётся вновь зарегистрированным университетам."
+
+#: templates/central/releases.html
+msgid "Directory"
+msgstr "Справочник"
+
+#: templates/central/releases.html
+msgid "Registered"
+msgstr "Зарегистрирован"
+
+#: templates/central/releases.html
+msgid "default"
+msgstr "по умолчанию"
+
+#: templates/central/releases.html
+msgid "Make default"
+msgstr "Сделать основным"
+
+#: templates/central/releases.html
+msgid "No release registered yet. New universities run the bundled application version."
+msgstr "Релизов пока нет. Новые университеты работают на встроенной версии приложения."
+
+#: templates/central/releases.html
+msgid "Register a release"
+msgstr "Зарегистрировать релиз"
+
+#: templates/central/releases.html
+msgid "(empty = the default repository : version)"
+msgstr "(пусто = репозиторий по умолчанию : версия)"
+
+#: templates/central/releases.html
+msgid "Directory with manage.py"
+msgstr "Каталог с manage.py"
+
+#: templates/central/releases.html
+#, python-format
+msgid "(inside %(releases_root)s)"
+msgstr "(внутри %(releases_root)s)"
+
+#: templates/central/releases.html
+msgid "Give to newly registered universities"
+msgstr "Выдавать вновь зарегистрированным университетам"
+
+#: templates/central/subscription_list.html
+msgid "All states"
+msgstr "Все состояния"
+
+#: templates/central/subscription_list.html
+msgid "Ends"
+msgstr "Окончание"
+
+#: templates/central/subscription_list.html
+msgid "no end date"
+msgstr "без срока окончания"
+
+#: templates/central/subscription_list.html
+#, python-format
+msgid "%(counter)s day left"
+msgid_plural "%(counter)s days left"
+msgstr[0] "остался %(counter)s день"
+msgstr[1] "осталось %(counter)s дня"
+msgstr[2] "осталось %(counter)s дней"
+
+#: templates/central/subscription_list.html
+#, python-format
+msgid "%(counter)s day ago"
+msgid_plural "%(counter)s days ago"
+msgstr[0] "%(counter)s день назад"
+msgstr[1] "%(counter)s дня назад"
+msgstr[2] "%(counter)s дней назад"
+
+#: templates/central/subscription_list.html
+msgid "Manage"
+msgstr "Управлять"
+
+#: templates/central/subscription_list.html
+msgid "No university matches."
+msgstr "Подходящих университетов нет."
+
+#: templates/central/support.html
+#, python-format
+msgid "Support · %(short_name)s"
+msgstr "Поддержка · %(short_name)s"
+
+#: templates/central/support.html
+msgid "Technical support access"
+msgstr "Доступ технической поддержки"
+
+#: templates/central/support.html
+msgid "The platform cannot see this university's academic data. To help, ask the <strong>university administrator</strong> to create an access code in their <em>Support access</em> page (it lasts 1, 4 or 24 hours and works once). You will then have a <strong>read-only</strong> session; everything you open is written to the university's own audit log, and the administrator can end it at any time."
+msgstr "Платформа не видит учебные данные этого университета. Чтобы помочь, попросите <strong>администратора университета</strong> создать код доступа на своей странице <em>Доступ поддержки</em> (он действует 1, 4 или 24 часа и срабатывает один раз). После этого у вас будет сеанс <strong>только для чтения</strong>; всё, что вы открываете, записывается в собственный журнал аудита университета, а администратор может завершить сеанс в любой момент."
+
+#: templates/central/support.html
+msgid "Access code from the administrator"
+msgstr "Код доступа от администратора"
+
+#: templates/central/support.html
+msgid "Why are you entering?"
+msgstr "Зачем вы входите?"
+
+#: templates/central/support.html
+msgid "e.g. Ticket 1042: generator error"
+msgstr "например, заявка 1042: ошибка генератора"
+
+#: templates/central/support.html
+msgid "Open"
+msgstr "Открыть"
+
+#: templates/central/support.html
+msgid "Recent entries"
+msgstr "Последние входы"
+
+#: templates/central/support.html
+msgid "Nobody has entered this university."
+msgstr "В этот университет никто не входил."
+
+#: templates/central/university_detail.html
+msgid "Suspend"
+msgstr "Приостановить"
+
+#: templates/central/university_detail.html
+msgid "Activate"
+msgstr "Активировать"
+
+#: templates/central/university_detail.html
+msgid "Check health"
+msgstr "Проверить работоспособность"
+
+#: templates/central/university_detail.html
+msgid "Type"
+msgstr "Тип"
+
+#: templates/central/university_detail.html
+msgid "Location"
+msgstr "Расположение"
+
+#: templates/central/university_detail.html
+msgid "Contact"
+msgstr "Контакты"
+
+#: templates/central/university_detail.html
+msgid "Administrator"
+msgstr "Администратор"
+
+#: templates/central/university_detail.html
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+#: templates/central/university_detail.html
+msgid "Database"
+msgstr "База данных"
+
+#: templates/central/university_detail.html
+msgid "Port / State"
+msgstr "Порт / Состояние"
+
+#: templates/central/university_detail.html
+msgid "Upgrade / history"
+msgstr "Обновление / история"
+
+#: templates/central/university_detail.html
+msgid "Last check"
+msgstr "Последняя проверка"
+
+#: templates/central/university_detail.html
+msgid "healthy"
+msgstr "исправен"
+
+#: templates/central/university_detail.html
+msgid "unhealthy"
+msgstr "неисправен"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "· %(checked_at)s ago"
+msgstr "· %(checked_at)s назад"
+
+#: templates/central/university_detail.html
+msgid "Not allocated yet."
+msgstr "Пока не выделен."
+
+#: templates/central/university_detail.html
+msgid "Technical support"
+msgstr "Техническая поддержка"
+
+#: templates/central/university_detail.html
+msgid "Open support session"
+msgstr "Открыть сеанс поддержки"
+
+#: templates/central/university_detail.html
+msgid "Possible only with a one-time code from the university's own administrator. Read-only and audited on both sides."
+msgstr "Возможна только с одноразовым кодом от собственного администратора университета. Только чтение, аудит ведётся с обеих сторон."
+
+#: templates/central/university_detail.html
+msgid "Manage backups"
+msgstr "Управление резервными копиями"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "Last successful backup: %(created_at)s (%(created_at2)s ago, %(size_bytes)s, %(get_kind_display)s)."
+msgstr "Последняя успешная резервная копия: %(created_at)s (%(created_at2)s назад, %(size_bytes)s, %(get_kind_display)s)."
+
+#: templates/central/university_detail.html
+msgid "No successful backup yet."
+msgstr "Успешных резервных копий пока нет."
+
+#: templates/central/university_detail.html
+msgid "Subscription"
+msgstr "Подписка"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · no end date"
+msgstr "Тариф «%(plan)s» · без срока окончания"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · ends %(date)s (%(counter)s day left)"
+msgid_plural "%(plan)s plan · ends %(date)s (%(counter)s days left)"
+msgstr[0] "Тариф «%(plan)s» · истекает %(date)s (остался %(counter)s день)"
+msgstr[1] "Тариф «%(plan)s» · истекает %(date)s (осталось %(counter)s дня)"
+msgstr[2] "Тариф «%(plan)s» · истекает %(date)s (осталось %(counter)s дней)"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "%(plan)s plan · ended %(date)s (%(counter)s day ago)"
+msgid_plural "%(plan)s plan · ended %(date)s (%(counter)s days ago)"
+msgstr[0] "Тариф «%(plan)s» · истёк %(date)s (%(counter)s день назад)"
+msgstr[1] "Тариф «%(plan)s» · истёк %(date)s (%(counter)s дня назад)"
+msgstr[2] "Тариф «%(plan)s» · истёк %(date)s (%(counter)s дней назад)"
+
+#: templates/central/university_detail.html
+msgid "No current subscription."
+msgstr "Текущей подписки нет."
+
+#: templates/central/university_detail.html
+msgid "Suspended automatically because the subscription expired. It is activated again once renewed."
+msgstr "Приостановлен автоматически, так как подписка истекла. После продления будет активирован снова."
+
+#: templates/central/university_detail.html
+msgid "Renew by (days)"
+msgstr "Продлить на (дней)"
+
+#: templates/central/university_detail.html
+msgid "Renew"
+msgstr "Продлить"
+
+#: templates/central/university_detail.html
+msgid "Set plan"
+msgstr "Установить тариф"
+
+#: templates/central/university_detail.html
+#, python-format
+msgid "Provisioning (attempt %(attempts)s) · %(status)s"
+msgstr "Развёртывание (попытка %(attempts)s) · %(status)s"
+
+#: templates/central/university_detail.html
+msgid "Retry from failed step"
+msgstr "Повторить с неудавшегося шага"
+
+#: templates/central/university_detail.html
+msgid "(waiting for worker)"
+msgstr "(ожидание воркера)"
+
+#: templates/central/university_form.html templates/central/university_list.html
+msgid "Register university"
+msgstr "Регистрация университета"
+
+#: templates/central/university_form.html
+msgid "Register and provision"
+msgstr "Зарегистрировать и развернуть"
+
+#: templates/central/university_list.html
+msgid "Search by name or code"
+msgstr "Поиск по названию или коду"
+
+#: templates/central/university_list.html
+msgid "Name"
+msgstr "Название"
+
+#: templates/central/university_list.html
+msgid "No universities found."
+msgstr "Университеты не найдены."
+
+#: templates/central/versions.html
+#, python-format
+msgid "Versions · %(short_name)s"
+msgstr "Версии · %(short_name)s"
+
+#: templates/central/versions.html
+msgid "An upgrade is running. This page refreshes by itself."
+msgstr "Выполняется обновление. Страница обновляется сама."
+
+#: templates/central/versions.html
+msgid "Running now"
+msgstr "Работает сейчас"
+
+#: templates/central/versions.html
+#, python-format
+msgid "release %(version)s"
+msgstr "релиз %(version)s"
+
+#: templates/central/versions.html
+msgid "bundled application version"
+msgstr "встроенная версия приложения"
+
+#: templates/central/versions.html
+msgid "Upgrade"
+msgstr "Обновить"
+
+#: templates/central/versions.html
+msgid "No other release is registered."
+msgstr "Других релизов не зарегистрировано."
+
+#: templates/central/versions.html
+msgid "Register one"
+msgstr "Зарегистрируйте"
+
+#: templates/central/versions.html
+#, python-format
+msgid "Upgrade %(short_name)s? It is unavailable for a short time."
+msgstr "Обновить %(short_name)s? Он ненадолго станет недоступен."
+
+#: templates/central/versions.html
+msgid "Upgrade to"
+msgstr "Обновить до"
+
+#: templates/central/versions.html
+msgid "(default)"
+msgstr "(по умолчанию)"
+
+#: templates/central/versions.html
+msgid "The university is stopped, a safety backup is taken, the new version is installed and migrated and must answer its health check. If anything fails it is rolled back automatically."
+msgstr "Университет останавливается, делается страховочная копия, устанавливается и мигрируется новая версия, и она должна пройти проверку работоспособности. При любой ошибке выполняется автоматический откат."
+
+#: templates/central/versions.html
+#, python-format
+msgid "Roll back to %(from_version)s"
+msgstr "Откатить до %(from_version)s"
+
+#: templates/central/versions.html
+msgid "History"
+msgstr "История"
+
+#: templates/central/versions.html
+msgid "Started"
+msgstr "Начато"
+
+#: templates/central/versions.html
+msgid "What"
+msgstr "Что"
+
+#: templates/central/versions.html
+msgid "Rollback"
+msgstr "Откат"
+
+#: templates/central/versions.html
+msgid "No upgrades yet."
+msgstr "Обновлений пока не было."
+
+#: templates/central/versions.html
+#, python-format
+msgid "The previous version is installed and the database returns to the state it had <strong>before the upgrade</strong> (%(created_at)s). <strong>Everything entered since then is lost from the live system</strong> (a safety backup of the current state is taken first, so it can be restored by hand)."
+msgstr "Устанавливается предыдущая версия, а база данных возвращается к состоянию <strong>до обновления</strong> (%(created_at)s). <strong>Всё, что было введено после этого, пропадёт из рабочей системы</strong> (сначала делается страховочная копия текущего состояния, её можно восстановить вручную)."
+
+#: templates/central/versions.html
+msgid "Roll back"
+msgstr "Откатить"
+
+#: templates/registration/login.html
+msgid "Please enter a correct username and password."
+msgstr "Введите правильные имя пользователя и пароль."
+
+#: templates/registration/login.html
+msgid "Password"
+msgstr "Пароль"
+
+#: templates/registration/login.html
+msgid "Sign in"
+msgstr "Войти"
+
+#: templates/registration/login.html
+msgid "Already signed in."
+msgstr "Вы уже вошли."
